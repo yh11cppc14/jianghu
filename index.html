@@ -1138,9 +1138,16 @@ const SAVE_KEY = 'jianghu_save_data';   // 舊版單一存檔（Beta8.30 起搬�
 // ===== 多角色存檔（Beta8.30）：6 格，每格獨立存在 localStorage + IndexedDB =====
 const SLOT_N = 6;
 let activeSlot = 0;
-try { activeSlot = Math.max(0, Math.min(SLOT_N - 1, Number(localStorage.getItem('jh_active_slot')) || 0)); } catch (e) {}
-function slotKey(i) { return 'jianghu_slot_' + (i === undefined ? activeSlot : i); }
-function setActiveSlot(i) { activeSlot = i; try { localStorage.setItem('jh_active_slot', String(i)); } catch (e) {} }
+// Beta8.43：Beta版與正式版的角色存檔各自獨立（各 6 格、各自記住上次用的格子）；舊存檔都歸 Beta版
+function curMode() { let b = true; try { b = JSON.parse(localStorage.getItem('jh_settings') || "{}").beta !== false; } catch (e) {} try { b = isBeta(); } catch (e) {} return b ? 'beta' : 'formal'; }
+function modeName(m) { return (m || curMode()) === 'beta' ? "Beta版" : "正式版"; }
+function activeKey() { return curMode() === 'beta' ? 'jh_active_slot' : 'jh_active_fslot'; }
+function loadActiveSlot() { try { activeSlot = Math.max(0, Math.min(SLOT_N - 1, Number(localStorage.getItem(activeKey())) || 0)); } catch (e) { activeSlot = 0; } }
+loadActiveSlot();
+function slotKey(i) { return (curMode() === 'beta' ? 'jianghu_slot_' : 'jianghu_fslot_') + (i === undefined ? activeSlot : i); }
+function idbSlot(i) { return (curMode() === 'beta' ? 'slot_' : 'fslot_') + (i === undefined ? activeSlot : i); }
+function setActiveSlot(i) { activeSlot = i; try { localStorage.setItem(activeKey(), String(i)); } catch (e) {} }
+function modeOK() { return !!player && (player.mode || 'beta') === curMode(); }   // 角色不屬於目前模式時不寫入，避免兩邊存檔互相覆蓋
 function titleOn() { const t = document.getElementById("title-screen"); return !!(t && t.classList.contains("on")); }
 let _idbP = null, _idbTimer = null, _lastBk = 0, _saveWarned = false, _lastSaveTs = 0;
 function idbOpen() {
@@ -1182,10 +1189,10 @@ function makeBackup(rec) {
 function flushIdb() {
     if (!player || !player.name) return;
     try { if (getComputedStyle(document.getElementById("char-creation")).display !== "none") return; } catch (e) {}
-    if (titleOn()) return;
+    if (titleOn() || !modeOK()) return;
     let json; try { json = JSON.stringify(player); } catch (e) { return; }
-    const ts = Date.now(), rec = { json, ts, lv: player.level, name: player.name, slot: activeSlot };
-    idbOp('readwrite', st => st.put(rec, 'slot_' + activeSlot));
+    const ts = Date.now(), rec = { json, ts, lv: player.level, name: player.name, slot: activeSlot, mode: curMode() };
+    idbOp('readwrite', st => st.put(rec, idbSlot()));
     if (ts - _lastBk > 120000) { _lastBk = ts; makeBackup(rec); }
 }
 function updateSaveIndicator() {
@@ -1195,7 +1202,7 @@ function updateSaveIndicator() {
 }
 function saveGame() {
     try { if (getComputedStyle(document.getElementById("char-creation")).display !== "none") return; } catch (e) {}
-    if (!player || !player.name || titleOn()) return;
+    if (!player || !player.name || titleOn() || !modeOK()) return;
     let json; try { json = JSON.stringify(player); } catch (e) { console.error("存檔序列化失敗", e); return; }
     let ok = false;
     try { localStorage.setItem(slotKey(), json); localStorage.setItem(slotKey() + '_ts', String(Date.now())); ok = true; } catch (e) {}
@@ -1207,10 +1214,12 @@ function saveGame() {
 function clearSaves() {
     try { localStorage.removeItem(slotKey()); localStorage.removeItem(slotKey() + '_ts'); } catch (e) {}
     try { sessionStorage.removeItem(slotKey()); } catch (e) {}
-    idbOp('readwrite', st => st.delete('slot_' + activeSlot));   // 自動備份保留，方便救回誤按的重生
+    idbOp('readwrite', st => st.delete(idbSlot()));   // 自動備份保留，方便救回誤按的重生
 }
 function applySave(loaded, msg) {
     if (!loaded || !loaded.name || !loaded.attrs) return false;
+    if (curMode() === 'formal' && (loaded.mode || 'beta') !== 'formal') { try { showToast("❌ 這是 Beta版的角色，不能在正式版使用"); } catch (e) {} return false; }
+    loaded.mode = curMode();
     const old = player;
     try {
         player = loaded;
@@ -1316,7 +1325,13 @@ function modeSwitchHtml() {
     const B = isBeta();
     return `<span class="ts-mode-l">${B ? "Beta版：測試功能全開" : "正式版：正常遊戲規則"}</span><div class="ts-seg"><button class="${B ? "on" : ""}" onclick="setMode(true)">Beta版</button><button class="${B ? "" : "on"}" onclick="setMode(false)">正式版</button></div>`;
 }
-function setMode(b) { JH_SET.beta = !!b; saveSettings(); applyMode(); try { updateUI(); } catch (e) {} }
+function setMode(b) {
+    if (isBeta() === !!b) return;
+    if (player && player.name && modeOK() && !titleOn()) { saveGame(); flushIdb(); }
+    JH_SET.beta = !!b; saveSettings(); loadActiveSlot(); applyMode(); try { updateUI(); } catch (e) {}
+    const p = document.getElementById("ts-panel");
+    if (p && titleOn()) { if (p.dataset.mode !== "set") { p.innerHTML = ""; p.dataset.mode = ""; } showToast(`已切換到${modeName()}：角色存檔與另一邊分開`); }
+}
 function sfxVolNow() { const v = Number(JH_SET.sfxVol); return Math.max(0, Math.min(1, (isNaN(v) ? 90 : v) / 100)); }
 function setVol(k, v) {
     JH_SET[k] = Math.max(0, Math.min(100, Math.round(Number(v) || 0))); saveSettings();
@@ -1338,7 +1353,7 @@ async function migrateLegacySave() {
     if (!json) { try { const rec = await idbGet('save'); if (rec && rec.json) { json = rec.json; ts = rec.ts || ts; } } catch (e) {} }
     if (!json) { try { const l = (await idbList()).sort((a, b) => b.ts - a.ts); if (l[0] && l[0].json) { json = l[0].json; ts = l[0].ts; } } catch (e) {} }
     try {
-        if (json && !slotRaw(0)) { localStorage.setItem(slotKey(0), json); localStorage.setItem(slotKey(0) + '_ts', String(ts)); setActiveSlot(0); }
+        if (json && !localStorage.getItem('jianghu_slot_0')) { localStorage.setItem('jianghu_slot_0', json); localStorage.setItem('jianghu_slot_0_ts', String(ts)); localStorage.setItem('jh_active_slot', '0'); }
         localStorage.setItem('jh_slot_migrated', '1');
     } catch (e) {}
 }
@@ -1353,7 +1368,7 @@ function slotInfo(i) {
 }
 async function slotLoadRaw(i) {
     const raw = slotRaw(i); if (raw) return raw;
-    try { const rec = await idbGet('slot_' + i); if (rec && rec.json) return rec.json; } catch (e) {}
+    try { const rec = await idbGet(idbSlot(i)); if (rec && rec.json) return rec.json; } catch (e) {}
     return null;
 }
 function showTitle() {
@@ -1399,8 +1414,8 @@ function tsSlots(mode) {
                 <div class="row"><button class="btn${mode === 'new' ? " btn-primary" : ""}" onclick="tsCreateIn(${i}, true)">在此創立角色</button><button class="btn" onclick="tsImport(${i})">匯入存檔碼</button></div><div id="tsi-${i}"></div></div>`);
         }
     }
-    p.innerHTML = `<div class="ts-h"><span>${mode === 'new' ? "六格都滿了，選一格覆蓋" : "讀取存檔（最多 6 個角色）"}</span><button class="btn" style="width:auto; margin:0; padding:3px 10px; font-size:0.75rem;" onclick="document.getElementById('ts-panel').innerHTML=''">收起</button></div>
-        ${rows.join("")}<div class="mt" style="color:var(--text-dim); font-size:0.68rem; line-height:1.5;">存檔放在這個瀏覽器裡。換電腦、換手機或換瀏覽器時，先在舊的地方「複製存檔碼」，到新的地方選一個空格「匯入存檔碼」。</div>`;
+    p.innerHTML = `<div class="ts-h"><span>${mode === 'new' ? `${modeName()}六格都滿了，選一格覆蓋` : `讀取存檔｜${modeName()}（最多 6 個角色）`}</span><button class="btn" style="width:auto; margin:0; padding:3px 10px; font-size:0.75rem;" onclick="document.getElementById('ts-panel').innerHTML=''">收起</button></div>
+        ${rows.join("")}<div class="mt" style="color:var(--text-dim); font-size:0.68rem; line-height:1.5;">Beta版與正式版的角色分開存放，在上方切換模式就會看到另一邊的 6 格。存檔放在這個瀏覽器裡。換電腦、換手機或換瀏覽器時，先在舊的地方「複製存檔碼」，到新的地方選一個空格「匯入存檔碼」。</div>`;
 }
 async function tsLoad(i) {
     sfxClick();
@@ -1418,15 +1433,15 @@ function tsArmBtn(i, label, fn) {
 function tsDelete(i) {
     tsArmBtn(i, "再按一次確認刪除", () => {
         try { localStorage.removeItem(slotKey(i)); localStorage.removeItem(slotKey(i) + '_ts'); sessionStorage.removeItem(slotKey(i)); } catch (e) {}
-        idbOp('readwrite', st => st.delete('slot_' + i));
+        idbOp('readwrite', st => st.delete(idbSlot(i)));
         showToast(`🗑 已刪除第 ${i + 1} 格（自動備份仍保留在「💾 存檔」裡）`); tsSlots('load');
     });
 }
 function tsOverwrite(i) {
     tsArmBtn(i, "再按一次確認覆蓋", () => {
-        const s = slotInfo(i); if (s && s.raw) { try { makeBackup({ json: s.raw, ts: Date.now(), lv: s.lv, name: s.name }); } catch (e) {} }
+        const s = slotInfo(i); if (s && s.raw) { try { makeBackup({ json: s.raw, ts: Date.now(), lv: s.lv, name: s.name, mode: curMode() }); } catch (e) {} }
         try { localStorage.removeItem(slotKey(i)); localStorage.removeItem(slotKey(i) + '_ts'); sessionStorage.removeItem(slotKey(i)); } catch (e) {}
-        idbOp('readwrite', st => st.delete('slot_' + i));
+        idbOp('readwrite', st => st.delete(idbSlot(i)));
         tsCreateIn(i, true);
     });
 }
@@ -1448,6 +1463,8 @@ function tsImportFile(i, inp) { const f = inp.files && inp.files[0]; if (!f) ret
 function tsImportGo(i) {
     let obj; try { obj = decodeSave(document.getElementById("tsit-" + i).value); } catch (e) { showToast("❌ 存檔碼格式錯誤"); return; }
     if (!obj || !obj.name || !obj.attrs) { showToast("❌ 這不是有效的江湖存檔"); return; }
+    if (curMode() === 'formal' && (obj.mode || 'beta') !== 'formal') { showToast("❌ 這是 Beta版的角色，不能匯入正式版"); return; }
+    obj.mode = curMode();
     try { const j = JSON.stringify(obj); localStorage.setItem(slotKey(i), j); localStorage.setItem(slotKey(i) + '_ts', String(Date.now())); } catch (e) { showToast("❌ 瀏覽器無法寫入存檔"); return; }
     showToast(`✅ 已匯入到第 ${i + 1} 格：${obj.name}`); tsSlots('load');
 }
@@ -1714,9 +1731,9 @@ function loadGame() {
 }
 async function recoverFromIdb() {
     try {
-        const rec = await idbGet('slot_' + activeSlot);
+        const rec = await idbGet(idbSlot());
         if (rec && rec.json && applySave(JSON.parse(rec.json), "📂 瀏覽器清除了一般儲存空間，已從備份資料庫還原存檔！")) { saveGame(); return true; }
-        const l = (await idbList()).sort((a, b) => b.ts - a.ts);
+        const l = (await idbList()).filter(x => (x.mode || 'beta') === curMode()).sort((a, b) => b.ts - a.ts);
         for (const x of l) { if (applySave(JSON.parse(x.json), "📂 已從自動備份還原存檔！")) { saveGame(); return true; } }
     } catch (e) { console.error("備份還原失敗", e); }
     return false;
@@ -1748,11 +1765,11 @@ function closeSaveMgr() { document.getElementById("save-modal").style.display = 
 function smRenderBackups() {
     const box = document.getElementById("sm-bk");
     idbList().then(l => {
-        l.sort((a, b) => b.ts - a.ts);
+        l = l.filter(x => (x.mode || 'beta') === curMode()); l.sort((a, b) => b.ts - a.ts);
         box.innerHTML = l.length ? l.map(x => `<div class="sm-bk"><span>${new Date(x.ts).toLocaleString()}｜${x.name || ""} Lv${x.lv || "?"}</span><button class="btn" style="width:auto; padding:2px 10px; margin:0;" onclick="smRestore('${x.key}')">還原</button></div>`).join("") : '<div style="color:var(--text-dim); font-size:0.72rem;">（尚無備份）</div>';
     });
 }
-function smBackupCurrent() { if (smStarted()) { try { makeBackup({ json: JSON.stringify(player), ts: Date.now(), lv: player.level, name: player.name }); } catch (e) {} } }
+function smBackupCurrent() { if (smStarted()) { try { makeBackup({ json: JSON.stringify(player), ts: Date.now(), lv: player.level, name: player.name, mode: curMode() }); } catch (e) {} } }
 function smRestore(key) {
     if (battle) { showToast("戰鬥中無法還原"); return; }
     idbOp('readonly', st => st.get(key)).then(rec => {
@@ -1814,7 +1831,7 @@ function resetToCreation() {
     initAttrs = { power: 0, agility: 0, insight: 0, fortune: 0 };
     initType = "balanced";
     player = {
-        name: "大俠", gender: "male", sectKey: "shaolin",
+        name: "大俠", gender: "male", sectKey: "shaolin", mode: curMode(),
         level: 1, exp: 0, money: 2000, hp: 100, freePts: 0,
         ap: 10, sy: 0, syProgress: 0,
         attrs: { power: 0, agility: 0, insight: 0, fortune: 0 },
@@ -2714,9 +2731,13 @@ function addAttr(k) {
     }
 }
 
-const GAME_VERSION = "Beta8.42", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-17";
+const GAME_VERSION = "Beta8.43", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-17";
 // 版本規則：小改動 → 小數點第二位（4.01、4.02…）；大改動 → 小數點第一位（4.1、4.2…）
 const CHANGELOG = [
+    { v: "Beta8.43", d: "2026-12-17", items: ["Beta版與正式版的角色存檔各自獨立：兩邊各有 6 格，在標題畫面切換模式就換成那一邊的角色；之前的存檔都歸 Beta版",
+        "正式版不能讀取或匯入 Beta版的角色（避免測試角色帶進正式版）；Beta版可以匯入正式版的角色來測試",
+        "「💾 存檔」裡的自動備份也分兩邊，只列出目前模式的備份",
+        "太玄【兩儀】門派特色說明再精簡（陽儀、陰儀、借力、太極、內力護體一段講完）"] },
     { v: "Beta8.42", d: "2026-12-17", items: ["介面音樂新增三首，共四首：預設隨機輪播（一首播完換另一首，不會連續重複）",
         "「設定」新增【介面音樂】：可選「隨機」或指定其中一首循環播放；在介面時切換會立刻換歌"] },
     { v: "Beta8.41", d: "2026-12-17", items: ["主題顏色移到「設定」裡；遊戲畫面右上角新增「⚙️ 設定」按鈕（在存檔旁邊），內容與標題畫面的設定相同",
@@ -5352,6 +5373,7 @@ function traitDescOf(k) {
     if (k === "shaolin") return `常駐減傷 ${10 + t('guard')}%。受到攻擊時（含被閃開的攻擊）${Math.round(JINSHEN_P * 100)}% 機率觸發【金身】：減傷再 +${Math.round(JINSHEN_RED * 100)}%、反擊機率 +${JINSHEN_CTR}%，持續兩回合。` + (k === player.sectKey && gangHealPct() > 0 ? `每次反擊回復最大氣血 ${+gangHealPct().toFixed(1)}%。` : "") + (k === player.sectKey && sGangOn() ? "反擊可以爆擊（金身怒震）。" : "");
     if (k === "gaibang") return `常駐閃躲率 +12%，與敏捷、裝備、天賦帶來的閃躲疊加；閃避蓄力招的成功率上限 80%（其他門派 75%）；閃躲成功時回復最大氣血 ${9 + t('dodgeHeal')}%。`;
     if (k === "taixuan") { const me = k === player.sectKey;
+        return `出招入【陽儀】：外功耗 ${me ? waiCost() : TX_WAI} 內力，內力越滿傷害越高。防禦／閃避入【陰儀】：減傷 +${me ? TX_YIN_GUARD + talentStat('yinGuard') : TX_YIN_GUARD}%、每回合回 ${me ? TX_YIN_MP + talentStat('yinMp') : TX_YIN_MP}% 內力，${Math.round((me ? jieliRate() : JIELI_P / 100) * 100)}% 機率【借力】反震。陰陽每轉一次積 1 層【太極】（上限 ${me ? taiCap() : 4}），滿層觸發【太極圓轉】。常駐【內力護體】：內力滿時減傷 ${Math.round((TX_MP_GUARD + (me ? getEffectiveAttr('insight') * 0.001 : 0)) * 100)}%。`;
         return `出招（外功／絕學）進入【陽儀】：外功每次耗 ${me ? waiCost() : TX_WAI} 內力，傷害 ×（1 ＋ 內勁 ${me ? neijinK().toFixed(2) : NEIJIN_BASE} × 目前內力比例）${me && talentStat('yangCrit') > 0 ? `；陽儀爆擊率 +${talentStat('yangCrit')}%` : ""}。防禦／閃避進入【陰儀】：減傷 +${me ? TX_YIN_GUARD + talentStat('yinGuard') : TX_YIN_GUARD}%（每層太極再 +2%）、每回合回復 ${me ? TX_YIN_MP + talentStat('yinMp') : TX_YIN_MP}% 最大內力；受到攻擊時 ${Math.round((me ? jieliRate() : JIELI_P / 100) * 100)}% 機率【借力】以內勁反震。每次陰陽轉換累積 1 層【太極】（上限 ${me ? taiCap() : 4} 層，每層陽儀傷害 +${Math.round((me ? taiStep() : TAI_STEP) * 100)}%）；連續兩次同一儀會「失衡」失去 1 層` + (me && talentRank('yb5') > 0 ? "（純陽無極：連續陽儀不失衡）" : "") + `。太極滿層時轉換觸發【太極圓轉】：陰極生陽，這一擊傷害 ×${(me ? yuanMul() : YUAN_MUL).toFixed(2)} 必定爆擊；陽極生陰，回復 ${Math.round((me && txWujiOn() ? 0.3 : YUAN_HEAL) * 100)}% 氣血並清除負面效果。【內力護體】受到的傷害依目前內力比例減少，內力滿時 -${Math.round((TX_MP_GUARD + (me ? getEffectiveAttr('insight') * 0.001 : 0)) * 100)}%。悟性每點使內勁 +${TX_INS_NJ}、陰儀減傷 +${TX_INS_GUARD}%、內力護體 +0.1%、最大內力 +0.5。`; }
     if (k === "xixue") return `開戰時與選擇防禦／閃避時進入【隱匿】：敵人的直接攻擊 ${Math.round((k === player.sectKey ? stealthMissRate() : STEALTH_MISS) * 100)}% 落空、每回合回復 ${+(k === player.sectKey ? stealthHealPct() : STEALTH_HEAL).toFixed(2)}% 最大氣血、雪勢每回合 +${k === player.sectKey && xxAssassinOn() ? 2 : 1}（最多 ${k === player.sectKey ? snowCap() : 3} 層）。從隱匿中出手為【破雪一擊】：每層雪勢傷害 +${Math.round((k === player.sectKey ? snowStep() : SNOW_STEP) * 100)}%，滿層必定爆擊；定性每點使破雪一擊的爆擊率 +${+(XX_FORT_CRIT * 100).toFixed(1)}%、爆擊傷害 +${+(XX_FORT_CDMG * 100).toFixed(1)}%${k === player.sectKey ? `（目前 +${(getEffectiveAttr('fortune') * XX_FORT_CRIT * 100).toFixed(1)}%／+${Math.round(getEffectiveAttr('fortune') * XX_FORT_CDMG * 100)}%）` : ""}；出手後隱匿解除、雪勢歸零。` + (k === player.sectKey && t('keepStealth') > 0 ? `出手後 ${t('keepStealth')}% 機率保持隱匿。` : "") + (k === player.sectKey && xxIceOn() ? "【冰魄寒心】隱匿中施放絕學不會解除隱匿。" : "") + (k === player.sectKey && xxFrostOn() ? "【一劍霜寒】破雪一擊必定附帶寒霜，寒霜期間敵人無法閃避。" : "") + (k === player.sectKey && xxAssassinOn() ? "【雪夜刺客】隱匿中每回合雪勢 +2。" : "");
     if (k === "tangmen") return `每次攻擊有 ${50 + t('minian')}% 機率，將當前氣血的 ${MINIAN_MUL} 倍轉化為護盾（不疊加，取較高者）。護盾優先承受所有的傷害（含毒傷）。有護盾在身上時，爆擊率 +10%。`;

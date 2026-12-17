@@ -2543,6 +2543,7 @@ function getReqExp(lv) {
 }
 
 function updateUI() {
+    try { updateTrainBtns(); } catch (e) {}
     try { applyMode(); } catch (e) {}
     try { const ts = document.getElementById("tab-skill"); if (ts && ts.classList.contains("active")) renderTalents(); } catch (e) {}
     { const dn = document.getElementById("disp-name"), tl = talentTitle(); if (dn && !dn.querySelector("input")) dn.innerHTML = esc(player.name) + (tl ? ` <span style="color:var(--accent-gold);font-size:0.8em;">「${esc(tl)}」</span>` : "") + ` <span style="font-size:0.75em;opacity:0.7;">✏️</span>`; }
@@ -2742,9 +2743,13 @@ function addAttr(k) {
     }
 }
 
-const GAME_VERSION = "Beta8.48", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-17";
+const GAME_VERSION = "Beta8.49", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-17";
 // 版本規則：小改動 → 小數點第二位（4.01、4.02…）；大改動 → 小數點第一位（4.1、4.2…）
 const CHANGELOG = [
+    { v: "Beta8.49", d: "2026-12-17", items: ["內功、外功練到上限（LV.50）後，按鈕變灰不能再按，文字改為「已達上限」",
+        "紫色（稀有）裝備進背包不再自動鎖定；橘色（傳說）、綠色（套裝）照舊自動鎖定",
+        "無限江湖的戰鬥預設改為手動（自動戰鬥關閉）；中途按【自動】開啟後，這一趟之後的波數都會維持自動",
+        "無限江湖跳關起點新增：突破 70 波→下次可從第 60 波開始；突破 100 波→下次可從第 80 波開始（原本的 20／40 不變）"] },
     { v: "Beta8.48", d: "2026-12-17", items: ["修正：正式版手動刷新貨架後，人物欄的銀兩沒有立刻扣掉顯示"] },
     { v: "Beta8.47", d: "2026-12-17", items: ["行動條恢復流暢的補間動畫（Beta8.45 優化時拿掉，造成一格一格跳動）"] },
     { v: "Beta8.46", d: "2026-12-17", items: ["手機網頁：快速點兩下不再把畫面放大，也不能用兩指縮放；點輸入框（取名、改名、存檔碼）時 iPhone 不再自動放大"] },
@@ -3204,6 +3209,15 @@ function convertExp(n) {
     logCombat(`🔮 以 ${fmt(k * 500)} 修為轉換為神元值 +${k}（目前 ${fmt(player.sy)}/${fmt(SY_MAX)}）。`, "supreme");
     updateUI(); saveGame();
 }
+// Beta8.49：內功／外功到上限時按鈕變灰、顯示「已達上限」
+function updateTrainBtns() {
+    [["neigong-btn", "neiLvl", "修練內功 (消耗修為)", "內功"], ["wugong-btn", "wuLvl", "修練外功 (消耗修為)", "外功"]].forEach(([id, k, txt, nm]) => {
+        const el = document.getElementById(id); if (!el || !player) return;
+        const max = player[k] >= MAX_SKILL_LV;
+        el.innerText = max ? `${nm}已達上限（LV.${MAX_SKILL_LV}）` : txt;
+        el.disabled = max || !!battle;
+    });
+}
 function trainNeigong() {
     if (battle) { logCombat("戰鬥中無法進行此操作。", "bad"); return; }
     if (player.neiLvl >= MAX_SKILL_LV) {
@@ -3594,7 +3608,7 @@ function normalizeGear(p) {
     if (!Array.isArray(p.wins)) p.wins = [0, 0, 0];
     if (typeof p.will !== "number") p.will = 0;
     p.quick = !!p.quick;
-    for (const it of p.bag) if (it.rarity >= 2 && it.locked === undefined) it.locked = true;
+    for (const it of p.bag) if (it.rarity >= 3 && it.locked === undefined) it.locked = true;
     if (!Array.isArray(p.evLog)) p.evLog = [];
     if (!p.chains || typeof p.chains !== "object") p.chains = {};
     if (p.evPending === undefined) p.evPending = null;
@@ -3632,7 +3646,7 @@ function manualSortBag() {
 }
 function sellPrice(it) { return Math.max(1, Math.floor(it.price * 0.4)); }
 function addToBag(it) {
-    if (it.rarity >= 2 && it.locked === undefined) it.locked = true;   // 紫、橘、綠品質自動鎖定，避免被一鍵賣出
+    if (it.rarity >= 3 && it.locked === undefined) it.locked = true;   // 橘、綠品質自動鎖定，避免被一鍵賣出（Beta8.49 起紫色不再自動鎖定）
     if (player.bag.length >= BAG_MAX && it.rarity >= 2) {
         // 背包滿了，高品質裝備優先保留：賣掉背包裡最便宜的未鎖定物品騰出位置
         let idx = -1;
@@ -3706,7 +3720,7 @@ function equipFromBag(id) {
     if (i < 0) return;
     const it = player.bag[i], f = SLOT_FIELD[it.slot], old = player[f];
     player[f] = it;
-    if (old) { if (old.rarity >= 2 && old.locked === undefined) old.locked = true; player.bag[i] = old; } else player.bag.splice(i, 1);
+    if (old) { if (old.rarity >= 3 && old.locked === undefined) old.locked = true; player.bag[i] = old; } else player.bag.splice(i, 1);
     sortBag();
     equipMsg(`已裝備【${it.name}】。`);
     updateUI();
@@ -5244,7 +5258,7 @@ const RB_EVO = {
 function rbEvo(id) { const r = player.endless && player.endless.run; return !!(RB_EVO[id] && r && r.buffs && r.buffs[id] >= rbMax(id) && endlessRunActive()); }
 
 // 跳關（Beta8.21）：最佳紀錄突破 20 波 → 可從第 20 波開始；突破 40 波 → 可從第 40 波開始（最多到 40）
-function endlessSkipStart(best) { return best >= 40 ? 40 : best >= 20 ? 20 : 1; }
+function endlessSkipStart(best) { return best >= 100 ? 80 : best >= 70 ? 60 : best >= 40 ? 40 : best >= 20 ? 20 : 1; }   // Beta8.49：突破 70 層→60、突破 100 層→80
 const ENDLESS_MIN_LV = 50;   // 正式版：人物 Lv.50 才開放無限江湖（Beta8.41）
 function endlessLocked() { return !isBeta() && player.level < ENDLESS_MIN_LV; }
 function startEndless(instant, skip) {
@@ -5875,7 +5889,7 @@ function beginBattle(cfg, instant) {
     battle = {
         type: cfg.type, enemy: cfg.enemy, enemyHp: cfg.enemy.maxHp, cfg, tierName: cfg.tierName || "",
         expGain: cfg.expGain, moneyGain: cfg.moneyGain, maxRounds: cfg.maxRounds || MAX_ROUNDS,
-        round: 1, started: false, pg: 100, eg: 0, stance: null, potions: POTIONS_PER_BATTLE, manual: !!(cfg.enemy.isBoss && !instant && !player.quick),
+        round: 1, started: false, pg: 100, eg: 0, stance: null, potions: POTIONS_PER_BATTLE, manual: !!(!instant && !player.quick && (cfg.enemy.isEndless ? !(player.endless && player.endless.run && player.endless.run.autoOn) : cfg.enemy.isBoss)),
         poison: { turns: 0, dmg: 0 }, rage: 0, shield: 0, buff: null, done: false,
         charge: null, chargeRound: 0, awaiting: false, braveBoost: false, instant: !!instant,
         pre: !!(cfg.ritual && !instant), preReady: false, wound: null, confuse: null, xueBuff: 0,
@@ -6666,6 +6680,7 @@ function chooseAction(act) {
 function toggleManual() {
     const b = battle; if (!b) return;
     b.manual = !b.manual;
+    if (b.enemy && b.enemy.isEndless && player.endless && player.endless.run) player.endless.run.autoOn = !b.manual;   // Beta8.49：無限江湖預設手動，中途開啟自動後本趟之後的波數都沿用
     if (!b.manual && b.awaiting === 'action') { b.awaiting = false; doAction(b, autoChoose(b)); if (battle && !battle.done) scheduleBattle(350); }
     renderBattleHud();
 }
@@ -6886,6 +6901,7 @@ function renderBattleHud() {
     const locked = !!battle;
     document.querySelectorAll('#tab-battle button[onclick^="startCombat"]').forEach(btn => { btn.disabled = locked; });
     document.querySelectorAll('[onclick="upgradeLevel()"], [onclick="restHP()"], [onclick="trainNeigong()"], [onclick="trainWugong()"], [onclick="manualRefreshShop()"], [onclick="upgradeJuexue()"], #juexue-challenge, [onclick="triggerEvent()"]').forEach(btn => { btn.disabled = locked; });
+    try { updateTrainBtns(); } catch (e) {}
     if (locked) document.querySelectorAll('#diff-row button, #boss-list button').forEach(btn => { btn.disabled = true; });
     else { renderDiff(); renderBosses(); }
     hud.style.display = boOpen ? "flex" : "none";

@@ -2742,9 +2742,10 @@ function addAttr(k) {
     }
 }
 
-const GAME_VERSION = "Beta8.47", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-17";
+const GAME_VERSION = "Beta8.48", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-17";
 // 版本規則：小改動 → 小數點第二位（4.01、4.02…）；大改動 → 小數點第一位（4.1、4.2…）
 const CHANGELOG = [
+    { v: "Beta8.48", d: "2026-12-17", items: ["修正：正式版手動刷新貨架後，人物欄的銀兩沒有立刻扣掉顯示"] },
     { v: "Beta8.47", d: "2026-12-17", items: ["行動條恢復流暢的補間動畫（Beta8.45 優化時拿掉，造成一格一格跳動）"] },
     { v: "Beta8.46", d: "2026-12-17", items: ["手機網頁：快速點兩下不再把畫面放大，也不能用兩指縮放；點輸入框（取名、改名、存檔碼）時 iPhone 不再自動放大"] },
     { v: "Beta8.45", d: "2026-12-17", items: ["修正越玩越卡：戰鬥紀錄以前會無限累積（打 40 場就有近 2,000 行），每加一行都要重排整個紀錄；現在只保留最近 300 行",
@@ -3923,6 +3924,7 @@ function manualRefreshShop() {
     generateShopItems();
     let el = document.getElementById("shop-timer");
     if (el) el.innerText = shopTimerText(shopTimerVal);
+    updateUI();
     saveGame();
 }
 

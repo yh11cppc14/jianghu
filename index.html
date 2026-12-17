@@ -897,7 +897,7 @@
         <div class="bh-actions" id="bo-live">
             <button class="btn" id="manual-btn" onclick="toggleManual()">✋ 手動</button>
             <button class="btn" id="speed-btn" onclick="toggleSpeed()">1x</button>
-            <button class="btn" onclick="skipBattle()">⏩ 跳過</button>
+            <button class="btn" id="skip-btn" onclick="skipBattle()">⏩ 跳過</button>
         </div>
         <div class="bh-actions"><button class="btn btn-primary" id="bo-close" onclick="closeBattleOverlay()" style="display:none;">🏯 返回城鎮</button></div>
         <div id="fx-layer"></div>
@@ -2323,10 +2323,13 @@ function talentValid() {
 }
 function talentTiersValid() {
     for (const g of talentDefs()) for (const n of g.nodes) if (talentRank(n.id) > 0 && !talentUnlocked(g, n)) return false; return true; }
+function titleFxHtml() { return `${tAnshiOn() ? `<div style="font-size:0.72rem;color:#a9cce3;margin:0 0 4px;">稱號效果【暗室無光】：有護盾時，傷害提高「護盾值 ÷ 最大氣血 × 10%」（最多 +15%）。</div>` : ""}${tPanguanOn() ? `<div style="font-size:0.72rem;color:#a9cce3;margin:0 0 4px;">稱號效果【判官護體】：護盾達到最大氣血 ${PANGUAN_TH * 100}%（目前 ${fmt(Math.floor(getMaxHP() * PANGUAN_TH))} 點）以上時，受到的傷害 -${PANGUAN_CUT * 100}%。</div>` : ""}${tQishaOn() ? `<div style="font-size:0.72rem;color:#a9cce3;margin:0 0 4px;">稱號效果【七殺】：每次爆擊疊 1 層，每層使之後的爆擊傷害 +6%；疊到第 7 層的那一擊傷害 ×2 並清空。</div>` : ""}${sLionOn() ? `<div style="font-size:0.72rem;color:#f7dc6f;margin:0 0 4px;">稱號效果【法王獅吼】：敵人處於重創期間，你的反擊傷害 +150%。</div>` : ""}${sGangOn() ? `<div style="font-size:0.72rem;color:#f7dc6f;margin:0 0 4px;">稱號效果【金身怒震】：反擊可以爆擊（目前爆擊率 ${Math.round(getCritRate() * 100)}%、爆擊傷害 ×${getCritMul().toFixed(2)}）；代價是金剛每次反擊的回血降為原本的 ${Math.round(GANG_CRIT_HEAL * 100)}%（目前 ${+gangHealPct().toFixed(1)}%）。</div>` : ""}${sFumoOn() ? `<div style="font-size:0.72rem;color:#f7dc6f;margin:0 0 4px;">稱號效果【降魔金身】：金身期間，絕學的終式機率 +${Math.round(FUMO_FIN * 100)}%（搭配佛門獅子吼，終式必定重創）。</div>` : ""}${gWindOn() ? `<div style="font-size:0.72rem;color:#c9e8b0;margin:0 0 4px;">稱號效果【迴風反打】：閃躲成功時也會判定反擊（目前 ${getCounterRate()}%），這次反擊的傷害 ×${WIND_K}（攻擊力 ${Math.round(getCounterDmg() * WIND_K)}%）。</div>` : ""}${gDrunkOn() ? `<div style="font-size:0.72rem;color:#c9e8b0;margin:0 0 4px;">稱號效果【醉步亂心】：閃躲成功時 ${Math.round(DRUNK_P * 100)}% 機率使敵人混亂 2 回合（效果同打狗棒法，可吃到魂廢棍散的 +65% 傷害）。</div>` : ""}${xxAssassinOn() ? `<div style="font-size:0.72rem;color:#bfe6ff;margin:0 0 4px;">稱號效果【雪夜刺客】：隱匿中每回合雪勢 +2（原 +1）。</div>` : ""}${xxIceOn() ? `<div style="font-size:0.72rem;color:#bfe6ff;margin:0 0 4px;">稱號效果【冰魄寒心】：隱匿中施放絕學不會解除隱匿（雪勢仍歸零）。</div>` : ""}${xxFrostOn() ? `<div style="font-size:0.72rem;color:#bfe6ff;margin:0 0 4px;">稱號效果【一劍霜寒】：破雪一擊必定附帶寒霜；寒霜期間敵人無法閃避。</div>` : ""}${txXuanOn() ? `<div style="font-size:0.72rem;color:#dfe5ec;margin:0 0 4px;">稱號效果【陰陽玄真】：陰儀與陽儀的效果同時生效，不在當下的那一儀發揮一半效果。</div>` : ""}${txWujiOn() ? `<div style="font-size:0.72rem;color:#dfe5ec;margin:0 0 4px;">稱號效果【太虛無極】：每次由陽轉陰回復 6% 氣血；陰儀中受到的毒傷減半；太極圓轉・陽極生陰回復 30% 氣血（原 15%），並在兩回合內受到的傷害 -25%。</div>` : ""}${txChunOn() ? `<div style="font-size:0.72rem;color:#dfe5ec;margin:0 0 4px;">稱號效果【純陽真君】：太極圓轉・陰極生陽的傷害倍率再 ×1.3。</div>` : ""}${xueSaveOn() ? `<div style="font-size:0.72rem;color:#f1948a;margin:0 0 4px;">稱號效果【不滅血身】：每場戰鬥一次，受到致命傷害時不會倒下，改為回復 30% 最大氣血。</div>` : ""}${xueMoonOn() ? `<div style="font-size:0.72rem;color:#f1948a;margin:0 0 4px;">稱號效果【血月輪迴】：風華血月期間流失的氣血（受擊、毒、燃血、血月耗損）會累積；血月結束時，每累積最大氣血的 1% 造成攻擊力 ${Math.round(MOON_K * 100)}% 的傷害（目前約每 1% ${fmt(Math.floor(getAtk() * MOON_K))} 點，計算防禦減傷），並把累積的氣血全數回復。</div>` : ""}${xueFrenzyOn() ? `<div style="font-size:0.72rem;color:#f1948a;margin:0 0 4px;">稱號效果【瀕死狂鞭】：絕學不耗內力，改為燃燒當前氣血 5%；吸血常駐 +${FRENZY_DRAIN}%；氣血低於 ${FRENZY_HP * 100}% 時，絕學必定打出終式，受到的傷害 -${FRENZY_RED * 100}%。</div>` : ""}${gbPowerOn() ? `<div style="font-size:0.72rem;color:#c9e8b0;margin:0 0 4px;">稱號效果【以力破巧】：避險改以閃躲率與力量 ×0.4% 較高者轉化（目前 ${(gbBurstRate() * 100).toFixed(1)}%）；期間受到的傷害 -30%（取代 +30%）、吸血 +25%，持續 3 回合。</div>` : ""}`; }
+let _titleBefore = "";
 function talentAdd(id, delta) {
     if (battle) { showToast("戰鬥中無法調整天賦"); return; }
     const g = talentDefs().find(x => x.nodes.some(n => n.id === id)); if (!g) return;
     const n = g.nodes.find(x => x.id === id), r = talentRank(id);
+    _titleBefore = talentTitle();
     if (delta > 0) {
         if (talentLeft() > 0 && r < n.max && talentUnlocked(g, n) && !talentNodeOk(n)) { showToast("終極天賦同時最多只能擁有兩個，請先退掉另一個終極天賦"); return; }
         if (r >= n.max || talentLeft() <= 0 || !talentUnlocked(g, n)) return;
@@ -2339,6 +2342,22 @@ function talentAdd(id, delta) {
     }
     player.hp = Math.min(player.hp, getMaxHP());
     updateUI(); renderTalents();
+    if (delta > 0) { const tl = talentTitle(); if (tl && tl !== _titleBefore) showTitlePopup(tl); }
+}
+// Beta8.51：點滿第二個終極天賦、取得稱號時跳出視窗說明
+function showTitlePopup(tl) {
+    let m = document.getElementById("title-pop"); if (m) m.remove();
+    m = document.createElement("div"); m.id = "title-pop";
+    m.style.cssText = "position:fixed; inset:0; background:rgba(0,0,0,0.72); z-index:3200; display:flex; align-items:center; justify-content:center; padding:14px;";
+    m.onclick = e => { if (e.target === m) m.remove(); };
+    const fx = titleFxHtml();
+    m.innerHTML = `<div class="tm-card" style="width:100%; max-width:380px; background:var(--panel-bg); border:1px solid var(--accent-gold); border-radius:8px; padding:16px; max-height:86vh; overflow-y:auto; text-align:center;">
+        <div style="font-size:0.85rem; color:var(--text-dim);">兩大終極天賦相輔相成</div>
+        <div style="font-size:1.35rem; color:var(--accent-gold); font-weight:bold; margin:6px 0 10px; letter-spacing:2px;">🏅 獲得「${esc(tl)}」稱號</div>
+        <div style="text-align:left;">${fx || `<div style="font-size:0.78rem; color:var(--text-dim);">此稱號沒有額外效果。</div>`}</div>
+        <button class="btn btn-primary" style="margin-top:10px;" onclick="document.getElementById('title-pop').remove()">收下</button></div>`;
+    document.body.appendChild(m);
+    try { sfxVictory(); } catch (e) {}
 }
 function talentReset() {
     if (battle) { showToast("戰鬥中無法重置天賦"); return; }
@@ -2369,7 +2388,7 @@ function renderTalents() {
     const note = talentFinalCount() > 2 ? `<div class="t-bdesc" style="color:#e67e22;">⚠️ 你同時擁有超過兩個終極天賦，請退掉多的（或按重置天賦）。</div>` : "";
     box.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center;"><div style="color:var(--accent-gold); font-size:0.9rem; font-weight:bold;">🌟 天賦　<span style="color:${left > 0 ? "#f1c40f" : "var(--text-dim)"}">剩餘 ${left}／${talentEarned()} 點</span></div>
         <button class="btn" style="width:auto; margin:0; padding:3px 10px; font-size:0.75rem;" onclick="talentReset()">↺ 重置天賦</button></div>
-        ${talentTitle() ? `<div style="font-size:0.8rem;color:var(--accent-gold);margin:3px 0;">🏅 稱號：「${esc(talentTitle())}」</div>${tAnshiOn() ? `<div style="font-size:0.72rem;color:#a9cce3;margin:0 0 4px;">稱號效果【暗室無光】：有護盾時，傷害提高「護盾值 ÷ 最大氣血 × 10%」（最多 +15%）。</div>` : ""}${tPanguanOn() ? `<div style="font-size:0.72rem;color:#a9cce3;margin:0 0 4px;">稱號效果【判官護體】：護盾達到最大氣血 ${PANGUAN_TH * 100}%（目前 ${fmt(Math.floor(getMaxHP() * PANGUAN_TH))} 點）以上時，受到的傷害 -${PANGUAN_CUT * 100}%。</div>` : ""}${tQishaOn() ? `<div style="font-size:0.72rem;color:#a9cce3;margin:0 0 4px;">稱號效果【七殺】：每次爆擊疊 1 層，每層使之後的爆擊傷害 +6%；疊到第 7 層的那一擊傷害 ×2 並清空。</div>` : ""}${sLionOn() ? `<div style="font-size:0.72rem;color:#f7dc6f;margin:0 0 4px;">稱號效果【法王獅吼】：敵人處於重創期間，你的反擊傷害 +150%。</div>` : ""}${sGangOn() ? `<div style="font-size:0.72rem;color:#f7dc6f;margin:0 0 4px;">稱號效果【金身怒震】：反擊可以爆擊（目前爆擊率 ${Math.round(getCritRate() * 100)}%、爆擊傷害 ×${getCritMul().toFixed(2)}）；代價是金剛每次反擊的回血降為原本的 ${Math.round(GANG_CRIT_HEAL * 100)}%（目前 ${+gangHealPct().toFixed(1)}%）。</div>` : ""}${sFumoOn() ? `<div style="font-size:0.72rem;color:#f7dc6f;margin:0 0 4px;">稱號效果【降魔金身】：金身期間，絕學的終式機率 +${Math.round(FUMO_FIN * 100)}%（搭配佛門獅子吼，終式必定重創）。</div>` : ""}${gWindOn() ? `<div style="font-size:0.72rem;color:#c9e8b0;margin:0 0 4px;">稱號效果【迴風反打】：閃躲成功時也會判定反擊（目前 ${getCounterRate()}%），這次反擊的傷害 ×${WIND_K}（攻擊力 ${Math.round(getCounterDmg() * WIND_K)}%）。</div>` : ""}${gDrunkOn() ? `<div style="font-size:0.72rem;color:#c9e8b0;margin:0 0 4px;">稱號效果【醉步亂心】：閃躲成功時 ${Math.round(DRUNK_P * 100)}% 機率使敵人混亂 2 回合（效果同打狗棒法，可吃到魂廢棍散的 +65% 傷害）。</div>` : ""}${xxAssassinOn() ? `<div style="font-size:0.72rem;color:#bfe6ff;margin:0 0 4px;">稱號效果【雪夜刺客】：隱匿中每回合雪勢 +2（原 +1）。</div>` : ""}${xxIceOn() ? `<div style="font-size:0.72rem;color:#bfe6ff;margin:0 0 4px;">稱號效果【冰魄寒心】：隱匿中施放絕學不會解除隱匿（雪勢仍歸零）。</div>` : ""}${xxFrostOn() ? `<div style="font-size:0.72rem;color:#bfe6ff;margin:0 0 4px;">稱號效果【一劍霜寒】：破雪一擊必定附帶寒霜；寒霜期間敵人無法閃避。</div>` : ""}${txXuanOn() ? `<div style="font-size:0.72rem;color:#dfe5ec;margin:0 0 4px;">稱號效果【陰陽玄真】：陰儀與陽儀的效果同時生效，不在當下的那一儀發揮一半效果。</div>` : ""}${txWujiOn() ? `<div style="font-size:0.72rem;color:#dfe5ec;margin:0 0 4px;">稱號效果【太虛無極】：每次由陽轉陰回復 6% 氣血；陰儀中受到的毒傷減半；太極圓轉・陽極生陰回復 30% 氣血（原 15%），並在兩回合內受到的傷害 -25%。</div>` : ""}${txChunOn() ? `<div style="font-size:0.72rem;color:#dfe5ec;margin:0 0 4px;">稱號效果【純陽真君】：太極圓轉・陰極生陽的傷害倍率再 ×1.3。</div>` : ""}${xueSaveOn() ? `<div style="font-size:0.72rem;color:#f1948a;margin:0 0 4px;">稱號效果【不滅血身】：每場戰鬥一次，受到致命傷害時不會倒下，改為回復 30% 最大氣血。</div>` : ""}${xueMoonOn() ? `<div style="font-size:0.72rem;color:#f1948a;margin:0 0 4px;">稱號效果【血月輪迴】：風華血月期間流失的氣血（受擊、毒、燃血、血月耗損）會累積；血月結束時，每累積最大氣血的 1% 造成攻擊力 ${Math.round(MOON_K * 100)}% 的傷害（目前約每 1% ${fmt(Math.floor(getAtk() * MOON_K))} 點，計算防禦減傷），並把累積的氣血全數回復。</div>` : ""}${xueFrenzyOn() ? `<div style="font-size:0.72rem;color:#f1948a;margin:0 0 4px;">稱號效果【瀕死狂鞭】：絕學不耗內力，改為燃燒當前氣血 5%；吸血常駐 +${FRENZY_DRAIN}%；氣血低於 ${FRENZY_HP * 100}% 時，絕學必定打出終式，受到的傷害 -${FRENZY_RED * 100}%。</div>` : ""}${gbPowerOn() ? `<div style="font-size:0.72rem;color:#c9e8b0;margin:0 0 4px;">稱號效果【以力破巧】：避險改以閃躲率與力量 ×0.4% 較高者轉化（目前 ${(gbBurstRate() * 100).toFixed(1)}%）；期間受到的傷害 -30%（取代 +30%）、吸血 +25%，持續 3 回合。</div>` : ""}` : ""}<div style="font-size:0.7rem; color:var(--text-dim); margin:3px 0 6px;">每升 1 級得 1 點，滿 50 級再 +1，共 50 點；終極天賦同時最多只能擁有兩個；目前可隨時免費重置。</div>${note}${secHtml}`;
+        ${talentTitle() ? `<div style="font-size:0.8rem;color:var(--accent-gold);margin:3px 0;">🏅 稱號：「${esc(talentTitle())}」</div>${titleFxHtml()}` : ""}<div style="font-size:0.7rem; color:var(--text-dim); margin:3px 0 6px;">每升 1 級得 1 點，滿 50 級再 +1，共 50 點；終極天賦同時最多只能擁有兩個；目前可隨時免費重置。</div>${note}${secHtml}`;
 }
 
 function getMaxHP() { 
@@ -2777,9 +2796,12 @@ function addAttr(k) {
     }
 }
 
-const GAME_VERSION = "Beta8.50", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-17";
+const GAME_VERSION = "Beta8.51", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-17";
 // 版本規則：小改動 → 小數點第二位（4.01、4.02…）；大改動 → 小數點第一位（4.1、4.2…）
 const CHANGELOG = [
+    { v: "Beta8.51", d: "2026-12-18", items: ["無限江湖：小怪波預設自動戰鬥；首領波（每 10 波）預設手動、不能跳過（快速模式下首領波也會正常演出）",
+        "點滿第二個終極天賦時跳出視窗：獲得「稱號」，並說明稱號效果",
+        "無限江湖減傷機緣【金鐘罩】【卸勁】【護體罡氣】加入【金湯】羈絆"] },
     { v: "Beta8.50", d: "2026-12-18", items: ["修正 iPhone／手機：進入戰鬥後仍在播介面音樂、戰鬥音樂沒有切換的問題（音樂播放器改寫，換歌與淡入淡出在手機上也能正常運作）",
         "手機上的音樂音量滑桿現在也有效（以前 iPhone 不吃音量設定）"] },
     { v: "Beta8.49", d: "2026-12-17", items: ["內功、外功練到上限（LV.50）後，按鈕變灰不能再按，文字改為「已達上限」",
@@ -4658,7 +4680,7 @@ function endlessNextWave() {
         run.cleared = run.wave; endlessAfter(true); return;
     }
     if (run.skipTo && run.wave >= run.skipTo) { delete run.skipTo; logCombat(`⏩ 跳關結束，從第 ${run.wave} 波開始真正交手！`, "supreme"); }
-    const w = run.wave, e = makeEndlessEnemy(w), instant = run.instant;
+    const w = run.wave, e = makeEndlessEnemy(w), instant = run.instant && (w % 10 !== 0 || (typeof ENDLESS_SYNC !== "undefined" && ENDLESS_SYNC));   // Beta8.51：首領波不能快速／跳過
     if (run.nextAtk) { e.atk = Math.floor(e.atk * run.nextAtk); logCombat(`🎲 記恨的賭徒找人報復：此戰敵人攻擊 +${Math.round((run.nextAtk - 1) * 100)}%。`, "bad"); run.nextAtk = 0; }
     if (run.stone) { run.stone = false; e.stone = true; e.maxHp = Math.floor(e.maxHp * 1.4); e.atk = Math.floor(e.atk * 1.4); logCombat(`🗿 【試劍石】此戰敵人氣血與攻擊 +40%，勝者可得一次機緣（至少稀有）。`, "event"); }
     quietLog = !!instant;
@@ -4849,7 +4871,7 @@ const RB_SECRET = {
 };
 (function () {
     const T = { wu: ["gong"], atk: ["gong"], crit: ["gong", "qiao"], critDmg: ["gong"], jue: ["gong", "qi"], chase: ["gong"], chain: ["gong", "qiao"], yiming: ["gong", "xue"], guzhu: ["gong"],
-        hp: ["shou"], guard: ["shou"], block: ["shou", "qiao"], pot: ["shou"], tiegu: ["shou"], waveHeal: ["shou", "xue"],
+        hp: ["shou"], guard: ["shou"], jinzhao: ["shou"], xiejin: ["shou"], huti: ["shou"], block: ["shou", "qiao"], pot: ["shou"], tiegu: ["shou"], waveHeal: ["shou", "xue"],
         spd: ["qiao"], ctr: ["qiao"], ctrDmg: ["qiao"], first: ["qi", "qiao"], rage0: ["qi"], rageGain: ["qi"], mpr: ["qi"],
         drain: ["xue"], shisha: ["xue"] };
     for (const id in RB) RB[id].tg = RB[id].sect ? (id === "yinxue" ? ["sect", "xue"] : ["sect"]) : (T[id] || []);
@@ -5925,7 +5947,7 @@ function beginBattle(cfg, instant) {
     battle = {
         type: cfg.type, enemy: cfg.enemy, enemyHp: cfg.enemy.maxHp, cfg, tierName: cfg.tierName || "",
         expGain: cfg.expGain, moneyGain: cfg.moneyGain, maxRounds: cfg.maxRounds || MAX_ROUNDS,
-        round: 1, started: false, pg: 100, eg: 0, stance: null, potions: POTIONS_PER_BATTLE, manual: !!(!instant && !player.quick && (cfg.enemy.isEndless ? !(player.endless && player.endless.run && player.endless.run.autoOn) : cfg.enemy.isBoss)),
+        round: 1, started: false, pg: 100, eg: 0, stance: null, potions: POTIONS_PER_BATTLE, manual: !!(!instant && (cfg.enemy.isEndless ? cfg.enemy.isBoss : (cfg.enemy.isBoss && !player.quick))),
         poison: { turns: 0, dmg: 0 }, rage: 0, shield: 0, buff: null, done: false,
         charge: null, chargeRound: 0, awaiting: false, braveBoost: false, instant: !!instant,
         pre: !!(cfg.ritual && !instant), preReady: false, wound: null, confuse: null, xueBuff: 0,
@@ -6013,7 +6035,8 @@ function finishBattleNow() {
     let guard = 0;
     while (battle && !battle.done && guard++ < 3000) battleTick();
 }
-function skipBattle() { if (battle) finishBattleNow(); }
+function noSkip(b) { return !!(b && b.enemy && b.enemy.isEndless && b.enemy.isBoss && !(typeof ENDLESS_SYNC !== "undefined" && ENDLESS_SYNC)); }
+function skipBattle() { if (!battle) return; if (noSkip(battle)) { showToast("無限江湖首領戰無法跳過"); return; } finishBattleNow(); }
 
 function addRage(b, n) {
     if (n > 0) n = Math.round(n * (1 + (gearStat('rageGain') + talentStat('rageGain') + eb('rageGain') + (player.sectKey === 'shaolin' ? 2 * brkLv() : 0)) / 100));
@@ -6716,7 +6739,6 @@ function chooseAction(act) {
 function toggleManual() {
     const b = battle; if (!b) return;
     b.manual = !b.manual;
-    if (b.enemy && b.enemy.isEndless && player.endless && player.endless.run) player.endless.run.autoOn = !b.manual;   // Beta8.49：無限江湖預設手動，中途開啟自動後本趟之後的波數都沿用
     if (!b.manual && b.awaiting === 'action') { b.awaiting = false; doAction(b, autoChoose(b)); if (battle && !battle.done) scheduleBattle(350); }
     renderBattleHud();
 }
@@ -6984,6 +7006,7 @@ function renderBattleHud() {
     document.getElementById("bh-gauge-text").innerText = `速度倍率 ×${playerTempo().toFixed(2)}`;
     document.getElementById("bh-espd").innerText = `速度倍率 ×${enemyTempo(b).toFixed(2)}`;
     document.getElementById("manual-btn").innerText = b.manual ? "✋ 手動" : "🤖 自動";
+    { const sk = document.getElementById("skip-btn"); if (sk) { const ns = noSkip(b); sk.disabled = ns; sk.innerText = ns ? "🚫 不可跳過" : "⏩ 跳過"; } }
     if (b.awaiting) {
         const cw = b.charge && !b.charge.done;
         document.getElementById("bh-charge-text").innerText = "";

@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>江湖</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&display=swap" rel="stylesheet">
@@ -726,6 +726,10 @@
         .ts-sw.on::after { left: 27px; background: var(--accent-gold); }
         .ts-imp textarea { width: 100%; height: 70px; box-sizing: border-box; background: var(--t-0d0d0f, #0d0d0f); color: var(--text-main); border: 1px solid var(--border-color); border-radius: 4px; font-size: 0.7rem; }
         ::-webkit-scrollbar { width: 6px; height: 6px; } ::-webkit-scrollbar-thumb { background: var(--t-4a3f2e); border-radius: 3px; } ::-webkit-scrollbar-track { background: transparent; }
+        /* Beta8.46：手機上點兩下不再放大畫面；輸入框字級 16px，避免 iPhone 點輸入框時自動放大 */
+        html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+        button, .btn, input, label, select, textarea, [onclick] { touch-action: manipulation; }
+        @media (max-width: 899px) { input[type="text"], input:not([type]), textarea, select { font-size: 16px !important; } }
 </style>
 </head>
 <body>
@@ -2738,9 +2742,10 @@ function addAttr(k) {
     }
 }
 
-const GAME_VERSION = "Beta8.45", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-17";
+const GAME_VERSION = "Beta8.46", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-17";
 // 版本規則：小改動 → 小數點第二位（4.01、4.02…）；大改動 → 小數點第一位（4.1、4.2…）
 const CHANGELOG = [
+    { v: "Beta8.46", d: "2026-12-17", items: ["手機網頁：快速點兩下不再把畫面放大，也不能用兩指縮放；點輸入框（取名、改名、存檔碼）時 iPhone 不再自動放大"] },
     { v: "Beta8.45", d: "2026-12-17", items: ["修正越玩越卡：戰鬥紀錄以前會無限累積（打 40 場就有近 2,000 行），每加一行都要重排整個紀錄；現在只保留最近 300 行",
         "手機戰鬥效能優化：門派氛圍粒子減量、改用較省效能的光暈畫法；首領戰金框在手機上改為靜態（不再每幀重畫整個戰鬥畫面）"] },
     { v: "Beta8.44", d: "2026-12-17", items: ["可以隨時更改姓名：在「人物」頁點自己的名字（旁邊有 ✏️），輸入新名字按確定，最多 12 個字",

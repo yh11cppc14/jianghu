@@ -96,6 +96,7 @@
         :root[data-paper="off"] body::after { display: none; }
         /* 首領戰：鎏金流光外框＋敵方石刻區塊 */
         .bo-card.boss-fx { border: 1px solid transparent; background: linear-gradient(var(--t-141417), var(--t-141417)) padding-box, linear-gradient(110deg, var(--t-6b5a3a) 30%, #fff3c4 45%, #d4af37 50%, var(--t-6b5a3a) 65%) border-box; background-size: 100% 100%, 300% 100%; animation: goldEdgeFlow 3.5s linear infinite; }
+        @media (max-width: 899px) { .bo-card.boss-fx { animation: none; background-position: 0 0, 30% 0; } }
         @keyframes goldEdgeFlow { 0% { background-position: 0 0, 100% 0; } 100% { background-position: 0 0, -200% 0; } }
         .bo-card.boss-fx .bh-enemy, .bo-card.stone-me .bh-me { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05' numOctaves='5' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .8 0 0 0 0 .82 0 0 0 0 .8 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); box-shadow: inset 1px 1px 0 rgba(255,255,255,0.10), inset -2px -2px 0 rgba(0,0,0,0.45); }
         .bo-card.boss-fx #bh-name { text-shadow: 0 -1px 0 rgba(0,0,0,0.8), 0 1px 0 rgba(255,255,255,0.15); }
@@ -105,8 +106,8 @@
         @keyframes goldShine { 0%, 35% { left: -60%; } 100% { left: 130%; } }
         @keyframes goldGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(212,175,55,0); } 50% { box-shadow: 0 0 14px 1px rgba(212,175,55,0.45); } }
         /* 戰鬥氛圍粒子：依門派 */
-        .amb-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; border-radius: inherit; }
-        .amb-p { position: absolute; border-radius: 50%; opacity: 0; animation: ambFall linear infinite; }
+        .amb-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; border-radius: inherit; contain: strict; }
+        .amb-p { position: absolute; border-radius: 50%; opacity: 0; animation: ambFall linear infinite; will-change: transform, opacity; }
         .amb-p.up { animation-name: ambRise; }
         .amb-p.leaf { border-radius: 0 100% 0 100%; animation-name: ambLeaf; }
         @keyframes ambFall { 0% { transform: translate(0, -20px); opacity: 0; } 10% { opacity: var(--o, 0.6); } 90% { opacity: var(--o, 0.6); } 100% { transform: translate(var(--dx, 20px), 105vh); opacity: 0; } }
@@ -556,6 +557,7 @@
         @keyframes coinUp { 0% { transform: translateY(40px) scale(0.5); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-160px) scale(1.1); opacity: 0; } }
         .battle-hud .bar { height: 8px; background: var(--t-2a2a30); border-radius: 4px; overflow: hidden; margin: 3px 0 6px; }
         .battle-hud .bar > div { height: 100%; width: 0; transition: width 0.3s; }
+        .battle-hud .bar { contain: size layout; } #bh-pg, #bh-eg { transition: none; }   /* Beta8.45：血條、行動條改變寬度時不牽動整個戰鬥畫面重新排版；行動條每格都在更新，不需要補間 */
         .bh-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.78rem; flex-wrap: wrap; }
         .bh-actions { display: flex; gap: 6px; margin-top: 4px; flex-wrap: wrap; align-items: center; }
         .bh-actions .btn { margin-top: 0; width: auto; flex: 1; padding: 6px 8px; font-size: 0.78rem; }
@@ -811,7 +813,7 @@
     </header>
 
     <div class="stats-panel">
-        <div class="stat-item"><span class="stat-label">俠士：</span><span class="stat-value" id="disp-name">-</span></div>
+        <div class="stat-item"><span class="stat-label">俠士：</span><span class="stat-value" id="disp-name" onclick="renameStart()" style="cursor:pointer;" title="點一下更改姓名">-</span></div>
         <div class="stat-item"><span class="stat-label">門派：</span><span class="stat-value" id="disp-sect">-</span></div>
         <div class="stat-item" style="grid-column: span 2; display: flex; align-items: center; justify-content: space-between; background: var(--t-202026); padding: 4px 8px; border-radius: 4px; margin: 2px 0;">
             <span class="stat-label" style="font-weight:bold; color:var(--accent-gold);">人物等級：</span>
@@ -855,6 +857,10 @@
             <div class="bar gauge" style="height:7px;"><div id="bh-eg" style="background: linear-gradient(90deg, #b9770e, #f1c40f);"></div></div>
         </div>
         <div id="bo-log"></div>
+        <div class="bh-actions" id="bo-after" style="display:none;">
+            <button class="btn btn-primary" id="bo-again" onclick="battleAgain()">⚔️ 繼續戰鬥</button>
+            <button class="btn" onclick="closeBattleOverlay()">🏯 返回城鎮</button>
+        </div>
         <div class="bh-side bh-me">
             <div class="bh-row"><span style="color:var(--text-dim)">我方行動條</span><span id="bh-gauge-text" style="font-size:0.72rem;">-</span></div>
             <div class="bar gauge" style="height:7px;"><div id="bh-pg" style="background: linear-gradient(90deg, #b9770e, #f1c40f);"></div></div>
@@ -889,7 +895,7 @@
             <button class="btn" id="speed-btn" onclick="toggleSpeed()">1x</button>
             <button class="btn" onclick="skipBattle()">⏩ 跳過</button>
         </div>
-        <div class="bh-actions"><button class="btn btn-primary" id="bo-close" onclick="closeBattleOverlay()" style="display:none;">關閉戰鬥畫面</button></div>
+        <div class="bh-actions"><button class="btn btn-primary" id="bo-close" onclick="closeBattleOverlay()" style="display:none;">🏯 返回城鎮</button></div>
         <div id="fx-layer"></div>
     </div>
     <div id="bh-help" onclick="if(event.target===this) closeBattleHelp()"><div class="hp-card">
@@ -1293,10 +1299,11 @@ function battleAmbience(b) {
     const A = AMB[want]; if (!A) return;
     layer = document.createElement("div"); layer.className = "amb-layer"; layer.dataset.k = want;
     const R = (a) => a[0] + Math.random() * (a[1] - a[0]);
-    for (let i = 0; i < A.n; i++) {
-        const p = document.createElement("div"), sz = R(A.s);
+    const nP = window.innerWidth < 900 ? Math.ceil(A.n * 0.55) : A.n;   // Beta8.45：手機粒子減量
+    for (let i = 0; i < nP; i++) {
+        const p = document.createElement("div"), sz = R(A.s) * (A.cls === "leaf" ? 1 : 1.6);
         p.className = "amb-p " + A.cls;
-        p.style.cssText = `left:${Math.random() * 100}%;${A.cls === "up" ? "bottom:-10px" : "top:0"};width:${sz}px;height:${A.cls === "leaf" ? sz * 0.55 : sz}px;background:${A.c};box-shadow:0 0 6px ${A.g};--o:${A.o};--dx:${Math.round(R(A.dx))}px;animation-duration:${R(A.t).toFixed(1)}s;animation-delay:${(-Math.random() * 10).toFixed(1)}s`;
+        p.style.cssText = `left:${Math.random() * 100}%;${A.cls === "up" ? "bottom:-10px" : "top:0"};width:${sz}px;height:${A.cls === "leaf" ? sz * 0.55 : sz}px;background:${A.cls === "leaf" ? A.c : `radial-gradient(circle, ${A.c} 0 45%, ${A.g} 60%, transparent 72%)`};--o:${A.o};--dx:${Math.round(R(A.dx))}px;animation-duration:${R(A.t).toFixed(1)}s;animation-delay:${(-Math.random() * 10).toFixed(1)}s`;
         layer.appendChild(p);
     }
     card.insertBefore(layer, card.firstChild);
@@ -2534,7 +2541,7 @@ function getReqExp(lv) {
 function updateUI() {
     try { applyMode(); } catch (e) {}
     try { const ts = document.getElementById("tab-skill"); if (ts && ts.classList.contains("active")) renderTalents(); } catch (e) {}
-    { const tl = talentTitle(); document.getElementById("disp-name").innerHTML = esc(player.name) + (tl ? ` <span style="color:var(--accent-gold);font-size:0.8em;">「${esc(tl)}」</span>` : ""); }
+    { const dn = document.getElementById("disp-name"), tl = talentTitle(); if (dn && !dn.querySelector("input")) dn.innerHTML = esc(player.name) + (tl ? ` <span style="color:var(--accent-gold);font-size:0.8em;">「${esc(tl)}」</span>` : "") + ` <span style="font-size:0.75em;opacity:0.7;">✏️</span>`; }
     document.getElementById("disp-sect").innerHTML = `<span style="display:inline-flex;align-items:center;gap:5px;">${sectIcon(player.sectKey, 20)}${sectDB[player.sectKey].name}</span>`;
     document.getElementById("disp-lv").innerText = player.level >= MAX_PLAYER_LEVEL ? `LV.${MAX_PLAYER_LEVEL} (滿級)` : `LV.${player.level}`;
     
@@ -2731,9 +2738,14 @@ function addAttr(k) {
     }
 }
 
-const GAME_VERSION = "Beta8.43", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-17";
+const GAME_VERSION = "Beta8.45", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-17";
 // 版本規則：小改動 → 小數點第二位（4.01、4.02…）；大改動 → 小數點第一位（4.1、4.2…）
 const CHANGELOG = [
+    { v: "Beta8.45", d: "2026-12-17", items: ["修正越玩越卡：戰鬥紀錄以前會無限累積（打 40 場就有近 2,000 行），每加一行都要重排整個紀錄；現在只保留最近 300 行",
+        "手機戰鬥效能優化：門派氛圍粒子減量、改用較省效能的光暈畫法；首領戰金框在手機上改為靜態（不再每幀重畫整個戰鬥畫面）"] },
+    { v: "Beta8.44", d: "2026-12-17", items: ["可以隨時更改姓名：在「人物」頁點自己的名字（旁邊有 ✏️），輸入新名字按確定，最多 12 個字",
+        "戰鬥結束後，在畫面中間（戰鬥過程下方）新增【繼續戰鬥】與【返回城鎮】：繼續戰鬥會再打一場同類型的戰鬥（首領戰為【再次挑戰】，一樣消耗戰意）",
+        "戰鬥畫面開著時收起底部工具列，按鈕不再被擋住"] },
     { v: "Beta8.43", d: "2026-12-17", items: ["Beta版與正式版的角色存檔各自獨立：兩邊各有 6 格，在標題畫面切換模式就換成那一邊的角色；之前的存檔都歸 Beta版",
         "正式版不能讀取或匯入 Beta版的角色（避免測試角色帶進正式版）；Beta版可以匯入正式版的角色來測試",
         "「💾 存檔」裡的自動備份也分兩邊，只列出目前模式的備份",
@@ -2960,6 +2972,23 @@ function refreshQuickFab() {
     document.getElementById("fab-quick-s").innerText = player.quick ? "快速：開" : "快速：關";
 }
 function toggleQuick() { player.quick = !player.quick; refreshQuickFab(); showToast(player.quick ? "⚡ 快速戰鬥：開（略過戰鬥畫面，只顯示結果）" : "快速戰鬥：關"); saveGame(); }
+// Beta8.44：隨時更改姓名（點人物頁的名字）
+function renameStart() {
+    const dn = document.getElementById("disp-name"); if (!dn || dn.querySelector("input")) return;
+    dn.onclick = null; const lb = dn.parentElement && dn.parentElement.querySelector(".stat-label"); if (lb) lb.style.whiteSpace = "nowrap";
+    dn.innerHTML = `<span style="display:inline-flex; gap:4px; align-items:center; max-width:100%;"><input id="rn-in" maxlength="12" value="${esc(player.name)}" style="width:6em; min-width:0; flex:1; padding:3px 5px; background:var(--t-0d0d0f); border:1px solid var(--accent-gold); color:#fff; border-radius:4px; font-family:inherit; font-size:0.9rem;" onkeydown="if(event.key==='Enter')renameDone(true); if(event.key==='Escape')renameDone(false);"><button class="btn" style="width:auto; flex:none; margin:0; padding:3px 6px; font-size:0.72rem; white-space:nowrap;" onclick="event.stopPropagation(); renameDone(true)">確定</button><button class="btn" style="width:auto; flex:none; margin:0; padding:3px 6px; font-size:0.72rem; white-space:nowrap;" onclick="event.stopPropagation(); renameDone(false)">取消</button></span>`;
+    const i = document.getElementById("rn-in"); i.focus(); i.select();
+}
+function renameDone(ok) {
+    const dn = document.getElementById("disp-name"), i = document.getElementById("rn-in"); if (!dn) return;
+    if (ok && i) {
+        const n = i.value.replace(/\s+/g, " ").trim().slice(0, 12);
+        if (!n) { showToast("姓名不能空白"); return; }
+        if (n !== player.name) { const o = player.name; player.name = n; logCombat(`✏️ 你改名為【${n}】（原名：${o}）。`, "event"); showToast(`✏️ 已改名為【${n}】`); saveGame(); }
+    }
+    dn.innerHTML = ""; setTimeout(() => { dn.onclick = renameStart; }, 0);
+    updateUI();
+}
 function setFabs(on) { document.getElementById("fab-dock").classList.toggle("on", !!on); document.body.classList.toggle("has-dock", !!on); }
 // 戰鬥紀錄浮層／提示
 let logOvOpen = false, toastTimer = null;
@@ -2974,6 +3003,7 @@ function showToast(msg) {
     t.innerText = msg; t.style.display = "block";
     clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.style.display = "none"; }, 3000);
 }
+const LOG_KEEP = 300; let _logNeedScroll = false;
 function logCombat(msg, type = "") {
     if (quietLog) return;
     const box = document.getElementById("combat-log");
@@ -2981,11 +3011,13 @@ function logCombat(msg, type = "") {
     div.className = `log-entry ${type}`;
     div.innerText = msg;
     box.appendChild(div);
-    box.scrollTop = box.scrollHeight;
+    // Beta8.45：紀錄只保留最近 LOG_KEEP 行（以前會無限累積，玩久了每加一行都要重排上千行，手機會越來越卡）
+    if (box.childElementCount > LOG_KEEP + 50) while (box.childElementCount > LOG_KEEP) box.firstElementChild.remove();
+    if (!boOpen) box.scrollTop = box.scrollHeight; else _logNeedScroll = true;
     if (logOvOpen) { const ob = document.getElementById("log-ov-box"); if (ob) { ob.appendChild(div.cloneNode(true)); ob.scrollTop = ob.scrollHeight; } }
     if (boOpen) {
         const bl = document.getElementById("bo-log");
-        if (bl) { bl.appendChild(div.cloneNode(true)); bl.scrollTop = bl.scrollHeight; }
+        if (bl) { bl.appendChild(div.cloneNode(true)); if (bl.childElementCount > LOG_KEEP + 50) while (bl.childElementCount > LOG_KEEP) bl.firstElementChild.remove(); bl.scrollTop = bl.scrollHeight; }
         try { fxFromLog(msg); renderChips(); } catch (e) {}
     }
 }
@@ -4313,7 +4345,8 @@ function startBoss(key, instant) {
     const lock = bossUnlockInfo(bd);
     if (lock) { logCombat(`尚未解鎖：${lock}。`, "bad"); return; }
     if (player.hp <= 0) { logCombat("氣血耗盡，請先打坐調息！", "bad"); return; }
-    if (player.will < BOSS_WILL_COST) { logCombat(`戰意不足（${player.will}/${BOSS_WILL_COST}），先去打幾場普通戰鬥吧。`, "bad"); return; }
+    if (player.will < BOSS_WILL_COST) { logCombat(`戰意不足（${player.will}/${BOSS_WILL_COST}），先去打幾場普通戰鬥吧。`, "bad"); if (boOpen && !battle) showToast(`戰意不足（${player.will}/${BOSS_WILL_COST}）`); return; }
+    boRepeatNext = { f: () => startBoss(key), l: "⚔️ 再次挑戰", t: Date.now() };
     quietLog = false;
     if (!instant && player.quick) { instant = true; quietLog = true; }
     if (!instant) openBattleOverlay();
@@ -5394,6 +5427,7 @@ function closeBattleOverlay() {
     if (battle) return;
     boOpen = false;
     document.body.style.overflow = "";
+    if (_logNeedScroll) { _logNeedScroll = false; const cl = document.getElementById("combat-log"); if (cl) cl.scrollTop = cl.scrollHeight; }
     battleAmbience(null);
     renderBattleHud();
     updateUI();
@@ -5776,9 +5810,18 @@ const BATTLE_DELAY = { 1: 900, 2: 450 };
 const POTIONS_PER_BATTLE = 3, POTION_HEAL = 0.60;
 const MP_PILLS_PER_BATTLE = 2, MP_PILL = 50;   // 戰鬥中調息丸：每場 2 次，各回復 50 內力（不消耗行動，一回合限一次）   // 戰鬥中金創藥：每場次數與回復比例
 
+// Beta8.44：戰鬥結束後在畫面中間提供「繼續戰鬥」（同一種戰鬥再打一場）與「返回城鎮」
+let boRepeat = null, boRepeatNext = null, boRepeatLabel = "";
+function battleAgain() {
+    if (battle || typeof boRepeat !== "function") return;
+    if (player.hp <= 0) { showToast("氣血耗盡，請先打坐調息"); return; }
+    const f = boRepeat; f();
+    if (!battle && boOpen) renderBattleHud();
+}
 function startCombat(type, instant) {
     if (battle) { logCombat("戰鬥進行中！", "bad"); return; }
     if (player.hp <= 0) { logCombat("氣血耗盡，請先打坐調息！", "bad"); return; }
+    boRepeatNext = { f: () => startCombat(type), l: "⚔️ 繼續戰鬥", t: Date.now() };
     triggerActionProgress();
     quietLog = false;
     if (!instant && player.quick) { instant = true; quietLog = true; }
@@ -5818,6 +5861,7 @@ function startCombat(type, instant) {
 
 // 建立戰鬥狀態；instant = true 時立即打完（模擬測試用），否則逐回合播放
 function beginBattle(cfg, instant) {
+    { const rn = boRepeatNext && Date.now() - boRepeatNext.t < 1000 ? boRepeatNext : null; boRepeat = rn ? rn.f : null; boRepeatLabel = rn ? rn.l : ""; boRepeatNext = null; }
     ["bh-etip", "bh-ptip"].forEach(id => { const t = document.getElementById(id); if (t) { t.style.display = "none"; t.dataset.k = ""; } });
     if (pillOf() && pillOf().preheal) { player.hp = getMaxHP(); logCombat(`🔥 【${pillOf().name}】藥力護體，開戰前氣血回滿。`, "supreme"); }
     battle = {
@@ -6848,7 +6892,11 @@ function renderBattleHud() {
         document.getElementById("pre-start").disabled = !battle.preReady;
         document.getElementById("pre-skip").style.display = battle.preReady ? "none" : "block";
     }
-    document.getElementById("bo-close").style.display = (!locked && boOpen) ? "block" : "none";
+    { const done = !locked && boOpen, rep = done && typeof boRepeat === "function";
+      document.getElementById("bo-after").style.display = done && rep ? "flex" : "none";
+      document.getElementById("bo-close").style.display = done && !rep ? "block" : "none";
+      const fd = document.getElementById("fab-dock"); if (fd) fd.style.visibility = boOpen ? "hidden" : "";   // 戰鬥畫面開著時收起底部工具列，避免擋住按鈕
+      if (done && rep) { const ab = document.getElementById("bo-again"); if (ab) ab.innerText = boRepeatLabel || "⚔️ 繼續戰鬥"; } }
     paintHp();
     if (!locked) {
         document.getElementById("bh-choices").style.display = "none";

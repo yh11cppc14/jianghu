@@ -557,7 +557,7 @@
         @keyframes coinUp { 0% { transform: translateY(40px) scale(0.5); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-160px) scale(1.1); opacity: 0; } }
         .battle-hud .bar { height: 8px; background: var(--t-2a2a30); border-radius: 4px; overflow: hidden; margin: 3px 0 6px; }
         .battle-hud .bar > div { height: 100%; width: 0; transition: width 0.3s; }
-        .battle-hud .bar { contain: size layout; } #bh-pg, #bh-eg { transition: none; }   /* Beta8.45：血條、行動條改變寬度時不牽動整個戰鬥畫面重新排版；行動條每格都在更新，不需要補間 */
+        .battle-hud .bar { contain: size layout; }   /* Beta8.45：血條、行動條改變寬度時不牽動整個戰鬥畫面重新排版 */
         .bh-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.78rem; flex-wrap: wrap; }
         .bh-actions { display: flex; gap: 6px; margin-top: 4px; flex-wrap: wrap; align-items: center; }
         .bh-actions .btn { margin-top: 0; width: auto; flex: 1; padding: 6px 8px; font-size: 0.78rem; }
@@ -2742,9 +2742,10 @@ function addAttr(k) {
     }
 }
 
-const GAME_VERSION = "Beta8.46", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-17";
+const GAME_VERSION = "Beta8.47", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-17";
 // 版本規則：小改動 → 小數點第二位（4.01、4.02…）；大改動 → 小數點第一位（4.1、4.2…）
 const CHANGELOG = [
+    { v: "Beta8.47", d: "2026-12-17", items: ["行動條恢復流暢的補間動畫（Beta8.45 優化時拿掉，造成一格一格跳動）"] },
     { v: "Beta8.46", d: "2026-12-17", items: ["手機網頁：快速點兩下不再把畫面放大，也不能用兩指縮放；點輸入框（取名、改名、存檔碼）時 iPhone 不再自動放大"] },
     { v: "Beta8.45", d: "2026-12-17", items: ["修正越玩越卡：戰鬥紀錄以前會無限累積（打 40 場就有近 2,000 行），每加一行都要重排整個紀錄；現在只保留最近 300 行",
         "手機戰鬥效能優化：門派氛圍粒子減量、改用較省效能的光暈畫法；首領戰金框在手機上改為靜態（不再每幀重畫整個戰鬥畫面）"] },

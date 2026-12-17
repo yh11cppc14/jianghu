@@ -1347,7 +1347,7 @@ function sfxVolNow() { const v = Number(JH_SET.sfxVol); return Math.max(0, Math.
 function setVol(k, v) {
     JH_SET[k] = Math.max(0, Math.min(100, Math.round(Number(v) || 0))); saveSettings();
     const lb = document.getElementById("vol-" + k); if (lb) lb.innerText = JH_SET[k];
-    if (k === 'musicVol') { const el = bgmCur && bgmEl[bgmCur]; if (el && !bgmFadeT) el.volume = bgmVol(); if (bgmGain && AC) bgmGain.gain.value = Math.max(0.0001, bgmVol()); }
+    if (k === 'musicVol') { const S = bgmCurSlot(); if (S && !bgmFadeT) slotSetV(S, bgmVol()); if (bgmGain && AC) bgmGain.gain.value = Math.max(0.0001, bgmVol()); }
     if (k === 'sfxVol') { if (AC_MASTER) AC_MASTER.gain.value = sfxVolNow(); clearTimeout(setVol._t); setVol._t = setTimeout(() => { _sfxLast = 0; sfxAttack(true, false, false); }, 150); }
 }
 function saveSettings() { try { localStorage.setItem('jh_settings', JSON.stringify(JH_SET)); } catch (e) {} }
@@ -1611,7 +1611,7 @@ function bgmUiKey() { const f = uiFixed(); if (f) return f; if (!bgmUiPick) bgmU
 function isUiTrack(k) { return UI_TRACKS.some(t => t[0] === k); }
 function setUiTrack(k) {
     JH_SET.uiTrack = k; saveSettings(); sfxClick();
-    UI_TRACKS.forEach(t => { const el = bgmEl[t[0]]; if (el) el.loop = !!uiFixed(); });
+    BGM_SLOTS.forEach(S => { if (S && isUiTrack(S.key)) S.el.loop = !!uiFixed(); });
     if (k !== "random") bgmUiPick = null; else if (!bgmUiPick && isUiTrack(bgmCur)) bgmUiPick = bgmCur;
     if (JH_SET.music !== false && !bgmSynth && isUiTrack(bgmWant()) ) bgmFadeTo(bgmWant());
     const r = document.getElementById("ui-track-seg"); if (r) r.outerHTML = uiTrackSegHtml();
@@ -1621,7 +1621,38 @@ function uiTrackSegHtml() {
     return `<div class="ts-seg" id="ui-track-seg" style="flex:none;">${[["random", "隨機"]].concat(UI_TRACKS).map(t => `<button class="${t[0] === cur ? "on" : ""}" onclick="setUiTrack('${t[0]}')">${t[1]}</button>`).join("")}</div>`;
 }
 function bgmVol() { const v = Number(JH_SET.musicVol); return Math.max(0, Math.min(1, (isNaN(v) ? 55 : v) / 100)); }
-const bgmEl = {}; let bgmCur = null, bgmFadeT = null, bgmWatch = null, bgmSynth = false;
+// Beta8.50：改用兩個固定的播放器輪流換曲（A／B 交叉淡入淡出），音量用 WebAudio 增益控制。
+// 原因：iPhone 不允許程式自己調 audio.volume、也不允許沒有點擊就播放新建立的 audio，導致進戰鬥時介面曲停不下來、戰鬥曲放不出來。
+// 兩個播放器在玩家第一次點擊時就「解鎖」，之後換歌只換音源，iPhone 也能正常切換。
+let bgmCur = null, bgmFadeT = null, bgmWatch = null, bgmSynth = false;
+const bgmPos = {}, bgmBad = {};
+const BGM_SLOTS = [];
+function bgmSlot(i) {
+    if (BGM_SLOTS[i]) return BGM_SLOTS[i];
+    const el = new Audio(); el.preload = "auto"; el.playsInline = true; el.setAttribute("playsinline", "");
+    const S = { el, key: null, g: null, v: 0 };
+    try { const a = ac(); if (a) { const src = a.createMediaElementSource(el), g = a.createGain(); g.gain.value = 0; src.connect(g); g.connect(a.destination); S.g = g; el.volume = 1; } } catch (e) { S.g = null; }
+    if (!S.g) el.volume = 0;
+    el.addEventListener("error", () => { if (S.key && el.src) { bgmBad[S.key] = true; if (bgmCurSlot() === S) bgmFallback(); } });
+    el.addEventListener("ended", () => {   // 介面曲隨機模式：一首播完換另一首
+        const k = S.key; if (!k) return; bgmPos[k] = 0;
+        if (!isUiTrack(k) || uiFixed()) return;
+        bgmUiPick = uiRandPick(k);
+        if (bgmCur === k && JH_SET.music !== false && !bgmSynth) { bgmCur = null; bgmFadeTo(bgmWant()); }
+    });
+    return (BGM_SLOTS[i] = S);
+}
+function slotSetV(S, v) { S.v = Math.max(0, Math.min(1, v)); if (S.g) { try { S.g.gain.value = S.v; } catch (e) {} } else { try { S.el.volume = S.v; } catch (e) {} } }
+function bgmCurSlot() { return BGM_SLOTS.find(S => S && S.key === bgmCur && !S.el.paused) || BGM_SLOTS.find(S => S && S.key === bgmCur) || null; }
+let bgmPrimed = false;
+function bgmPrime() {   // 第一次點擊時解鎖兩個播放器（iPhone 需要）
+    if (bgmPrimed) return; bgmPrimed = true;
+    try { const a = ac(); if (a && a.state === "suspended") a.resume(); } catch (e) {}
+    for (let i = 0; i < 2; i++) {
+        const S = bgmSlot(i);
+        if (!S.key) { try { S.el.src = BGM_FILES.ui; S.key = null; const p = S.el.play(); if (p && p.then) p.then(() => { if (!S.key) S.el.pause(); }).catch(() => {}); } catch (e) {} }
+    }
+}
 function bgmWant() {
     const b = battle;
     if (b && b.enemy && !b.instant) {
@@ -1632,33 +1663,35 @@ function bgmWant() {
     try { if (endlessRunActive()) return "endless"; } catch (e) {}
     return bgmUiKey();
 }
-function bgmTrack(k) {
-    if (bgmEl[k]) return bgmEl[k];
-    const el = new Audio(BGM_FILES[k]); el.loop = isUiTrack(k) ? !!uiFixed() : true; el.preload = "auto"; el.volume = 0;
-    el.addEventListener("error", () => { el._bad = true; });
-    if (isUiTrack(k)) el.addEventListener("ended", () => {   // 隨機模式：一首播完換另一首
-        el._pos = 0; if (uiFixed()) return;
-        bgmUiPick = uiRandPick(k);
-        if (bgmCur === k && JH_SET.music !== false && !bgmSynth) bgmFadeTo(bgmWant());
-    });
-    return (bgmEl[k] = el);
-}
 function bgmFadeTo(k) {
     if (bgmCur === k) return;
-    const next = bgmTrack(k), prev = bgmCur && bgmEl[bgmCur];
+    if (bgmBad[k]) { bgmCur = k; bgmFallback(); return; }
+    const prev = bgmCurSlot();
+    const next = BGM_SLOTS.find(S => S && S !== prev && S.key === k) || bgmSlot(prev === BGM_SLOTS[0] ? 1 : 0);
+    if (prev && prev !== next && prev.key) { try { bgmPos[prev.key] = prev.el.currentTime; } catch (e) {} }
     bgmCur = k;
-    if (next._bad) { bgmFallback(); return; }
-    try { next.currentTime = next._pos || 0; } catch (e) {}
-    const p = next.play(); if (p && p.catch) p.catch(() => {});
+    const el = next.el;
+    if (next.key !== k || !el.src) {
+        next.key = k; slotSetV(next, 0);
+        el.src = BGM_FILES[k];
+        const pos = bgmPos[k] || 0;
+        if (pos > 0) el.addEventListener("loadedmetadata", () => { try { if (next.key === k) el.currentTime = pos; } catch (e) {} }, { once: true });
+    } else { try { if (bgmPos[k]) el.currentTime = bgmPos[k]; } catch (e) {} }
+    el.loop = isUiTrack(k) ? !!uiFixed() : true;
+    const p = el.play(); if (p && p.catch) p.catch(() => {});
     if (bgmFadeT) clearInterval(bgmFadeT);
     bgmFadeT = setInterval(() => {
         let done = true;
-        if (prev && prev !== next) { prev.volume = Math.max(0, prev.volume - 0.05); if (prev.volume > 0) done = false; else { prev._pos = prev.currentTime; prev.pause(); } }
-        next.volume = Math.min(bgmVol(), next.volume + 0.05); if (next.volume < bgmVol()) done = false;
+        BGM_SLOTS.forEach(S => {
+            if (!S || S === next) return;
+            if (S.v > 0) { slotSetV(S, S.v - 0.05); done = false; }
+            else if (!S.el.paused) { if (S.key) { try { bgmPos[S.key] = S.el.currentTime; } catch (e) {} } S.el.pause(); }
+        });
+        if (next.v < bgmVol()) { slotSetV(next, Math.min(bgmVol(), next.v + 0.05)); done = false; }
+        else if (next.v > bgmVol()) slotSetV(next, bgmVol());
         if (done) { clearInterval(bgmFadeT); bgmFadeT = null; }
     }, 60);
 }
-function bgmFadeTo2(el) { if (bgmFadeT) return; bgmFadeT = setInterval(() => { el.volume = Math.min(bgmVol(), el.volume + 0.05); if (el.volume >= bgmVol()) { clearInterval(bgmFadeT); bgmFadeT = null; } }, 60); }
 function bgmFallback() {   // 音檔讀不到時（例如單獨開啟 html 檔）改用合成古琴
     if (bgmSynth) return; bgmSynth = true;
     const a = ac(); if (!a) return;
@@ -1670,9 +1703,9 @@ function bgmStart() {
     if (JH_SET.music === false) return;
     if (!bgmWatch) bgmWatch = setInterval(() => {
         if (JH_SET.music === false) return;
-        const cur = bgmCur && bgmEl[bgmCur];
-        if (cur && cur._bad) { bgmFallback(); return; }
-        if (cur && cur.paused && !bgmFadeT && !cur.ended) { const p = cur.play(); if (p && p.catch) p.catch(() => {}); if (cur.volume < bgmVol()) bgmFadeTo2(cur); }
+        if (bgmCur && bgmBad[bgmCur]) { bgmFallback(); return; }
+        const S = bgmCurSlot();
+        if (S && S.el.paused && !bgmFadeT && !S.el.ended) { const p = S.el.play(); if (p && p.catch) p.catch(() => {}); if (S.v < bgmVol()) { const k = bgmCur; bgmCur = null; bgmFadeTo(k); } }
         if (!bgmSynth) bgmFadeTo(bgmWant());
     }, 700);
     bgmFadeTo(bgmWant());
@@ -1680,7 +1713,7 @@ function bgmStart() {
 function bgmStop() {
     if (bgmWatch) { clearInterval(bgmWatch); bgmWatch = null; }
     if (bgmFadeT) { clearInterval(bgmFadeT); bgmFadeT = null; }
-    Object.values(bgmEl).forEach(el => { try { el._pos = el.currentTime; el.pause(); el.volume = 0; } catch (e) {} });
+    BGM_SLOTS.forEach(S => { if (!S) return; try { if (S.key) bgmPos[S.key] = S.el.currentTime; S.el.pause(); slotSetV(S, 0); } catch (e) {} });
     bgmCur = null;
     if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
     if (bgmGain && AC) { const g = bgmGain; try { g.gain.cancelScheduledValues(AC.currentTime); g.gain.setValueAtTime(g.gain.value, AC.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + 0.6); } catch (e) {} setTimeout(() => { try { g.disconnect(); } catch (e) {} }, 800); }
@@ -1729,8 +1762,9 @@ function sfxVictory() {   // 首領勝利：鑼聲＋上揚五聲音階
 }
 function sfxHurt(crit) { if (!sfxOK()) return; const t = AC.currentTime; sfxTone(t, crit ? 120 : 95, 40, crit ? 0.3 : 0.18, crit ? 0.45 : 0.3); sfxNoise(t, 0.12, 600, 1, 0.2); }
 // 第一次點擊畫面時解鎖音訊（瀏覽器規定要有使用者操作才能出聲）
-document.addEventListener("pointerdown", () => { ac(); if (JH_SET.music !== false) bgmStart(); }, { once: true, capture: true });
+document.addEventListener("pointerdown", () => { ac(); bgmPrime(); if (JH_SET.music !== false) bgmStart(); }, { once: true, capture: true });
 document.addEventListener("pointerdown", (ev) => { const el = ev.target.closest && ev.target.closest("button, .btn"); if (el && !el.disabled) sfxClick(); }, true);
+document.addEventListener("pointerdown", () => { if (AC && AC.state !== "running") { try { AC.resume(); } catch (e) {} } }, true);   // iPhone 切出再回來時音訊會被暫停，點一下就恢復
 
 function loadGame() {
     const cands = [];
@@ -2743,9 +2777,11 @@ function addAttr(k) {
     }
 }
 
-const GAME_VERSION = "Beta8.49", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-17";
+const GAME_VERSION = "Beta8.50", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-17";
 // 版本規則：小改動 → 小數點第二位（4.01、4.02…）；大改動 → 小數點第一位（4.1、4.2…）
 const CHANGELOG = [
+    { v: "Beta8.50", d: "2026-12-18", items: ["修正 iPhone／手機：進入戰鬥後仍在播介面音樂、戰鬥音樂沒有切換的問題（音樂播放器改寫，換歌與淡入淡出在手機上也能正常運作）",
+        "手機上的音樂音量滑桿現在也有效（以前 iPhone 不吃音量設定）"] },
     { v: "Beta8.49", d: "2026-12-17", items: ["內功、外功練到上限（LV.50）後，按鈕變灰不能再按，文字改為「已達上限」",
         "紫色（稀有）裝備進背包不再自動鎖定；橘色（傳說）、綠色（套裝）照舊自動鎖定",
         "無限江湖的戰鬥預設改為手動（自動戰鬥關閉）；中途按【自動】開啟後，這一趟之後的波數都會維持自動",

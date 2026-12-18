@@ -2826,9 +2826,10 @@ function addAttr(k) {
     }
 }
 
-const GAME_VERSION = "Beta8.93", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-17";
+const GAME_VERSION = "Beta8.94", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-17";
 // 版本規則：小改動 → 小數點第二位（4.01、4.02…）；大改動 → 小數點第一位（4.1、4.2…）
 const CHANGELOG = [
+    { v: "Beta8.94", d: "2026-12-18", items: ["無限江湖：波次後的增益三選一、奇遇、首領秘寶視窗右上角新增【－ 縮小】。縮小後下方出現小工具列，可以【📜 戰鬥紀錄】、【👹 剛才的敵人】（敵人的類型說明、戰鬥結束時身上的狀態，點一下看說明），看完按【🔼 返回選擇】"] },
     { v: "Beta8.93", d: "2026-12-18", items: ["新增「本命屬性」：每個門派有一項屬性效益特別高（人物頁會標「★本命」）——碧林敏捷（閃躲 0.4%、上限 85%）、梵羅體質（每點減傷 +0.1%、反擊傷害 +0.5%）、唐門定性（每點暗器傷害 +1%、爆擊傷害 +0.5%）、血煞體質（每點血河上限 +1%、血祭倍率 +0.003）、皙雪力量（每點破雪一擊 +0.3%）、太玄悟性（每點陽儀出招傷害 +0.3%）",
         "悟性新用途：每點怒氣獲得 +0.5%（所有門派）",
         "定性新用途：每點受到的爆擊傷害 -0.4%，最多 -40%（所有門派）",
@@ -4891,7 +4892,38 @@ function pickBuff(id) {
     setTimeout(endlessNextWave, run.instant ? 30 : 400);
 }
 function rerollBuff() { const run = endlessRec().run; if (!run || !run.pending || !(run.rerolls > 0)) return; run.rerolls--; run.pending = run.pendG ? rollGChoices(run) : rollBuffChoices(run, !!run.pendBoss); showBuffPick(); }
-function closeBuffPick() { const m = document.getElementById("rb-modal"); if (m) m.remove(); }
+function closeBuffPick() { const m = document.getElementById("rb-modal"); if (m) m.remove(); rbMinPill(false); }
+// ===== Beta8.94：無限江湖的獎勵／奇遇視窗可以縮小，先看戰鬥紀錄與剛才的敵人 =====
+let lastFoe = null;
+function rbMinimize(on) {
+    const m = document.getElementById("rb-modal"); if (!m) { rbMinPill(false); return; }
+    m.style.display = on ? "none" : "flex"; rbMinPill(on);
+}
+function rbMinPill(on) {
+    let p = document.getElementById("rb-minpill");
+    if (!on) { if (p) p.remove(); const f = document.getElementById("foe-pop"); if (f) f.remove(); return; }
+    if (!p) { p = document.createElement("div"); p.id = "rb-minpill"; document.body.appendChild(p); }
+    p.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom));z-index:10060;display:flex;gap:6px;background:var(--t-100d0a);border:1px solid #c9a227;border-radius:22px;padding:6px 8px;box-shadow:0 4px 16px rgba(0,0,0,0.6);max-width:94vw;";
+    const bs = "width:auto;margin:0;padding:6px 10px;font-size:0.78rem;white-space:nowrap;";
+    p.innerHTML = `<button class="btn btn-primary" style="${bs}" onclick="rbMinimize(false)">🔼 返回選擇</button><button class="btn" style="${bs}" onclick="openLogOv()">📜 戰鬥紀錄</button>${lastFoe ? `<button class="btn" style="${bs}" onclick="showFoeInfo()">👹 剛才的敵人</button>` : ""}`;
+}
+function showFoeInfo() {
+    const F = lastFoe; if (!F) return;
+    let m = document.getElementById("foe-pop"); if (m) m.remove();
+    m = document.createElement("div"); m.id = "foe-pop";
+    m.style.cssText = "position:fixed;inset:0;z-index:10055;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;padding:14px;";
+    m.onclick = e => { if (e.target === m) m.remove(); };
+    m.innerHTML = `<div style="width:100%;max-width:420px;max-height:80vh;overflow-y:auto;background:var(--t-100d0a);border:1px solid #c9a227;border-radius:8px;padding:12px;">
+        <div style="font-family:'Noto Serif TC',serif;color:#f5d76e;font-size:1rem;">第 ${F.wave} 波｜${esc(F.name)} LV.${F.lv}</div>
+        <div style="font-size:0.75rem;color:var(--text-dim);margin:3px 0 6px;">${F.res}，共 ${F.rounds} 回合｜敵方氣血 ${fmt(F.hp)}／${fmt(F.maxHp)}｜攻擊 ${fmt(F.atk)}</div>
+        ${F.chips ? `<div style="font-size:0.72rem;color:var(--text-dim);">戰鬥結束時敵人身上的狀態（點一下看說明）：</div><div class="chips" id="foe-chips" style="margin:4px 0 6px;">${F.chips}</div><div class="chip-tip" id="foe-tip" style="display:none;"></div>` : ""}
+        ${F.tip ? `<div style="font-size:0.74rem;color:#e8dcc0;line-height:1.5;word-break:break-all;">${esc(F.tip)}</div>` : ""}
+        <button class="btn" style="margin-top:8px;" onclick="document.getElementById('foe-pop').remove()">關閉</button></div>`;
+    document.body.appendChild(m);
+    const fc = document.getElementById("foe-chips"), ft = document.getElementById("foe-tip");
+    if (fc && ft) fc.querySelectorAll(".chip").forEach(c => c.onclick = () => { ft.style.display = "block"; ft.innerText = c.dataset.d || ""; });
+}
+const RB_MIN_BTN = `<button onclick="rbMinimize(true)" title="縮小視窗，先看戰鬥紀錄或剛才的敵人" style="position:absolute;top:6px;right:6px;width:auto;margin:0;padding:2px 8px;font-size:0.75rem;background:transparent;border:1px solid #c9a227;color:#f5d76e;border-radius:4px;cursor:pointer;">－ 縮小</button>`;
 function showBuffPick() {
     const run = endlessRec().run; if (!run || !run.pending) return;
     closeBuffPick();
@@ -4906,7 +4938,7 @@ function showBuffPick() {
             <div style="display:flex;flex-wrap:wrap;gap:3px;">${(x.tg || []).map(t => { const T = RB_TAG[t], c = bondCount(run, t), nx = T.t.find(z => z.k > c); return `<span style="font-size:0.58rem;border:1px solid ${T.c};color:${T.c};border-radius:3px;padding:0 3px;white-space:nowrap;">${T.n} ${c}${nx ? "/" + nx.k : "✓"}${!n && nx && c + 1 >= nx.k ? "↑" : ""}</span>`; }).join("")}</div>
             <div style="font-size:0.7rem;color:var(--t-d8d0c0);line-height:1.45;">${x.d}</div></div>`; }).join("");
     const have = Object.entries(run.buffs || {});
-    m.innerHTML = `<div style="width:100%;max-width:460px;background:var(--t-100d0a);border:1px solid var(--t-6b5a3a);border-radius:8px;padding:12px;">
+    m.innerHTML = `<div style="width:100%;max-width:460px;background:var(--t-100d0a);border:1px solid var(--t-6b5a3a);border-radius:8px;padding:12px;position:relative;">${RB_MIN_BTN}
         <div style="text-align:center;font-family:'Noto Serif TC',serif;color:var(--accent-gold);font-size:1.1rem;letter-spacing:3px;">無限機緣</div>
         <div style="text-align:center;font-size:0.7rem;color:var(--text-dim);margin:3px 0 8px;">${run.pendG ? "神秘老者傳功：三張絕品擇一。" : `突破第 ${run.cleared} 波${run.pendBoss ? "（至少一張稀有以上）" : ""}，擇一而行。`}增益只在這次挑戰有效。</div>
         ${runHpBar(run)}
@@ -5168,7 +5200,7 @@ function showEventResult(ev, op, lines, hp0, money0) {
                  dM ? `<span style="color:#e07a6a;">銀兩 ${fmt(dM)}</span>` : ""].filter(Boolean).join("　");
     const m = document.createElement("div"); m.id = "rb-modal";
     m.style.cssText = "position:fixed;inset:0;z-index:10050;background:var(--t-050408-086);display:flex;align-items:center;justify-content:center;padding:14px;";
-    m.innerHTML = `<div style="width:100%;max-width:420px;background:var(--t-100d0a);border:1px solid var(--t-6b5a3a);border-radius:8px;padding:12px;">
+    m.innerHTML = `<div style="width:100%;max-width:420px;background:var(--t-100d0a);border:1px solid var(--t-6b5a3a);border-radius:8px;padding:12px;position:relative;">${RB_MIN_BTN}
         <div style="text-align:center;font-family:'Noto Serif TC',serif;color:var(--accent-gold);font-size:1.1rem;letter-spacing:3px;">${E.ico} 奇遇・${E.n}</div>
         <div style="text-align:center;font-size:0.72rem;color:var(--text-dim);margin:4px 0 6px;">你選擇了「${op.t}」</div>
         <div style="border-top:1px solid var(--t-3a3022);padding-top:4px;">${body}</div>
@@ -5188,7 +5220,7 @@ function showEvent() {
     const btns = E.opts(run, ev).map((o, i) => `<div onclick="${o.dis ? "" : `resolveEvent(${i})`}" style="cursor:${o.dis ? "not-allowed" : "pointer"};opacity:${o.dis ? 0.45 : 1};border:1px solid var(--t-6b5a3a);border-radius:5px;background:var(--t-17130f);padding:7px 9px;margin-top:6px;">
         <div style="font-family:'Noto Serif TC',serif;font-weight:bold;font-size:0.9rem;color:var(--accent-gold);">${o.t}</div>
         <div style="font-size:0.7rem;color:var(--t-d8d0c0);line-height:1.45;margin-top:2px;">${o.d}${o.dis ? "（銀兩不足）" : ""}</div></div>`).join("");
-    m.innerHTML = `<div style="width:100%;max-width:420px;background:var(--t-100d0a);border:1px solid var(--t-6b5a3a);border-radius:8px;padding:12px;">
+    m.innerHTML = `<div style="width:100%;max-width:420px;background:var(--t-100d0a);border:1px solid var(--t-6b5a3a);border-radius:8px;padding:12px;position:relative;">${RB_MIN_BTN}
         <div style="text-align:center;font-family:'Noto Serif TC',serif;color:var(--accent-gold);font-size:1.1rem;letter-spacing:3px;">${E.ico} 奇遇・${E.n}</div>
         ${runHpBar(run, `💰 銀兩 ${fmt(player.money)}`)}
         <div style="font-size:0.76rem;color:var(--t-d8d0c0);line-height:1.6;margin:4px 0 2px;">${E.txt}</div>
@@ -5355,7 +5387,7 @@ function showRelicPick() {
             <div style="text-align:center;font-family:'Noto Serif TC',serif;font-weight:bold;color:#f5d76e;font-size:0.9rem;">${X.n}</div>
             <div style="font-size:0.68rem;color:#e8dcc0;line-height:1.45;word-break:break-all;">${X.d}</div></div>`; }).join("");
     const have = (run.relics || []).map(id => `${RELICS[id].ico}${RELICS[id].n}`).join("、");
-    m.innerHTML = `<div style="width:100%;max-width:440px;background:var(--t-100d0a);border:1px solid #c9a227;border-radius:8px;padding:12px;">
+    m.innerHTML = `<div style="width:100%;max-width:440px;background:var(--t-100d0a);border:1px solid #c9a227;border-radius:8px;padding:12px;position:relative;">${RB_MIN_BTN}
         <div style="text-align:center;font-family:'Noto Serif TC',serif;color:#f5d76e;font-size:1.1rem;letter-spacing:3px;">🏺 首領秘寶</div>
         <div style="text-align:center;font-size:0.7rem;color:var(--text-dim);margin:3px 0 8px;">擊敗首領，得其遺寶。三件擇一，本趟有效。</div>
         <div style="display:flex;gap:6px;">${cards}</div>
@@ -7055,6 +7087,12 @@ function endBattle() {
     if (player.quick) showToast(`${enemy.name}：${resTxt}（點下方 📜 戰鬥紀錄）`);
     boResult = resTxt;
     renderBattleHud();
+    if (enemy.isEndless) {   // Beta8.94：留下敵人資訊，給獎勵／奇遇視窗縮小時查看
+        try { renderChips(); } catch (e) {}
+        const eh = document.getElementById("bh-echips");
+        lastFoe = { name: enemy.name, lv: enemy.lv, wave: enemy.wave, res: resTxt, rounds: Math.min(b.round, b.maxRounds),
+            hp: Math.max(0, Math.round(b.enemyHp)), maxHp: enemy.maxHp, atk: enemy.atk, tip: enemy.tip || "", chips: eh ? eh.innerHTML : "" };
+    }
     battle = null;
     renderBattleHud();
     updateUI();

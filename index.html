@@ -1102,10 +1102,10 @@ let BOSS_WILL_COST = 0;   // 挑戰首領所需戰意：Beta版 0、正式版 5�
 const fmt = n => (typeof n === 'number' && isFinite(n)) ? n.toLocaleString('en-US') : n;
 
 const sectDB = {
-    shaolin: { name: "梵羅", style: "防禦為主，反擊為輔", traitName: "金身", traitDesc: "常駐減傷 10%。受到攻擊時 50% 機率觸發【金身】：常駐減傷再 +30%、反擊機率 +80%，持續兩回合。", neigong: "梵羅心法", wugong: "梵羅掌法", juexue: "萬佛朝宗", moves: ["第一式：我佛慈悲", "第二式：無相菩提", "第三式：苦海無涯", "第四式：金剛怒目", "第五式：五蘊皆空"] },
-    gaibang: { name: "碧林", style: "閃躲為主，吸血為輔", traitName: "席地", traitDesc: "常駐閃躲率 +12%；閃避蓄力招成功率上限 80%（其他門派 75%）；閃躲成功時回復最大氣血 9%。", neigong: "混天功", wugong: "夜叉棍法", juexue: "打狗棒法", moves: ["第一式：惡狗攔路", "第二式：棒打雙犬", "第三式：狗急跳牆", "第四式：斜打狗背", "第五式：天下無狗"] },
-    tangmen: { name: "唐門", style: "爆擊為主，護盾為輔", traitName: "冥念", traitDesc: "每次攻擊有 50% 機率，將當前氣血的 1.5 倍轉化為護盾（不疊加，取較高者）。護盾優先承受所有的傷害。有護盾在身上時，爆擊率 +10%。", neigong: "唐門心法", wugong: "攝魂陣", juexue: "七步滅殺", moves: ["第一式：步步為營", "第二式：疾步斷魂", "第三式：幻步絕影", "第四式：跺步幽迴", "第五式：七步七殺"] },
-    xuesha:  { name: "血煞", style: "攻擊為主，氣血為輔", traitName: "血祭", traitDesc: "行動條滿時，有 40% 機率燃燒當前氣血 3%，該回合的傷害 ×1.8。", neigong: "血煉心法", wugong: "煞血鞭法", juexue: "血煞魔鞭", moves: ["第一式：陰魂纏骨", "第二式：赤鞭嗜魂", "第三式：鬼哭勾魂", "第四式：血海無涯", "第五式：血煞歸元"] },
+    shaolin: { name: "梵羅", style: "防禦為主，反擊為輔", traitName: "金身・梵音", traitDesc: "常駐減傷 10%。受到攻擊時 50% 機率觸發【金身】（減傷 +30%、反擊機率 +80%，兩回合）；防禦即【入定】，必定進入金身、防禦減傷 65%。受擊與反擊累積【梵音】，滿 10 層現出【金剛法相】：3 回合受擊必定反擊、反擊傷害 ×2。", neigong: "梵羅心法", wugong: "梵羅掌法", juexue: "萬佛朝宗", moves: ["第一式：我佛慈悲", "第二式：無相菩提", "第三式：苦海無涯", "第四式：金剛怒目", "第五式：五蘊皆空"] },
+    gaibang: { name: "碧林", style: "閃躲為主，吸血為輔", traitName: "席地・險勢", traitDesc: "常駐閃躲率 +12%；閃躲成功時回復最大氣血 9% 並累積【險勢】，每層出招傷害 +6%，滿 5 層下一招化為【反撲】（傷害大增）；閃避蓄力招成功率上限 80%（其他門派 75%）。", neigong: "混天功", wugong: "夜叉棍法", juexue: "打狗棒法", moves: ["第一式：惡狗攔路", "第二式：棒打雙犬", "第三式：狗急跳牆", "第四式：斜打狗背", "第五式：天下無狗"] },
+    tangmen: { name: "唐門", style: "爆擊為主，護盾為輔", traitName: "冥念・含沙射影", traitDesc: "每次攻擊有 50% 機率，將當前氣血的 1.5 倍轉化為護盾（不疊加，取較高者）。護盾優先承受所有的傷害。有護盾在身上時，爆擊率 +10%。出招時暗器隨發【含沙射影】，護盾越厚暗器越多（不會引發敵人反擊）；防禦時開【千機匣】，必定凝聚護盾。", neigong: "唐門心法", wugong: "攝魂陣", juexue: "七步滅殺", moves: ["第一式：步步為營", "第二式：疾步斷魂", "第三式：幻步絕影", "第四式：跺步幽迴", "第五式：七步七殺"] },
+    xuesha:  { name: "血煞", style: "攻擊為主，氣血為輔", traitName: "血祭・血河", traitDesc: "行動條滿時，有 40% 機率燃燒當前氣血 3%，該回合的傷害 ×1.8。燃燒的氣血匯成【血河】：滿河時化為【血河倒懸】重擊，致命時以【血遁】保命。", neigong: "血煉心法", wugong: "煞血鞭法", juexue: "血煞魔鞭", moves: ["第一式：陰魂纏骨", "第二式：赤鞭嗜魂", "第三式：鬼哭勾魂", "第四式：血海無涯", "第五式：血煞歸元"] },
     xixue:   { name: "皙雪", style: "隱匿為主，爆擊為輔", traitName: "藏鋒", traitDesc: "開戰時與選擇防禦／閃避時進入【隱匿】：敵人的直接攻擊 15% 落空、每回合回復 1.5% 最大氣血、雪勢每回合 +1（最多 3 層）。從隱匿中出手為【破雪一擊】：每層雪勢傷害 +25%，滿層必定爆擊；定性每點使破雪一擊的爆擊率 +0.4%、爆擊傷害 +3%。出手後隱匿解除。", neigong: "藏雪心法", wugong: "藏雪劍法", juexue: "白雪十三劍", moves: ["第一劍：雪落無聲", "第二劍：寒梅映雪", "第三劍：踏雪尋梅", "第四劍：風回雪舞", "第五劍：雪壓青松", "第六劍：素影孤鴻", "第七劍：千山暮雪", "第八劍：冰河倒懸", "第九劍：梅開雪霽", "第十劍：霜天曉角", "第十一劍：疏影橫斜", "第十二劍：雪滿弓刀", "第十三劍：白雪無垠"] },
     taixuan: { name: "太玄", style: "內力為主，陰陽為輔", traitName: "兩儀", traitDesc: "出招入【陽儀】：內力越滿傷害越高。防禦／閃避入【陰儀】：減傷、回內力，可【借力】反震。陰陽每轉一次積一層【太極】，滿層觸發【太極圓轉】。常駐【內力護體】：內力越滿越耐打。", neigong: "太玄心經", wugong: "流雲拂塵", juexue: "陰陽太虛訣", moves: ["第一式：無極生太極", "第二式：太極生兩儀", "第三式：兩儀生四象", "第四式：四象生八卦", "第五式：陰陽相濟", "第六式：剛柔並濟", "第七式：雲行雨施", "第八式：周天運轉", "第九式：返璞歸真"] }
 };
@@ -1121,13 +1121,31 @@ const sectWeaponTypes = {
 
 const weaponPrefixes = ["鐵製", "精鋼", "百煉", "寒霜", "紫電", "赤焰", "玄冰", "龍威"];
 const genericTypes = ["長劍", "寶刀", "飛刀", "短匕", "長槍", "戰斧"];
-const attrNames = { power: "力量", agility: "敏捷", insight: "悟性", fortune: "定性" };
+const attrNames = { power: "力量", agility: "敏捷", insight: "悟性", fortune: "定性", con: "體質", bone: "根骨" };   // Beta8.70 新增體質、根骨
+const ATTR0 = () => ({ power: 0, agility: 0, insight: 0, fortune: 0, con: 0, bone: 0 });
+const CON_HP = 1, BONE_MP = 1, CON_DOT = 0.003, CON_DOT_CAP = 0.30, BONE_JUE = 0.003;   // 體質：氣血 +1%、持續傷害 -0.3%（上限 30%）；根骨：內力 +1、絕學傷害 +0.3%
+// ===== 本命屬性（Beta8.93）與悟性、定性新用途 =====
+const NM_SL_GUARD = 0.001, NM_SL_CTR = 0.5, NM_TM_AQ = 0.01, NM_TM_CDMG = 0.005, NM_XS_CAP = 0.01, NM_XS_MUL = 0.003, NM_XX_PX = 0.003, NM_TX_YANG = 0.003;
+const INS_RAGE = 0.5, FOR_CRITCUT = 0.4, FOR_CRITCUT_CAP = 40;   // 悟性每點怒氣獲得 +0.5%；定性每點受到的爆擊傷害 -0.4%（上限 40%）
+const BENMING = { gaibang: "agility", shaolin: "con", tangmen: "fortune", xuesha: "con", xixue: "power", taixuan: "insight" };
+const BENMING_TXT = {
+    gaibang: "敏捷：每點閃躲 0.4%（他派 0.3%）、速度 +4，閃躲上限 85%",
+    shaolin: "體質：每點減傷 +0.1%、反擊傷害 +0.5%",
+    tangmen: "定性：每點暗器傷害 +1%、爆擊傷害 +0.5%",
+    xuesha: "體質：每點血河上限 +1%、血祭傷害倍率 +0.003",
+    xixue: "力量：每點破雪一擊傷害 +0.3%",
+    taixuan: "悟性：每點陽儀出招傷害 +0.3%"
+};
+function nmAttr(sect, attr) { return player.sectKey === sect ? getEffectiveAttr(attr) : 0; }
+function xuejiMul() { return XUEJI_MUL + talentStat('xueMul') / 100 + nmAttr('xuesha', 'con') * NM_XS_MUL; }
+function xhCap() { return getMaxHP() * (XH_CAP + nmAttr('xuesha', 'con') * NM_XS_CAP); }
+function conDotCut() { return Math.min(CON_DOT_CAP, getEffectiveAttr('con') * CON_DOT); }
 
 let player = {
     name: "大俠", gender: "male", sectKey: "shaolin",
     level: 1, exp: 0, money: 2000, hp: 100, freePts: 0,
     ap: 10, sy: 0, syProgress: 0,
-    attrs: { power: 0, agility: 0, insight: 0, fortune: 0 },
+    attrs: ATTR0(),
     neiLvl: 1, wuLvl: 1, hasJuexue: false, juexueLv: 0, pill: null, shopLocked: { weapon: [], armor: [], acc: [] }, weapon: null,
     armor: starterArmor(), accessory: starterAcc(), bag: [], diff: 0, wins: [0, 0, 0], will: 0, bosses: {}, quick: false, evLog: [], chains: {}, evPending: null, bossKills: { 0: {}, 1: {}, 2: {} }, brk: 0, bossWins: [0, 0, 0], bossRec: { 0: {}, 1: {}, 2: {} }, hellBosses: {}, hellClear: false, talents: {}
 };
@@ -1230,6 +1248,7 @@ function applySave(loaded, msg) {
     if (!loaded || !loaded.name || !loaded.attrs) return false;
     if (curMode() === 'formal' && (loaded.mode || 'beta') !== 'formal') { try { showToast("❌ 這是 Beta版的角色，不能在正式版使用"); } catch (e) {} return false; }
     loaded.mode = curMode();
+    loaded.attrs = Object.assign(ATTR0(), loaded.attrs);   // 舊存檔補上體質、根骨
     const old = player;
     try {
         player = loaded;
@@ -1879,7 +1898,7 @@ function resetToCreation() {
         name: "大俠", gender: "male", sectKey: "shaolin", mode: curMode(),
         level: 1, exp: 0, money: 2000, hp: 100, freePts: 0,
         ap: 10, sy: 0, syProgress: 0,
-        attrs: { power: 0, agility: 0, insight: 0, fortune: 0 },
+        attrs: ATTR0(),
         neiLvl: 1, wuLvl: 1, hasJuexue: false, juexueLv: 0, pill: null, shopLocked: { weapon: [], armor: [], acc: [] }, weapon: null,
         armor: starterArmor(), accessory: starterAcc(), bag: [], diff: 0, wins: [0, 0, 0], will: 0, bosses: {}, quick: false, evLog: [], chains: {}, evPending: null, bossKills: { 0: {}, 1: {}, 2: {} }, brk: 0, bossWins: [0, 0, 0], bossRec: { 0: {}, 1: {}, 2: {} }, hellBosses: {}, hellClear: false, talents: {}
     };
@@ -1895,18 +1914,18 @@ function clearCombatLog() {
 
 // 創角點法建議（Beta8.05）：依地獄首領模擬（傳說 +10、自動戰鬥）整理
 const SECT_ATTR_TIP = {
-    shaolin: { r: { power: 2, agility: 3, insight: 1, fortune: 2 }, tip: "敏捷最穩；反震金剛走力量或定性也很強（反擊吃定性的反擊傷害）。悟性收益最低。" },
-    gaibang: { r: { power: 1, agility: 3, insight: 1, fortune: 1 }, tip: "閃躲是碧林的核心，敏捷為主；迴風棒影可以力量搭敏捷（標準點法）。醉步迷蹤一定要敏捷。" },
-    tangmen: { r: { power: 2, agility: 3, insight: 1, fortune: 1 }, tip: "敏捷為主、力量為輔；不死判官比較適合力量與敏捷均衡的標準點法。悟性、定性單點偏弱。" },
-    xuesha:  { r: { power: 2, agility: 3, insight: 1, fortune: 1 }, tip: "燃血需要閃躲保命，敏捷為主、力量為輔；赤月魔君走力量也行。悟性收益最低。" },
-    xixue:   { r: { power: 3, agility: 3, insight: 2, fortune: 3 }, tip: "四項都能玩：雪夜刺客全力量最強，冰魄寒心、一劍霜寒敏捷或定性都好（定性提高破雪一擊的爆擊）。" },
-    taixuan: { r: { power: 2, agility: 3, insight: 2, fortune: 1 }, tip: "敏捷或標準點法最穩；悟性對太玄特別有用（內勁、減傷、內力），陰陽玄真走全悟性也打得動。定性收益最低。" }
+    shaolin: { r: { power: 2, agility: 3, insight: 1, fortune: 2, con: 2, bone: 1 }, tip: "敏捷最穩；反震金剛走力量或定性也很強（反擊吃定性的反擊傷害）。體質可以取代一部分敏捷，悟性、根骨收益最低。" },
+    gaibang: { r: { power: 1, agility: 3, insight: 1, fortune: 1, con: 2, bone: 1 }, tip: "敏捷在碧林身上效益最高（【身輕如燕】每點閃躲 0.4%、速度 +4，閃躲上限 85%）；閃躲接近上限後，多的點數放體質最划算。" },
+    tangmen: { r: { power: 2, agility: 3, insight: 1, fortune: 1, con: 2, bone: 1 }, tip: "敏捷為主、力量為輔；不死判官比較適合力量與敏捷均衡的標準點法。體質能讓冥念的護盾更厚。悟性、定性單點偏弱。" },
+    xuesha:  { r: { power: 2, agility: 3, insight: 1, fortune: 1, con: 3, bone: 1 }, tip: "燃血需要閃躲保命，敏捷為主；體質讓燃血更有本錢，敏捷搭體質是血煞很好的選擇。悟性收益最低。" },
+    xixue:   { r: { power: 3, agility: 3, insight: 2, fortune: 3, con: 2, bone: 1 }, tip: "四項都能玩：雪夜刺客全力量最強，冰魄寒心、一劍霜寒敏捷或定性都好（定性提高破雪一擊的爆擊）。" },
+    taixuan: { r: { power: 2, agility: 3, insight: 2, fortune: 1, con: 2, bone: 2 }, tip: "敏捷或標準點法最穩；悟性對太玄特別有用（內勁、減傷、內力），根骨讓內力更深、內力護體更穩。定性收益最低。" }
 };
 function attrTipHtml(k) {
     const T = SECT_ATTR_TIP[k]; if (!T) return "";
     const star = (n) => `<span style="color:#f1c40f;">${"★".repeat(n)}</span><span style="color:#555;">${"★".repeat(3 - n)}</span>`;
-    const row = [["power", "力量"], ["agility", "敏捷"], ["insight", "悟性"], ["fortune", "定性"]].map(([a, n]) => `<span style="white-space:nowrap;">${n} ${star(T.r[a])}</span>`).join("　");
-    return `<div class="sect-title" style="margin-top:4px;">點法建議</div><div style="font-size:0.72rem;line-height:1.6;">${row}</div><div style="color:#bbb;">${esc(T.tip)}</div>`;
+    const row = Object.entries(attrNames).map(([a, n]) => `<span style="white-space:nowrap;">${n} ${star(T.r[a] || 1)}</span>`).join("　");
+    return `<div class="sect-title" style="margin-top:4px;">點法建議</div><div style="font-size:0.72rem;line-height:1.6;">${row}</div>${BENMING_TXT[k] ? `<div style="font-size:0.72rem;color:var(--accent-gold);">★本命屬性・${esc(BENMING_TXT[k])}</div>` : ""}<div style="color:#bbb;">${esc(T.tip)}</div>`;
 }
 function showSectDetail(k) {
     const d = document.getElementById("sect-detail"); if (!d) return;
@@ -1928,7 +1947,7 @@ function renderSects() {
             player.sectKey = k;
             showSectDetail(k);
         };
-        div.innerHTML = `<div class="sect-title" style="font-size:0.95rem;display:flex;align-items:center;gap:8px;">${sectIcon(k, 34)}${sectDB[k].name}</div><div style="font-size:0.68rem;color:var(--text-dim);margin-top:2px;">${sectDB[k].style}</div>`;
+        div.innerHTML = `<div class="sect-title" style="font-size:0.95rem;display:flex;align-items:center;gap:8px;">${sectIcon(k, 34)}${sectDB[k].name}</div><div style="font-size:0.68rem;color:var(--text-dim);margin-top:2px;">${sectDB[k].style}</div>${BENMING[k] ? `<div style="font-size:0.66rem;color:var(--accent-gold);margin-top:2px;">★本命：${attrNames[BENMING[k]]}</div>` : ""}`;
         container.appendChild(div);
     }
     const n = container.children.length; if (n % 2 === 1) container.lastChild.style.gridColumn = "span 2";
@@ -1943,16 +1962,18 @@ const INIT_TYPES = [
     { k: "agility",  name: "速度型", motto: "身輕如燕", main: "agility" },
     { k: "tank",     name: "悟性型", motto: "融會貫通", main: "insight" },
     { k: "burst",    name: "爆發型", motto: "一擊必殺", main: "fortune" },
+    { k: "con",      name: "體魄型", motto: "銅筋鐵骨", main: "con" },
+    { k: "bone",     name: "根骨型", motto: "天生奇骨", main: "bone" },
     { k: "random",   name: "隨性型", motto: "隨心所欲", main: null }
 ];
 let initType = "balanced";
 function rollInitAttrs(type) {
-    const keys = Object.keys(attrNames), a = { power: 0, agility: 0, insight: 0, fortune: 0 };
+    const keys = Object.keys(attrNames), a = ATTR0();
     const pickOf = arr => arr[Math.floor(Math.random() * arr.length)];
     if (type === "balanced") {
-        // 每項約 20–30%（8–12 點），多出來的 8 點隨機分配、每項最多再 +4
-        keys.forEach(k => { a[k] = 8; });
-        for (let n = 0; n < 8; n++) { const pool = keys.filter(k => a[k] < 12); a[pickOf(pool)]++; }
+        // 六項各 5 點，多出來的 10 點隨機分配、每項最多再 +4
+        keys.forEach(k => { a[k] = 5; });
+        for (let n = 0; n < INIT_TOTAL - 5 * keys.length; n++) { const pool = keys.filter(k => a[k] < 9); a[pickOf(pool)]++; }
     } else if (type === "random") {
         for (let n = 0; n < INIT_TOTAL; n++) a[pickOf(keys)]++;
     } else {
@@ -1983,11 +2004,13 @@ function renderInitAttrs() {
         const f = (n, d) => (n).toFixed(d);
         const fx = {
             power:   v => `攻擊 +${f(v * 0.5, 1)}%<br>爆擊傷害 +${v}%`,
-            agility: v => `閃躲 +${f(v * agiDodgePer() * 100, 1)}%<br>速度 +${v * 3}`,
-            insight: v => `內力消耗 -${f(Math.min(60, v * 0.2), 1)}%<br>終式機率 +${f(v * 0.1, 1)}%`,
-            fortune: v => `爆擊率 +${f(v * 0.4, 1)}%<br>反擊傷害 +${v}%`
+            agility: v => `閃躲 +${f(v * agiDodgePer() * 100, 1)}%<br>速度 +${v * agiSpdPer()}`,
+            insight: v => `內力消耗 -${f(Math.min(60, v * 0.2), 1)}%<br>怒氣獲得 +${f(v * INS_RAGE, 1)}%`,
+            fortune: v => `爆擊率 +${f(v * 0.4, 1)}%<br>受爆擊傷害 -${f(Math.min(40, v * FOR_CRITCUT), 1)}%`,
+            con:     v => `氣血 +${v * CON_HP}%<br>持續傷害 -${f(Math.min(30, v * CON_DOT * 100), 1)}%`,
+            bone:    v => `內力 +${v * BONE_MP}<br>絕學傷害 +${f(v * BONE_JUE * 100, 1)}%`
         };
-        container.innerHTML = `<div style="display:grid; grid-template-columns:repeat(4,1fr); gap:4px;">` + Object.keys(attrNames).map(k =>
+        container.innerHTML = `<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:4px;">` + Object.keys(attrNames).map(k =>
             `<div style="border:1px solid var(--border-color); border-radius:4px; padding:4px 2px;"><div style="font-size:0.72rem; color:var(--text-dim);">${attrNames[k]}</div><div style="font-size:1.1rem; font-weight:bold; color:var(--accent-gold);">${initAttrs[k]}</div><div style="font-size:0.66rem; color:#aaa; line-height:1.35; font-weight:normal;">${fx[k](initAttrs[k])}</div></div>`).join("") + `</div>`;
     }
 }
@@ -2040,7 +2063,7 @@ const TALENT_TREES = {
             { id: "ga1", name: "輕功身法", max: 3, tier: 0, fx: { dodge: 2 },       d: r => `閃躲率 +${2 * r}%` },
             { id: "ga2", name: "氣定神閒", max: 3, tier: 0, fx: { dodgeHeal: 1 },   d: r => `成功閃避時回復最大氣血 ${r}%` },
             { id: "ga3", name: "混天功精要", max: 3, tier: 3, fx: { neiMul: 4 },     d: r => `【內功】內功的氣血加成 +${4 * r}%（乘算）` },
-            { id: "ga4", name: "乘勢而起", max: 2, tier: 6, fx: { dodgeNext: 10 },  d: r => `成功閃避後，下一次攻擊傷害 +${10 * r}%` },
+            { id: "ga4", name: "乘勢而起", max: 2, tier: 6, fx: { xsStep: 3 },  d: r => `【險勢】每層的傷害加成 +${3 * r}%（原本每層 +6%）` },
             { id: "ga5", name: "閃身步（終極）", max: 1, tier: 9, fx: { burstConv: 1 }, d: r => `【怒氣招式】避險：閃躲率轉化為傷害的倍數由 3.75 倍提高為 4.75 倍` }
         ] },
         { key: "gb", name: "棒打狗頭（反擊流）", desc: "被攻擊時有機率反手一棍，不必依賴閃躲。", nodes: [
@@ -2323,7 +2346,7 @@ function talentValid() {
 }
 function talentTiersValid() {
     for (const g of talentDefs()) for (const n of g.nodes) if (talentRank(n.id) > 0 && !talentUnlocked(g, n)) return false; return true; }
-function titleFxHtml() { return `${tAnshiOn() ? `<div style="font-size:0.72rem;color:#a9cce3;margin:0 0 4px;">稱號效果【暗室無光】：有護盾時，傷害提高「護盾值 ÷ 最大氣血 × 10%」（最多 +15%）。</div>` : ""}${tPanguanOn() ? `<div style="font-size:0.72rem;color:#a9cce3;margin:0 0 4px;">稱號效果【判官護體】：護盾達到最大氣血 ${PANGUAN_TH * 100}%（目前 ${fmt(Math.floor(getMaxHP() * PANGUAN_TH))} 點）以上時，受到的傷害 -${PANGUAN_CUT * 100}%。</div>` : ""}${tQishaOn() ? `<div style="font-size:0.72rem;color:#a9cce3;margin:0 0 4px;">稱號效果【七殺】：每次爆擊疊 1 層，每層使之後的爆擊傷害 +6%；疊到第 7 層的那一擊傷害 ×2 並清空。</div>` : ""}${sLionOn() ? `<div style="font-size:0.72rem;color:#f7dc6f;margin:0 0 4px;">稱號效果【法王獅吼】：敵人處於重創期間，你的反擊傷害 +150%。</div>` : ""}${sGangOn() ? `<div style="font-size:0.72rem;color:#f7dc6f;margin:0 0 4px;">稱號效果【金身怒震】：反擊可以爆擊（目前爆擊率 ${Math.round(getCritRate() * 100)}%、爆擊傷害 ×${getCritMul().toFixed(2)}）；代價是金剛每次反擊的回血降為原本的 ${Math.round(GANG_CRIT_HEAL * 100)}%（目前 ${+gangHealPct().toFixed(1)}%）。</div>` : ""}${sFumoOn() ? `<div style="font-size:0.72rem;color:#f7dc6f;margin:0 0 4px;">稱號效果【降魔金身】：金身期間，絕學的終式機率 +${Math.round(FUMO_FIN * 100)}%（搭配佛門獅子吼，終式必定重創）。</div>` : ""}${gWindOn() ? `<div style="font-size:0.72rem;color:#c9e8b0;margin:0 0 4px;">稱號效果【迴風反打】：閃躲成功時也會判定反擊（目前 ${getCounterRate()}%），這次反擊的傷害 ×${WIND_K}（攻擊力 ${Math.round(getCounterDmg() * WIND_K)}%）。</div>` : ""}${gDrunkOn() ? `<div style="font-size:0.72rem;color:#c9e8b0;margin:0 0 4px;">稱號效果【醉步亂心】：閃躲成功時 ${Math.round(DRUNK_P * 100)}% 機率使敵人混亂 2 回合（效果同打狗棒法，可吃到魂廢棍散的 +65% 傷害）。</div>` : ""}${xxAssassinOn() ? `<div style="font-size:0.72rem;color:#bfe6ff;margin:0 0 4px;">稱號效果【雪夜刺客】：隱匿中每回合雪勢 +2（原 +1）。</div>` : ""}${xxIceOn() ? `<div style="font-size:0.72rem;color:#bfe6ff;margin:0 0 4px;">稱號效果【冰魄寒心】：隱匿中施放絕學不會解除隱匿（雪勢仍歸零）。</div>` : ""}${xxFrostOn() ? `<div style="font-size:0.72rem;color:#bfe6ff;margin:0 0 4px;">稱號效果【一劍霜寒】：破雪一擊必定附帶寒霜；寒霜期間敵人無法閃避。</div>` : ""}${txXuanOn() ? `<div style="font-size:0.72rem;color:#dfe5ec;margin:0 0 4px;">稱號效果【陰陽玄真】：陰儀與陽儀的效果同時生效，不在當下的那一儀發揮一半效果。</div>` : ""}${txWujiOn() ? `<div style="font-size:0.72rem;color:#dfe5ec;margin:0 0 4px;">稱號效果【太虛無極】：每次由陽轉陰回復 6% 氣血；陰儀中受到的毒傷減半；太極圓轉・陽極生陰回復 30% 氣血（原 15%），並在兩回合內受到的傷害 -25%。</div>` : ""}${txChunOn() ? `<div style="font-size:0.72rem;color:#dfe5ec;margin:0 0 4px;">稱號效果【純陽真君】：太極圓轉・陰極生陽的傷害倍率再 ×1.3。</div>` : ""}${xueSaveOn() ? `<div style="font-size:0.72rem;color:#f1948a;margin:0 0 4px;">稱號效果【不滅血身】：每場戰鬥一次，受到致命傷害時不會倒下，改為回復 30% 最大氣血。</div>` : ""}${xueMoonOn() ? `<div style="font-size:0.72rem;color:#f1948a;margin:0 0 4px;">稱號效果【血月輪迴】：風華血月期間流失的氣血（受擊、毒、燃血、血月耗損）會累積；血月結束時，每累積最大氣血的 1% 造成攻擊力 ${Math.round(MOON_K * 100)}% 的傷害（目前約每 1% ${fmt(Math.floor(getAtk() * MOON_K))} 點，計算防禦減傷），並把累積的氣血全數回復。</div>` : ""}${xueFrenzyOn() ? `<div style="font-size:0.72rem;color:#f1948a;margin:0 0 4px;">稱號效果【瀕死狂鞭】：絕學不耗內力，改為燃燒當前氣血 5%；吸血常駐 +${FRENZY_DRAIN}%；氣血低於 ${FRENZY_HP * 100}% 時，絕學必定打出終式，受到的傷害 -${FRENZY_RED * 100}%。</div>` : ""}${gbPowerOn() ? `<div style="font-size:0.72rem;color:#c9e8b0;margin:0 0 4px;">稱號效果【以力破巧】：避險改以閃躲率與力量 ×0.4% 較高者轉化（目前 ${(gbBurstRate() * 100).toFixed(1)}%）；期間受到的傷害 -30%（取代 +30%）、吸血 +25%，持續 3 回合。</div>` : ""}`; }
+function titleFxHtml() { return `${tAnshiOn() ? `<div style="font-size:0.72rem;color:#a9cce3;margin:0 0 4px;">稱號效果【暗室無光】：有護盾時，傷害提高「護盾值 ÷ 最大氣血 × 10%」（最多 +15%）。</div>` : ""}${tPanguanOn() ? `<div style="font-size:0.72rem;color:#a9cce3;margin:0 0 4px;">稱號效果【判官護體】：護盾達到最大氣血 ${PANGUAN_TH * 100}%（目前 ${fmt(Math.floor(getMaxHP() * PANGUAN_TH))} 點）以上時，受到的傷害 -${PANGUAN_CUT * 100}%（含首領蓄力招與萬劍歸宗）；冥滅吸取的氣血溢出時化為護盾（上限最大氣血 150%）。</div>` : ""}${tQishaOn() ? `<div style="font-size:0.72rem;color:#a9cce3;margin:0 0 4px;">稱號效果【七殺】：每次爆擊疊 1 層，每層使之後的爆擊傷害 +6%；疊到第 7 層的那一擊傷害 ×2 並清空。</div>` : ""}${sLionOn() ? `<div style="font-size:0.72rem;color:#f7dc6f;margin:0 0 4px;">稱號效果【法王獅吼】：敵人處於重創期間，你的反擊傷害 +150%。</div>` : ""}${sGangOn() ? `<div style="font-size:0.72rem;color:#f7dc6f;margin:0 0 4px;">稱號效果【金身怒震】：反擊可以爆擊（目前爆擊率 ${Math.round(getCritRate() * 100)}%、爆擊傷害 ×${getCritMul().toFixed(2)}）；代價是金剛每次反擊的回血降為原本的 ${Math.round(GANG_CRIT_HEAL * 100)}%（目前 ${+gangHealPct().toFixed(1)}%）。</div>` : ""}${sFumoOn() ? `<div style="font-size:0.72rem;color:#f7dc6f;margin:0 0 4px;">稱號效果【降魔金身】：金身期間，絕學的終式機率 +${Math.round(FUMO_FIN * 100)}%（搭配佛門獅子吼，終式必定重創）。</div>` : ""}${gWindOn() ? `<div style="font-size:0.72rem;color:#c9e8b0;margin:0 0 4px;">稱號效果【迴風反打】：閃躲成功時也會判定反擊（目前 ${getCounterRate()}%），這次反擊的傷害 ×${WIND_K}（攻擊力 ${Math.round(getCounterDmg() * WIND_K)}%）。</div>` : ""}${gDrunkOn() ? `<div style="font-size:0.72rem;color:#c9e8b0;margin:0 0 4px;">稱號效果【醉步亂心】：閃躲成功時 ${Math.round(DRUNK_P * 100)}% 機率使敵人混亂 2 回合（效果同打狗棒法，可吃到魂廢棍散的 +65% 傷害）。</div>` : ""}${xxAssassinOn() ? `<div style="font-size:0.72rem;color:#bfe6ff;margin:0 0 4px;">稱號效果【雪夜刺客】：隱匿中每回合雪勢 +2（原 +1）。</div>` : ""}${xxIceOn() ? `<div style="font-size:0.72rem;color:#bfe6ff;margin:0 0 4px;">稱號效果【冰魄寒心】：隱匿中施放絕學不會解除隱匿（雪勢仍歸零）。</div>` : ""}${xxFrostOn() ? `<div style="font-size:0.72rem;color:#bfe6ff;margin:0 0 4px;">稱號效果【一劍霜寒】：破雪一擊必定附帶寒霜；寒霜期間敵人無法閃避。</div>` : ""}${txXuanOn() ? `<div style="font-size:0.72rem;color:#dfe5ec;margin:0 0 4px;">稱號效果【陰陽玄真】：陰儀與陽儀的效果同時生效，不在當下的那一儀發揮一半效果。</div>` : ""}${txWujiOn() ? `<div style="font-size:0.72rem;color:#dfe5ec;margin:0 0 4px;">稱號效果【太虛無極】：每次由陽轉陰回復 6% 氣血；陰儀中受到的毒傷減半；太極圓轉・陽極生陰回復 30% 氣血（原 15%），並在兩回合內受到的傷害 -25%。</div>` : ""}${txChunOn() ? `<div style="font-size:0.72rem;color:#dfe5ec;margin:0 0 4px;">稱號效果【純陽真君】：太極圓轉・陰極生陽的傷害倍率再 ×1.3。</div>` : ""}${xueSaveOn() ? `<div style="font-size:0.72rem;color:#f1948a;margin:0 0 4px;">稱號效果【不滅血身】：每場戰鬥一次，受到致命傷害時不會倒下，改為回復 30% 最大氣血。</div>` : ""}${xueMoonOn() ? `<div style="font-size:0.72rem;color:#f1948a;margin:0 0 4px;">稱號效果【血月輪迴】：風華血月期間流失的氣血（受擊、毒、燃血、血月耗損）會累積；血月結束時，每累積最大氣血的 1% 造成攻擊力 ${Math.round(MOON_K * 100)}% 的傷害（目前約每 1% ${fmt(Math.floor(getAtk() * MOON_K))} 點，計算防禦減傷），並把累積的氣血全數回復。</div>` : ""}${xueFrenzyOn() ? `<div style="font-size:0.72rem;color:#f1948a;margin:0 0 4px;">稱號效果【瀕死狂鞭】：絕學不耗內力，改為燃燒當前氣血 5%；吸血常駐 +${FRENZY_DRAIN}%；氣血低於 ${FRENZY_HP * 100}% 時，絕學必定打出終式，受到的傷害 -${FRENZY_RED * 100}%。</div>` : ""}${gbPowerOn() ? `<div style="font-size:0.72rem;color:#c9e8b0;margin:0 0 4px;">稱號效果【以力破巧】：避險改以閃躲率與力量 ×0.4% 較高者轉化（目前 ${(gbBurstRate() * 100).toFixed(1)}%）；期間受到的傷害 -30%（取代 +30%）、吸血 +25%，持續 3 回合。</div>` : ""}`; }
 let _titleBefore = "";
 function talentAdd(id, delta) {
     if (battle) { showToast("戰鬥中無法調整天賦"); return; }
@@ -2394,7 +2417,7 @@ function renderTalents() {
 function getMaxHP() { 
     let accBonusHP = 0;   // 悟性不再增加氣血（Beta6.10）
     let baseHP = 100 + (player.level - 1) * 15 + (player.armor ? itemValue(player.armor) : 0) + accBonusHP; 
-    return Math.floor(baseHP * (1 + player.neiLvl * 0.01 * (1 + talentStat('neiMul') / 100)) * (1 + (gearStat('hpPct') + talentStat('hpPct') + eb('hp')) / 100) * (1 + (player.sectKey === 'tangmen' ? brkLv() * 0.003 : player.sectKey === 'xixue' ? brkLv() * 0.002 : 0)) * 1); 
+    return Math.floor(baseHP * (1 + player.neiLvl * 0.01 * (1 + talentStat('neiMul') / 100)) * (1 + (gearStat('hpPct') + talentStat('hpPct') + eb('hp') + getEffectiveAttr('con') * CON_HP) / 100) * (1 + (player.sectKey === 'tangmen' ? brkLv() * 0.003 : player.sectKey === 'xixue' ? brkLv() * 0.002 : 0)) * 1); 
 }
 
 function getAtk() {
@@ -2408,13 +2431,16 @@ function getAtk() {
 
 // 玩家閃躲率 (受敏捷與碧林特性影響)
 function evadeCap() { return player.sectKey === 'gaibang' ? 0.80 : 0.75; }   // 閃避蓄力招成功率上限
-function agiDodgePer() { return 0.003; }   // 敏捷每點閃躲 0.3%（所有門派）
+function agiDodgePer() { return player && player.sectKey === 'gaibang' ? GB_AGI_DODGE : 0.003; }   // 敏捷每點閃躲 0.3%；碧林【身輕如燕】0.4%
+const GB_AGI_DODGE = 0.004, GB_AGI_SPD = 4, GB_DODGE_CAP = 0.85;
+function agiSpdPer() { return player && player.sectKey === 'gaibang' ? GB_AGI_SPD : 3; }
+function dodgeCap() { return player && player.sectKey === 'gaibang' ? GB_DODGE_CAP : 0.8; }
 function getPlayerDodgeRate() {
     let baseDodge = 0.05;
     let agiBonus = getEffectiveAttr('agility') * agiDodgePer();
     let sectBonus = (player.sectKey === 'gaibang') ? 0.12 : 0;
     const down = (battle && battle.dodgeDown && battle.dodgeDown.round === battle.round) ? battle.dodgeDown.pct : 0;   // 天元總訣式：被閃避後削弱閃避率
-    return Math.max(0, Math.min(0.8, baseDodge + agiBonus + sectBonus + (gearStat('dodge') + talentStat('dodge') + eb('dodgeAdd')) / 100 + (restOn() ? 0.30 : 0)) - down);
+    return Math.max(0, Math.min(dodgeCap(), baseDodge + agiBonus + sectBonus + (gearStat('dodge') + talentStat('dodge') + eb('dodgeAdd')) / 100 + (restOn() ? 0.30 : 0)) - down);
 }
 
 // 敵人獨立閃躲率 (固定 5% + 等級微幅成長，不再吃玩家敏捷)
@@ -2444,7 +2470,7 @@ const ENEMY_TYPES = {
     swift:   { label: "迅捷型", hpMul: 0.70, atkMul: 1.10, speedMul: 1.8, dodgeAdd: 0.15, defPerLv: 1, tip: "身法極快，幾乎總是先手，而且很難打中。" },
     armored: { label: "重甲型", hpMul: 1.30, atkMul: 1.00, speedMul: 0.6, dodgeAdd: 0.00, defPerLv: 6, tip: "動作遲緩但防禦極高，力量（破甲）與絕學是破局關鍵。" },
     poison:  { label: "毒傷型", hpMul: 0.85, atkMul: 0.80, speedMul: 1.0, dodgeAdd: 0.03, defPerLv: 2, tip: "被擊中會中毒，毒傷無視減傷，連續 3 回合。" },
-    counter: { label: "反擊型", hpMul: 1.00, atkMul: 1.00, speedMul: 1.0, dodgeAdd: 0.00, defPerLv: 3, tip: "被打中時有 20% 機率反擊，閃躲可以躲開反擊。" },
+    counter: { label: "反擊型", hpMul: 1.00, atkMul: 1.00, speedMul: 1.0, dodgeAdd: 0.00, defPerLv: 3, tip: "被打中時有 20% 機率反擊；反擊無法閃避（只有碧林能以【險中求生】閃開）。" },
     archer:  { label: "弓箭型", hpMul: 0.55, atkMul: 1.35, speedMul: 1.15, dodgeAdd: 0.02, defPerLv: 1, critRate: 0.30, critMul: 1.8, tip: "血少但攻擊高：30% 機率爆擊，爆擊傷害 ×1.8。" },
     mist:    { label: "放毒型", hpMul: 0.90, atkMul: 0.80, speedMul: 1.0, dodgeAdd: 0.03, defPerLv: 2, tip: "每第 3 次出手改放【七仙毒霧】：無法閃躲，毒傷可疊 3 層（每層每回合攻擊力 30%，無視減傷），持續 3 回合。" },
     ghost:   { label: "追魂型", hpMul: 0.90, atkMul: 1.00, speedMul: 1.1, dodgeAdd: 0.03, defPerLv: 2, tip: "每 4 回合中的第 3 回合化為殘影，這回合對他造成的所有傷害都無效；這回合適合防禦回內力。" },
@@ -2558,23 +2584,23 @@ function breakBonus(k) {
     return 0;
 }
 function getSpeed() {
-    const sp = (10 + getEffectiveAttr('agility') * 3 + gearStat('speed')) * (1 + (gearStat('speedPct') + talentStat('speedPct') + eb('spd')) / 100);
+    const sp = (10 + getEffectiveAttr('agility') * agiSpdPer() + gearStat('speed')) * (1 + (gearStat('speedPct') + talentStat('speedPct') + eb('spd')) / 100);
     return Math.floor(sp * (slowOn() ? 1 - LS_SLOW : 1) * (acidOn() ? 1 - ACID_P : 1));
 }
 function shiOn() { const b = battle; return !!(b && b.shiUntil >= b.round && setOn("xixing")); }
 function kuiOn() { const b = battle; return !!(b && b.kuiFrom <= b.round && b.round <= b.kuiUntil); }
 function restOn() { const b = battle; return !!(b && b.restFrom <= b.round && b.round <= b.restUntil); }
-function getCritMul() { return 1.5 + (battle && battle.shield > 0 && rb('qianji') && player.sectKey === 'tangmen' ? 1.0 : 0) + getEffectiveAttr('power') * 0.01 + (gearStat('critDmg') + talentStat('critDmg') + eb('critDmg')) / 100 + (shanianOn() && battle.shield > 0 ? 1.0 + talentStat('tangDmg') / 100 : 0) + (kuiOn() ? 2.0 : 0) + (shiOn() ? 1.0 : 0); }
+function getCritMul() { return 1.5 + nmAttr('tangmen', 'fortune') * NM_TM_CDMG + (battle && battle.shield > 0 && rb('qianji') && player.sectKey === 'tangmen' ? 1.0 : 0) + getEffectiveAttr('power') * 0.01 + (gearStat('critDmg') + talentStat('critDmg') + eb('critDmg')) / 100 + (shanianOn() && battle.shield > 0 ? 1.0 + talentStat('tangDmg') / 100 : 0) + (kuiOn() ? 2.0 : 0) + (shiOn() ? 1.0 : 0); }
 // ==================== 內力 ====================
 // 上限隨內功等級成長；外功（出招）不耗內力；絕學改為手動施放，內力夠才能放；防禦／閃避可回復內力；悟性降低消耗
 let MP_BASE = 100, MP_PER_NEI = 1, MP_WAI = 0, MP_JUE = 60, MP_GUARD = 30;
-function getMaxMP() { return MP_BASE + Math.floor(player.neiLvl * MP_PER_NEI) + (player.sectKey === 'taixuan' ? Math.floor(getEffectiveAttr('insight') * 0.5) + brkLv() : 0); }
+function getMaxMP() { return MP_BASE + Math.floor(player.neiLvl * MP_PER_NEI) + Math.floor(getEffectiveAttr('bone') * BONE_MP) + (player.sectKey === 'taixuan' ? Math.floor(getEffectiveAttr('insight') * 0.5) + brkLv() : 0); }
 function mpCostMul() { return 1 - Math.min(0.6, getEffectiveAttr('insight') * 0.002 + gearStat('mpCut') / 100); }   // 悟性每點 -0.2%、身軀詞條「內力消耗減少」相加，合計最多 -60%
 function waiCost() { if (player.sectKey === 'taixuan') return Math.max(1, Math.round(TX_WAI * mpCostMul())); return MP_WAI > 0 ? Math.max(1, Math.round(MP_WAI * mpCostMul())) : 0; }   // 外功（出招）為基礎攻擊，不耗內力
 function jueCost() { return xueFrenzyOn() ? 0 : Math.max(1, Math.round(MP_JUE * mpCostMul())); }
 function canJue(b) { return jLv() > 0 && b && b.mp >= jueCost(); }
 function getJuexueRate() { return Math.min(1, 0.20 + (gearStat('juexue') + breakBonus('juexue') + talentStat('jue')) / 100 ); }   // 絕學免耗率：施放絕學時不耗內力的機率（悟性改為降低內力消耗，不再加這項）
-function getJueDmgBonus() { return (gearStat('jueDmg') + talentStat('jueDmg') + eb('jue')) / 100; }
+function getJueDmgBonus() { return (gearStat('jueDmg') + talentStat('jueDmg') + eb('jue')) / 100 + getEffectiveAttr('bone') * BONE_JUE; }
 function getFinaleRate() { return Math.min(0.5, 0.10 + (gearStat('finale') + breakBonus('finale') + talentStat('finale')) / 100 + getEffectiveAttr('insight') * 0.001); }   // 悟性每點 +0.1% 終式
 function getJueCritRate() { return Math.min(1, 0.05 + (gearStat('jueCrit') + breakBonus('crit')) / 100); }   // 絕學專用爆擊率（初始 5%，上限 100%）
 function getCritRate() { return Math.min(0.8, 0.05 + getEffectiveAttr('fortune') * 0.004 + (gearStat('crit') + breakBonus('crit') + talentStat('crit') + eb('crit')) / 100 + (battle && battle.chainCrit ? 0.30 : 0) + (shiOn() ? 0.20 : 0) + (player.sectKey === 'tangmen' && battle && battle.shield > 0 ? 0.10 : 0) + (shanianOn() ? 0.50 : 0)); }
@@ -2685,7 +2711,7 @@ function renderTraitCard() {
     } else if (player.sectKey === 'xixue') {
         live = `隱匿落空率 ${Math.round(stealthMissRate() * 100)}%、每回合回復約 ${fmt(Math.floor(getMaxHP() * stealthHealPct() / 100))} 點氣血；滿層（${snowCap()} 層）破雪一擊傷害 ×${(1 + snowCap() * snowStep()).toFixed(2)}${talentStat('poxueFull') > 0 ? "，再 ×1.5" : ""}。`;
     } else if (player.sectKey === 'xuesha') {
-        live = `觸發時約燃燒 ${fmt(Math.floor(player.hp * XUEJI_COST))} 點氣血，該回合傷害 ×${(XUEJI_MUL + talentStat('xueMul') / 100).toFixed(2)}${brkLv() > 0 ? `；燃血火焰約 ${fmt(Math.floor(getAtk() * BURN_PER * brkLv()))} 點` : ""}。`;
+        live = `觸發時約燃燒 ${fmt(Math.floor(player.hp * XUEJI_COST))} 點氣血，該回合傷害 ×${(xuejiMul()).toFixed(2)}${brkLv() > 0 ? `；燃血火焰約 ${fmt(Math.floor(getAtk() * BURN_PER * brkLv()))} 點` : ""}。`;
     }
     document.getElementById("trait-live").innerText = live;
     const sb = SECT_BURST[player.sectKey];
@@ -2746,7 +2772,7 @@ function renderStatSheet() {
 }
 // 其他加成（來自天賦）：只列加成後的數值，不列天賦名稱；攻擊／防禦欄已顯示的（氣血、攻擊、速度、爆擊、閃躲、減傷、絕學、終式、內外功、怒氣）不重複
 const TALENT_FX_LABEL = {
-    dodgeHeal: ["閃避成功回復氣血", "%"], dodgeNext: ["閃避後下一擊傷害", "%"], burstConv: ["避險轉化倍數", "倍"],
+    dodgeHeal: ["閃避成功回復氣血", "%"], xsStep: ["險勢每層傷害", "%"], burstConv: ["避險轉化倍數", "倍"],
     counter: ["反擊機率", "%"], counterDmg: ["反擊傷害", "%"], counterCrit: ["反擊爆擊率", "%"], counterRage: ["每次反擊怒氣", "點"],
     confuse: ["混亂機率", "%"], confuseMiss: ["混亂時敵方打空率", "%"], confDmg: ["對混亂敵人傷害", "%"], finaleConfuse: ["終式必定混亂", ""],
     gangProc: ["反擊機率", "%"], gangHeal: ["反擊回復氣血", "%"], jinshenUp: ["金身觸發率", "%"], jinshenRed: ["金身減傷", "%"],
@@ -2776,14 +2802,17 @@ function renderAttrPanel() {
     const desc = {
         power: `攻擊 +${(eff('power') * 0.5).toFixed(1)}%｜爆擊傷害 +${eff('power')}%`,
         agility: `閃躲 ${(getPlayerDodgeRate() * 100).toFixed(1)}%｜速度 ${fmt(getSpeed())}`,
-        insight: `內力消耗 -${(Math.min(60, eff('insight') * 0.2)).toFixed(1)}%｜終式機率 +${(eff('insight') * 0.1).toFixed(1)}%`,
-        fortune: `爆擊率 +${(eff('fortune') * 0.4).toFixed(1)}%｜反擊傷害 +${eff('fortune')}%`
+        insight: `內力消耗 -${(Math.min(60, eff('insight') * 0.2)).toFixed(1)}%｜終式機率 +${(eff('insight') * 0.1).toFixed(1)}%｜怒氣獲得 +${(eff('insight') * INS_RAGE).toFixed(1)}%`,
+        fortune: `爆擊率 +${(eff('fortune') * 0.4).toFixed(1)}%｜反擊傷害 +${eff('fortune')}%｜受到的爆擊傷害 -${Math.min(FOR_CRITCUT_CAP, eff('fortune') * FOR_CRITCUT).toFixed(1)}%`,
+        con: `最大氣血 +${eff('con') * CON_HP}%｜持續傷害 -${(conDotCut() * 100).toFixed(1)}%`,
+        bone: `最大內力 +${eff('bone') * BONE_MP}｜絕學傷害 +${(eff('bone') * BONE_JUE * 100).toFixed(1)}%`
     };
     for (let k in attrNames) {
-        const extra = eff(k) - player.attrs[k];
+        const extra = eff(k) - (player.attrs[k] || 0);
         const div = document.createElement("div");
         div.className = "attr-row";
-        div.innerHTML = `<div class="attr-main"><div><strong>${attrNames[k]} ${eff(k)}</strong>${extra > 0 ? ` <span class="sheet-gear">（${extra}）</span>` : ""}</div><div class="sheet-note">${desc[k]}</div></div>
+        const bm = BENMING[player.sectKey] === k;
+        div.innerHTML = `<div class="attr-main"><div><strong>${attrNames[k]} ${eff(k)}</strong>${bm ? ` <span style="color:var(--accent-gold);font-size:0.75em;" title="${esc(BENMING_TXT[player.sectKey])}">★本命</span>` : ""}${extra > 0 ? ` <span class="sheet-gear">（${extra}）</span>` : ""}</div><div class="sheet-note">${desc[k]}${bm ? `<br><span style="color:var(--accent-gold);">★本命：${esc(BENMING_TXT[player.sectKey].split("：").slice(1).join("："))}</span>` : ""}</div></div>
             <button class="attr-btn" onclick="addAttr('${k}')">+</button>`;
         container.appendChild(div);
     }
@@ -2791,14 +2820,46 @@ function renderAttrPanel() {
 
 function addAttr(k) {
     if (battle) { logCombat("戰鬥中無法進行此操作。", "bad"); return; }
-    if (player.freePts > 0 && player.attrs[k] < 100) {
+    if (player.freePts > 0 && (player.attrs[k] || 0) < 100) {
+        player.attrs[k] = player.attrs[k] || 0;
         player.attrs[k]++; player.freePts--; updateUI();
     }
 }
 
-const GAME_VERSION = "Beta8.51", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-17";
+const GAME_VERSION = "Beta8.93", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-17";
 // 版本規則：小改動 → 小數點第二位（4.01、4.02…）；大改動 → 小數點第一位（4.1、4.2…）
 const CHANGELOG = [
+    { v: "Beta8.93", d: "2026-12-18", items: ["新增「本命屬性」：每個門派有一項屬性效益特別高（人物頁會標「★本命」）——碧林敏捷（閃躲 0.4%、上限 85%）、梵羅體質（每點減傷 +0.1%、反擊傷害 +0.5%）、唐門定性（每點暗器傷害 +1%、爆擊傷害 +0.5%）、血煞體質（每點血河上限 +1%、血祭倍率 +0.003）、皙雪力量（每點破雪一擊 +0.3%）、太玄悟性（每點陽儀出招傷害 +0.3%）",
+        "悟性新用途：每點怒氣獲得 +0.5%（所有門派）",
+        "定性新用途：每點受到的爆擊傷害 -0.4%，最多 -40%（所有門派）",
+        "創角的門派卡片標示本命屬性（★本命：體質等），門派說明的點法建議也加上本命效果"] },
+    { v: "Beta8.92", d: "2026-12-18", items: ["血煞新核心【血河】：血祭、燃血、血月耗損燒掉的氣血都會匯入血河（上限最大氣血 100%，會帶到下一場），戰鬥狀態列顯示血河百分比與目前血祭倍率",
+        "【血河倒懸】（取「血流漂杵」之勢）：血河滿時，下一招傷害 ×2.5，耗去 50% 血河",
+        "【血遁】：受到致命傷害時，血河有 40% 以上就化作血霧擋下，耗去 40% 血河、回復 30% 氣血（每場一次，排在不滅血身之前）",
+        "血煞門派特色改名「血祭・血河」"] },
+    { v: "Beta8.91", d: "2026-12-18", items: ["唐門稱號「不死判官」加強：【判官護體】的減傷改為也適用首領蓄力招與劍冢【萬劍歸宗】；冥滅吸取的氣血溢出時化為護盾（上限最大氣血 150%），護盾變厚、含沙射影的暗器也跟著變多"] },
+    { v: "Beta8.90", d: "2026-12-18", items: ["唐門新核心【含沙射影】（典出《搜神記》蜮含沙射人）：每次出招命中時，同時射出暗器，每枚攻擊力 25%、無視防禦、可爆擊；護盾每有最大氣血的 15%，暗器 +1 枚（最多 5 枚）。暗器屬遠攻，不會引發敵人反擊；暗器爆擊也能震散劍冢的劍意。戰鬥狀態列會顯示目前暗器數",
+        "唐門【千機匣】：選擇防禦時必定凝聚冥念護盾（當前氣血的 2 倍）",
+        "梵羅【功德】改名【梵音】",
+        "唐門門派特色改名「冥念・含沙射影」"] },
+    { v: "Beta8.80", d: "2026-12-18", items: ["梵羅新核心【梵音】：受到攻擊（含閃開）、每次反擊 +1 層，入定 +2 層；每層反擊傷害 +6%、減傷 +1%。滿 10 層現出【金剛法相】：3 回合金身不散、受擊必定反擊、反擊傷害 ×2，之後梵音歸零。梵音會帶到下一場。戰鬥狀態列會顯示層數",
+        "梵羅【入定】：選擇防禦時必定進入金身，梵音 +2，而且防禦減傷提高到 65%（其他門派 50%，首領蓄力招也適用）",
+        "梵羅【金身不壞】：金身期間，敵人的反擊傷害 -40%（梵羅是唯一能減免反擊的門派；碧林則是唯一能閃開反擊的門派）",
+        "自動戰鬥：劍冢【萬劍歸宗】將至時會自動防禦；梵羅氣血偏低又沒有金身時會自動入定",
+        "梵羅門派特色改名「金身・梵音」"] },
+    { v: "Beta8.71", d: "2026-12-18", items: ["體質新增：每點受到的持續傷害（中毒、灼傷）-0.3%，最多 -30%",
+        "根骨新增：每點絕學傷害 +0.3%"] },
+    { v: "Beta8.70", d: "2026-12-18", items: ["新屬性【體質】：每點最大氣血 +1%（與裝備、天賦的氣血加成相加）",
+        "新屬性【根骨】：每點最大內力 +1",
+        "碧林【身輕如燕】：敏捷在碧林身上效益最高——每點閃躲 0.4%（其他門派 0.3%）、速度 +4（其他門派 +3），閃躲上限 85%（其他門派 80%）",
+        "創角新增「體魄型」「根骨型」；屬性改為六項，平均型改為六項各 5 點、多的 10 點隨機分配；點法建議加入體質、根骨",
+        "飾品新增「體質」「根骨」詞條；舊存檔的體質、根骨從 0 開始，可用升級點數或輪迴丹重新分配"] },
+    { v: "Beta8.60", d: "2026-12-18", items: ["碧林新核心【險勢】：每次閃躲成功累積 1 層（最多 5 層，施展【避險】+2 層），每層出招傷害 +6%；滿 5 層時下一招化為【反撲】，傷害 ×2.6 後歸零；未滿層時被直接擊中會掉 1 層。戰鬥狀態列會顯示目前層數",
+        "險勢跨場延續：這一場沒用掉的險勢會帶到下一場（無限江湖連續波數特別有感）",
+        "碧林新特色【險中求生】：唯一能閃開敵人「反擊」的門派（機率＝閃躲率 ×0.6，最高 60%），閃開一樣累積險勢、回血",
+        "修正反擊型敵人的說明：原本寫「閃躲可以躲開反擊」，實際上反擊無法閃避；現在改為只有碧林能閃開",
+        "碧林天賦【乘勢而起】改為：險勢每層的傷害加成 +3%／+6%（原本是閃避後下一擊 +10%／+20%）",
+        "碧林門派特色改名「席地・險勢」"] },
     { v: "Beta8.51", d: "2026-12-18", items: ["無限江湖：小怪波預設自動戰鬥；首領波（每 10 波）預設手動、不能跳過（快速模式下首領波也會正常演出）",
         "點滿第二個終極天賦時跳出視窗：獲得「稱號」，並說明稱號效果",
         "無限江湖減傷機緣【金鐘罩】【卸勁】【護體罡氣】加入【金湯】羈絆"] },
@@ -3152,6 +3213,10 @@ const TK_ATTR = [
     { k: "even",  n: "平均（四項各 1/4）", r: { power: 1, agility: 1, insight: 1, fortune: 1 } },
     { k: "power", n: "全力量", r: { power: 1 } }, { k: "agility", n: "全敏捷", r: { agility: 1 } },
     { k: "insight", n: "全悟性", r: { insight: 1 } }, { k: "fortune", n: "全定性", r: { fortune: 1 } },
+    { k: "con", n: "全體質", r: { con: 1 } }, { k: "bone", n: "全根骨", r: { bone: 1 } },
+    { k: "agicon", n: "敏捷＋體質（2：1）", r: { agility: 2, con: 1 } },
+    { k: "agibone", n: "敏捷＋根骨（2：1）", r: { agility: 2, bone: 1 } },
+    { k: "nm", n: "本命＋敏捷（1：1）", r: {} }, { k: "nmonly", n: "全本命屬性", r: {} },
     { k: "keep",  n: "不變（多的點數自己點）" }
 ];
 function tkLoad() { try { return JSON.parse(localStorage.getItem("jh_testkit") || "{}"); } catch (e) { return {}; } }
@@ -3187,7 +3252,7 @@ function tkTotalPts() {   // 目前已配＋未配的點數，再加上升到滿
     return pts;
 }
 function tkSpread(total, r) {   // 依比例分配，每項上限 100，多的往下一項補
-    const keys = ["power", "agility", "insight", "fortune"], A = { power: 0, agility: 0, insight: 0, fortune: 0 };
+    const keys = Object.keys(attrNames), A = ATTR0();
     const sum = keys.reduce((a, k) => a + (r[k] || 0), 0);
     let left = total;
     keys.forEach(k => { const v = Math.min(100, Math.floor(total * (r[k] || 0) / sum)); A[k] = v; left -= v; });
@@ -3207,7 +3272,9 @@ function tkApply() {
     player.money = Math.max(player.money, 10000000); player.sy = SY_MAX;
     player.sectKey = sk;
     // 屬性
-    const preset = TK_ATTR.find(a => a.k === ak);
+    let preset = TK_ATTR.find(a => a.k === ak);
+    if (preset && preset.k === "nm") preset = { k: "nm", n: preset.n, r: Object.assign({ agility: 1 }, { [BENMING[sk]]: BENMING[sk] === "agility" ? 1 : 1 }) };
+    if (preset && preset.k === "nmonly") preset = { k: "nmonly", n: preset.n, r: { [BENMING[sk]]: 1 } };
     if (preset && preset.r) { const { A, left } = tkSpread(total, preset.r); player.attrs = A; player.freePts = left; }
     else player.freePts = total - Object.values(player.attrs).reduce((a, b) => a + b, 0);
     // 天賦
@@ -3457,13 +3524,15 @@ const AFFIX_DEFS = {
     a_agility:   { label: "敏捷",     base: 0, unit: "" },
     a_insight:   { label: "悟性",     base: 0, unit: "" },
     a_fortune:   { label: "定性",     base: 0, unit: "" },
+    a_con:       { label: "體質",     base: 0, unit: "" },
+    a_bone:      { label: "根骨",     base: 0, unit: "" },
     allAttr:     { label: "全屬性",   base: 0, unit: "" }
 };
 // 各部位偏向不同的詞條，裝備選擇才有取捨
 const AFFIX_POOL = {
     weapon: ["crit", "critDmg", "pierce", "drain", "juexue", "finale", "rageGain", "jueCrit", "jueDmg"],
     armor:  ["guard", "dodge", "hpPct", "speedPct", "mpCut", "rageGain", "counterDmg"],
-    acc:    ["a_power", "a_agility", "a_insight", "a_fortune", "speedPct", "crit", "juexue", "finale", "critDmg", "rageGain", "jueCrit", "jueDmg"]
+    acc:    ["a_power", "a_agility", "a_insight", "a_fortune", "a_con", "a_bone", "speedPct", "crit", "juexue", "finale", "critDmg", "rageGain", "jueCrit", "jueDmg"]
 };
 const ARMOR_TYPES = ["布衣", "皮甲", "鎖子甲", "鐵衫", "軟蝟甲", "金絲甲"];
 const ACC_TYPES = ["玉佩", "護符", "指環", "香囊", "念珠", "銅鈴"];
@@ -3482,7 +3551,7 @@ const AFFIX_LV50 = {
 };
 function rollAffixValue(slot, k, lv, rarity) {
     const rc = (0.5 + 0.25 * rarity) / 1.25;   // 相對於傳說的比例
-    if (k === "a_power" || k === "a_agility" || k === "a_insight" || k === "a_fortune") {
+    if (k === "a_power" || k === "a_agility" || k === "a_insight" || k === "a_fortune" || k === "a_con" || k === "a_bone") {
         const top = lv >= 20 ? 15 + (lv - 20) * 7 / 6 : lv * 0.75;   // Lv20=15、Lv50=50
         return Math.max(1, Math.round(top * rc));
     }
@@ -4584,11 +4653,11 @@ function endlessRoundStart(b) {   // 回傳 true 表示戰鬥結束
 function endlessTombRelease(b) {
     const e = b.enemy; b.tombReady = false; b.swordIntent = 0;
     onAttacked(b);
-    let d = e.atk * 4 * (b.stance === 'guard' ? 0.5 : 1) * (1 - playerGuard());
+    let d = e.atk * 4 * (b.stance === 'guard' ? guardMul() : 1) * (1 - playerGuard()) * (panguanOn() ? 1 - PANGUAN_CUT : 1);   // 不死判官【判官護體】也擋萬劍歸宗
     d = Math.max(1, Math.floor(d));
     if (rb('huti') && (player.endless.run.hutiN || 0) < 5 && d > Math.floor(getMaxHP() * 0.5)) { d = Math.floor(getMaxHP() * 0.5); player.endless.run.hutiN = (player.endless.run.hutiN || 0) + 1; }
     const real = absorbShield(b, d); noteHit(b, `${eName(e)}的蓄力招【萬劍歸宗】`, real, '直接傷害', false); player.hp = Math.max(0, player.hp - real);
-    logCombat(`🗡️🗡️ 【萬劍歸宗】萬劍破空而至！你受到 ${fmt(d)} 點傷害${b.stance === 'guard' ? "（防禦減半）" : ""}！`, "bad");
+    logCombat(`🗡️🗡️ 【萬劍歸宗】萬劍破空而至！你受到 ${fmt(d)} 點傷害${b.stance === 'guard' ? `（防禦 -${Math.round((1 - guardMul()) * 100)}%）` : ""}！`, "bad");
     addRage(b, 10); updateHpBar();
 }
 function endlessHit(b, d, special) {   // special：借力等特殊傷害，不觸發鏡面反彈、毒甲、鐵律門規
@@ -5483,14 +5552,14 @@ function burstDesc(k) {
 }
 function traitDescOf(k) {
     const t = tsFor(k);
-    if (k === "shaolin") return `常駐減傷 ${10 + t('guard')}%。受到攻擊時（含被閃開的攻擊）${Math.round(JINSHEN_P * 100)}% 機率觸發【金身】：減傷再 +${Math.round(JINSHEN_RED * 100)}%、反擊機率 +${JINSHEN_CTR}%，持續兩回合。` + (k === player.sectKey && gangHealPct() > 0 ? `每次反擊回復最大氣血 ${+gangHealPct().toFixed(1)}%。` : "") + (k === player.sectKey && sGangOn() ? "反擊可以爆擊（金身怒震）。" : "");
-    if (k === "gaibang") return `常駐閃躲率 +12%，與敏捷、裝備、天賦帶來的閃躲疊加；閃避蓄力招的成功率上限 80%（其他門派 75%）；閃躲成功時回復最大氣血 ${9 + t('dodgeHeal')}%。`;
+    if (k === "shaolin") return `常駐減傷 ${10 + t('guard')}%。受到攻擊時（含被閃開的攻擊）${Math.round(JINSHEN_P * 100)}% 機率觸發【金身】：減傷再 +${Math.round(JINSHEN_RED * 100)}%、反擊機率 +${JINSHEN_CTR}%，持續兩回合；選擇防禦即【入定】：必定進入金身，防禦減傷提高到 65%（其他門派 50%）。【金身不壞】：金身期間敵人的反擊傷害 -${Math.round(JS_CTR_CUT * 100)}%。【梵音】：受到攻擊、每次反擊 +1，入定 +2，每層反擊傷害 +${GD_CTR}%、減傷 +${Math.round(GD_GUARD * 100)}%；滿 ${GD_MAX} 層現出【金剛法相】，${FX_ROUNDS} 回合金身不散、受擊必定反擊、反擊傷害 ×${FX_CTR_MUL}。` + (k === player.sectKey && gangHealPct() > 0 ? `每次反擊回復最大氣血 ${+gangHealPct().toFixed(1)}%。` : "") + (k === player.sectKey && sGangOn() ? "反擊可以爆擊（金身怒震）。" : "");
+    if (k === "gaibang") { const st = k === player.sectKey ? xsStep() : XS_STEP; return `常駐閃躲率 +12%；閃躲成功時回復最大氣血 ${9 + t('dodgeHeal')}%，並累積 1 層【險勢】（最多 ${XS_MAX} 層，施展【避險】+2 層）。每層險勢讓出招傷害 +${Math.round(st * 100)}%；滿層時下一招化為【反撲】，傷害 ×${((1 + XS_MAX * st) * XS_BURST).toFixed(2)}，之後歸零。未滿層時被直接擊中會掉 1 層。閃避蓄力招的成功率上限 80%（其他門派 75%）。`; }
     if (k === "taixuan") { const me = k === player.sectKey;
         return `出招入【陽儀】：外功耗 ${me ? waiCost() : TX_WAI} 內力，內力越滿傷害越高。防禦／閃避入【陰儀】：減傷 +${me ? TX_YIN_GUARD + talentStat('yinGuard') : TX_YIN_GUARD}%、每回合回 ${me ? TX_YIN_MP + talentStat('yinMp') : TX_YIN_MP}% 內力，${Math.round((me ? jieliRate() : JIELI_P / 100) * 100)}% 機率【借力】反震。陰陽每轉一次積 1 層【太極】（上限 ${me ? taiCap() : 4}），滿層觸發【太極圓轉】。常駐【內力護體】：內力滿時減傷 ${Math.round((TX_MP_GUARD + (me ? getEffectiveAttr('insight') * 0.001 : 0)) * 100)}%。`;
     }
     if (k === "xixue") return `開戰時與選擇防禦／閃避時進入【隱匿】：敵人的直接攻擊 ${Math.round((k === player.sectKey ? stealthMissRate() : STEALTH_MISS) * 100)}% 落空、每回合回復 ${+(k === player.sectKey ? stealthHealPct() : STEALTH_HEAL).toFixed(2)}% 最大氣血、雪勢每回合 +${k === player.sectKey && xxAssassinOn() ? 2 : 1}（最多 ${k === player.sectKey ? snowCap() : 3} 層）。從隱匿中出手為【破雪一擊】：每層雪勢傷害 +${Math.round((k === player.sectKey ? snowStep() : SNOW_STEP) * 100)}%，滿層必定爆擊；定性每點使破雪一擊的爆擊率 +${+(XX_FORT_CRIT * 100).toFixed(1)}%、爆擊傷害 +${+(XX_FORT_CDMG * 100).toFixed(1)}%${k === player.sectKey ? `（目前 +${(getEffectiveAttr('fortune') * XX_FORT_CRIT * 100).toFixed(1)}%／+${Math.round(getEffectiveAttr('fortune') * XX_FORT_CDMG * 100)}%）` : ""}；出手後隱匿解除、雪勢歸零。` + (k === player.sectKey && t('keepStealth') > 0 ? `出手後 ${t('keepStealth')}% 機率保持隱匿。` : "") + (k === player.sectKey && xxIceOn() ? "【冰魄寒心】隱匿中施放絕學不會解除隱匿。" : "") + (k === player.sectKey && xxFrostOn() ? "【一劍霜寒】破雪一擊必定附帶寒霜，寒霜期間敵人無法閃避。" : "") + (k === player.sectKey && xxAssassinOn() ? "【雪夜刺客】隱匿中每回合雪勢 +2。" : "");
-    if (k === "tangmen") return `每次攻擊有 ${50 + t('minian')}% 機率，將當前氣血的 ${MINIAN_MUL} 倍轉化為護盾（不疊加，取較高者）。護盾優先承受所有的傷害（含毒傷）。有護盾在身上時，爆擊率 +10%。`;
-    if (k === "xuesha") return `行動條滿時，有 ${40 + t('xueProc')}% 機率燃燒當前氣血 ${+(3 * (1 - t('costCut') / 100)).toFixed(2)}%，該回合的傷害 ×${(XUEJI_MUL + t('xueMul') / 100).toFixed(2)}` + (t('xueLeech') > 0 ? `，並吸血 ${t('xueLeech')}%` : "") + "。" + (k === player.sectKey && xueSaveOn() ? "【不滅血身】每場一次，受到致命傷害時改為回復 30% 最大氣血。" : "") + (k === player.sectKey && xueMoonOn() ? "【血月輪迴】風華血月期間流失的氣血會累積，血月結束時每累積 1% 最大氣血造成攻擊力 35% 傷害，並回復累積的氣血。" : "") + (k === player.sectKey && xueFrenzyOn() ? `【瀕死狂鞭】絕學不耗內力改燃燒 5% 當前氣血、吸血 +${FRENZY_DRAIN}%；氣血低於 ${FRENZY_HP * 100}% 時絕學必出終式、受到的傷害 -${FRENZY_RED * 100}%。` : "");
+    if (k === "tangmen") return `每次攻擊有 ${50 + t('minian')}% 機率，將當前氣血的 ${MINIAN_MUL} 倍轉化為護盾（不疊加，取較高者）。護盾優先承受所有的傷害（含毒傷）。有護盾在身上時，爆擊率 +10%。【含沙射影】：出招命中時同時射出暗器，護盾越厚暗器越多（每有最大氣血 ${Math.round(AQ_STEP * 100)}% 的護盾 +1 枚，最多 ${AQ_MAX} 枚），每枚攻擊力 ${Math.round(AQ_K * 100)}%、無視防禦、可爆擊、不會引發敵人反擊。【千機匣】：選擇防禦時必定凝聚護盾（當前氣血的 ${MINIAN_MUL + QJ_PLUS} 倍）。`;
+    if (k === "xuesha") return `行動條滿時，有 ${40 + t('xueProc')}% 機率燃燒當前氣血 ${+(3 * (1 - t('costCut') / 100)).toFixed(2)}%，該回合的傷害 ×${(XUEJI_MUL + t('xueMul') / 100).toFixed(2)}` + (t('xueLeech') > 0 ? `，並吸血 ${t('xueLeech')}%` : "") + "。" + (k === player.sectKey && xueSaveOn() ? "【不滅血身】每場一次，受到致命傷害時改為回復 30% 最大氣血。" : "") + (k === player.sectKey && xueMoonOn() ? "【血月輪迴】風華血月期間流失的氣血會累積，血月結束時每累積 1% 最大氣血造成攻擊力 35% 傷害，並回復累積的氣血。" : "") + (k === player.sectKey && xueFrenzyOn() ? `【瀕死狂鞭】絕學不耗內力改燃燒 5% 當前氣血、吸血 +${FRENZY_DRAIN}%；氣血低於 ${FRENZY_HP * 100}% 時絕學必出終式、受到的傷害 -${FRENZY_RED * 100}%。` : "") + `【血河】：燃燒的氣血匯入血河（上限最大氣血 100%），會帶到下一場；血河滿時下一招化為【血河倒懸】（傷害 ×${XH_BURST}），受到致命傷害時以血河發動【血遁】（耗 ${XD_COST * 100}%、回復 ${XD_HEAL * 100}% 氣血，每場一次）。`;
     return sectDB[k] ? sectDB[k].traitDesc : "";
 }
 function buffActive(k) { const b = battle; return !!(b && b.buff && b.buff.k === k && b.round >= b.buff.from && b.round <= b.buff.until); }
@@ -5627,7 +5696,7 @@ function renderChips() {
         else if (b.buff.k === "gaibang") N(gbPowerOn() ? "good" : "warn", "🟢", "避險生效中", gbPowerOn() ? `以力破巧：傷害 ×${b.buff.dmg.toFixed(2)}，受到的傷害 -30%、吸血 +25%（至第 ${b.buff.until} 回合）。` : `傷害 ×${b.buff.dmg.toFixed(2)}，受到的傷害 +15%（至第 ${b.buff.until} 回合）。`);
     }
     if (b.fenghua >= r) N("good", "🌙", "風華血月", `受到的傷害 -${20 + talentStat('fhGuard')}%，並反彈 ${120 + talentStat('fhRefl')}% 給敵人（至第 ${b.fenghua} 回合）；每回合耗損 5% 氣血。`);
-    if (b.xueBuff >= r) N("good", "🔴", "血祭", `你的傷害 ×${(XUEJI_MUL + talentStat('xueMul') / 100).toFixed(2)}（至第 ${b.xueBuff} 回合）。`);
+    if (b.xueBuff >= r) N("good", "🔴", "血祭", `你的傷害 ×${(xuejiMul()).toFixed(2)}（至第 ${b.xueBuff} 回合）。`);
     if (b.xueDrain >= r && player.sectKey === "xuesha") N("good", "🩸", "血煞魔鞭吸血", `攻擊時吸血，至第 ${b.xueDrain} 回合。`);
     if (b.ironUntil >= r) N("good", "🛡️", "鐵甲護體", `你受到的傷害 -60%（至第 ${b.ironUntil} 回合）。`);
     if (b.nixin) N("good", "🐉", "逆鱗", "下一擊必定爆擊，爆擊傷害 +100%。");
@@ -5637,7 +5706,7 @@ function renderChips() {
     else if (b.kuiFrom > r) N("good", "🌻", "葵花將至", `第 ${b.kuiFrom} 回合起兩回合：每回合回復 50% 最大氣血，爆擊傷害 +200%。`);
     if (b.restFrom <= r && r <= b.restUntil) N("warn", "🍃", "養精蓄銳", `閃避率 +30%，攻擊力 -50%（至第 ${b.restUntil} 回合）。`);
     else if (b.restFrom > r) N("warn", "🍃", "養精蓄銳將至", `第 ${b.restFrom} 回合起兩回合：閃避率 +30%，攻擊力 -50%。`);
-    if (b.dodgeBoost && talentStat('dodgeNext') > 0) N("good", "🍃", "乘勢而起", `下一次攻擊傷害 +${talentStat('dodgeNext')}%。`);
+    if (xsOn() && (b.xs || 0) > 0) N("good", "🍃", "險勢", b.xs >= XS_MAX ? `險勢已滿：下一招化為【反撲】，傷害 ×${((1 + XS_MAX * xsStep()) * XS_BURST).toFixed(2)}。` : `${b.xs}/${XS_MAX} 層：出招傷害 +${Math.round(b.xs * xsStep() * 100)}%；被直接擊中會掉 1 層，滿層後不會掉。`);
     if (b.tcrit) N("good", "🎯", "七步封喉", "下一次攻擊必定爆擊。");
     // ---- 我方狀態欄：所有增益效果（點標籤看說明）----
     const G = "#58d68d", W = "#f0b27a";
@@ -5651,6 +5720,9 @@ function renderChips() {
     if (sFumoOn() && jinshenOn()) pc.push(chip("☸️降魔金身", "#f7dc6f", `降魔金身：金身期間，絕學的終式機率 +${Math.round(FUMO_FIN * 100)}%。`));
     if (gWindOn()) pc.push(chip("🌪️迴風反打", "#c9e8b0", `迴風反打：閃躲成功時也會判定反擊（${getCounterRate()}%），這次反擊傷害 ×${WIND_K}（攻擊力 ${Math.round(getCounterDmg() * WIND_K)}%）。`));
     if (gDrunkOn()) pc.push(chip(`🍶醉步亂心 ${Math.round(DRUNK_P * 100)}%`, "#c9e8b0", `醉步亂心：閃躲成功時 ${Math.round(DRUNK_P * 100)}% 機率使敵人混亂 2 回合（效果同打狗棒法）。`));
+    if (xhOn()) { const xr = Math.round((b.xh || 0) / xhCap() * 100), bm = xuejiMul(); pc.push(chip(`🌊血河 ${xr}%${xr >= 100 ? " 倒懸" : ""}`, xr >= Math.round(XD_COST * 100) ? G : W, `血煞【血河】：燃燒的氣血匯入血河（上限最大氣血 ${XH_CAP * 100}%）。血河滿時下一招化為【血河倒懸】，傷害 ×${XH_BURST}，耗去 ${XH_BURST_COST * 100}%。受到致命傷害時，血河有 ${XD_COST * 100}% 以上就發動【血遁】：耗去 ${XD_COST * 100}%、回復 ${XD_HEAL * 100}% 氣血（每場一次）${b.xdUsed ? "——本場已用過" : ""}。目前血祭倍率 ×${bm.toFixed(2)}。`)); }
+    if (aqOn()) pc.push(chip(`🌧️含沙射影 ×${aqCount(b)}`, aqCount(b) > 1 ? G : W, `唐門【含沙射影】：每次出招命中時，同時射出 ${aqCount(b)} 枚暗器（每枚攻擊力 ${Math.round((AQ_K + talentStat('aqDmg') / 100) * 100)}%，無視防禦、可爆擊、不會引發敵人反擊）。護盾每有最大氣血的 ${Math.round(AQ_STEP * 100)}%，暗器 +1 枚（最多 ${AQ_MAX} 枚）。`));
+    if (gdOn()) pc.push(faxiangOn() ? chip("🪷金剛法相", "#f7dc6f", `金剛法相：金身不散、每次受擊必定反擊、反擊傷害 ×${FX_CTR_MUL}（至第 ${b.faxiang} 回合）。`) : chip(`🔔梵音 ${b.gd || 0}/${GD_MAX}`, (b.gd || 0) ? G : W, `梵羅【梵音】：受到攻擊（含閃開）、每次反擊 +1，【入定】（防禦）+2。每層反擊傷害 +${GD_CTR}%、減傷 +${Math.round(GD_GUARD * 100)}%（目前 +${(b.gd || 0) * GD_CTR}%／+${Math.round((b.gd || 0) * GD_GUARD * 100)}%）。滿 ${GD_MAX} 層現出【金剛法相】：${FX_ROUNDS} 回合金身不散、受擊必定反擊、反擊傷害 ×${FX_CTR_MUL}。`));
     if (jinshenOn()) pc.push(chip("🟡金身", G, `金身：減傷 +${Math.round(JINSHEN_RED * 100)}%（目前共 ${Math.round(playerGuard() * 100)}%）、反擊機率 +${JINSHEN_CTR}%（至第 ${b.jinshen} 回合）。`));
     if (shanianOn()) pc.push(chip("🟣殺念", G, `殺念：爆擊率 +50%${b.shield > 0 ? "，身有護盾，爆擊傷害 +100%" : "；身有護盾時爆擊傷害再 +100%"}（至第 ${b.shanian} 回合）。`));
     if (b.kuangxue && b.kuangxue.round >= r) pc.push(chip(`🔴狂血 ×${b.kuangxue.mul.toFixed(2)}`, G, `狂血：第 ${b.kuangxue.round} 回合你的傷害 ×${b.kuangxue.mul.toFixed(2)}。`));
@@ -5669,7 +5741,7 @@ function renderChips() {
     if (getCounterRate() > 0) pc.push(chip(`↩️反擊 ${getCounterRate()}%`, "#d4af37", `反擊：受到攻擊時（含閃開的攻擊）${getCounterRate()}% 機率反擊，造成攻擊力 ${getCounterDmg()}% 的反擊傷害（約 ${fmt(Math.floor(getAtk() * getCounterDmg() / 100))} 點，特殊傷害，不計防禦減傷）。`));
     if (b.buff && b.buff.until >= r && b.buff.k === "gaibang") pc.push(chip(`🟢避險 ×${b.buff.dmg.toFixed(2)}`, gbPowerOn() ? G : W, gbPowerOn() ? `避險・以力破巧：你的傷害 ×${b.buff.dmg.toFixed(2)}，受到的傷害 -30%、吸血 +25%（至第 ${b.buff.until} 回合）。` : `避險：你的傷害 ×${b.buff.dmg.toFixed(2)}，受到的傷害 +15%（至第 ${b.buff.until} 回合）。`));
     if (b.fenghua >= r) pc.push(chip("🌙風華血月", G, `風華血月：受到的傷害 -${20 + talentStat('fhGuard')}%，並反彈 ${120 + talentStat('fhRefl')}% 給敵人；每回合耗損 5% 最大氣血（至第 ${b.fenghua} 回合）。`));
-    if (b.xueBuff >= r) pc.push(chip("🔴血祭", G, `血祭：你的傷害 ×${(XUEJI_MUL + talentStat('xueMul') / 100).toFixed(2)}（至第 ${b.xueBuff} 回合）。`));
+    if (b.xueBuff >= r) pc.push(chip("🔴血祭", G, `血祭：你的傷害 ×${(xuejiMul()).toFixed(2)}（至第 ${b.xueBuff} 回合）。`));
     if (b.xueDrain >= r && player.sectKey === "xuesha") pc.push(chip("🩸魔鞭吸血", G, `血煞魔鞭：攻擊時吸血（至第 ${b.xueDrain} 回合）。`));
     if (b.ironUntil >= r) pc.push(chip("🛡️鐵甲", G, `鐵甲：你受到的傷害 -60%（至第 ${b.ironUntil} 回合）。`));
     if (b.nixin) pc.push(chip("🐉逆鱗", G, "逆鱗：下一擊必定爆擊，爆擊傷害 +100%。"));
@@ -5677,7 +5749,7 @@ function renderChips() {
     if (b.kuiFrom <= r && r <= b.kuiUntil) pc.push(chip("🌻葵花", G, `葵花：每回合開始回復 50% 最大氣血，爆擊傷害 +200%（至第 ${b.kuiUntil} 回合）。`));
     else if (b.kuiFrom > r) pc.push(chip("🌻葵花將至", G, `第 ${b.kuiFrom} 回合起兩回合：每回合回復 50% 最大氣血，爆擊傷害 +200%。`));
     if (b.restFrom <= r && r <= b.restUntil) pc.push(chip("🍃養精蓄銳", W, `養精蓄銳：閃避率 +30%，攻擊力 -50%（至第 ${b.restUntil} 回合）。`));
-    if (b.dodgeBoost && talentStat('dodgeNext') > 0) pc.push(chip(`🍃乘勢 +${talentStat('dodgeNext')}%`, G, `乘勢而起：成功閃避後，下一次攻擊傷害 +${talentStat('dodgeNext')}%。`));
+    if (xsOn()) pc.push(chip(`🍃險勢 ${b.xs || 0}/${XS_MAX}${(b.xs || 0) >= XS_MAX ? " 反撲" : (b.xs ? ` +${Math.round(b.xs * xsStep() * 100)}%` : "")}`, (b.xs || 0) >= XS_MAX ? G : (b.xs ? G : W), `碧林【險勢】：每次閃躲成功 +1 層（最多 ${XS_MAX}），施展【避險】+2 層。每層出招傷害 +${Math.round(xsStep() * 100)}%；滿層時下一招化為【反撲】，傷害 ×${((1 + XS_MAX * xsStep()) * XS_BURST).toFixed(2)}，之後歸零。未滿層時被直接擊中會掉 1 層。`));
     if (b.tcrit) pc.push(chip("🎯七步封喉", G, "七步封喉：殺念之後，下一次攻擊必定爆擊。"));
     const e1 = document.getElementById("bh-echips"), p1 = document.getElementById("bh-pchips"), nxe = document.getElementById("bh-next");
     if (e1) e1.innerHTML = ec.join(""); if (p1) p1.innerHTML = pc.join("");
@@ -5853,6 +5925,7 @@ function triggerSectBurst(b) {
     if (k === "gaibang") {
         const dd = gbBurstRate(), pw = gbPowerOn(), mk = BIXIAN_K + talentStat('burstConv') + eb('bix');
         b.buff = { k, from: b.round, until: b.round + (pw ? 2 : 1), dmg: 1 + mk * dd, dd };
+        xsGain(b, 2, "避險蓄勢");
         logCombat(pw ? `🟢 【避險・以力破巧】你將 ${(dd * 100).toFixed(1)}%（閃躲率與力量 ×0.4% 取高，×${mk}）化為殺氣：3 回合內傷害 ×${b.buff.dmg.toFixed(2)}、受到的傷害 -30%、吸血 +25%！` : `🟢 【避險】你將 ${(dd * 100).toFixed(1)}% 閃躲率（×${mk}）化為殺氣：兩回合內傷害 ×${b.buff.dmg.toFixed(2)}，但受到的傷害提高 ${Math.round(BIXIAN_HURT * 100)}%！`, "crit");
     } else if (k === "tangmen") {
         res.tang = true;
@@ -5945,6 +6018,9 @@ function beginBattle(cfg, instant) {
     ["bh-etip", "bh-ptip"].forEach(id => { const t = document.getElementById(id); if (t) { t.style.display = "none"; t.dataset.k = ""; } });
     if (pillOf() && pillOf().preheal) { player.hp = getMaxHP(); logCombat(`🔥 【${pillOf().name}】藥力護體，開戰前氣血回滿。`, "supreme"); }
     battle = {
+        xs: (player.sectKey === 'gaibang' ? Math.max(0, Math.min(5, player.xsCarry || 0)) : 0),   // 碧林【險勢】跨場延續
+        xh: (player.sectKey === 'xuesha' ? Math.max(0, Math.min(xhCap(), player.xhCarry || 0)) : 0),   // 血煞【血河】跨場延續
+        gd: (player.sectKey === 'shaolin' ? Math.max(0, Math.min(GD_MAX - 1, player.gdCarry || 0)) : 0),   // 梵羅【梵音】跨場延續
         type: cfg.type, enemy: cfg.enemy, enemyHp: cfg.enemy.maxHp, cfg, tierName: cfg.tierName || "",
         expGain: cfg.expGain, moneyGain: cfg.moneyGain, maxRounds: cfg.maxRounds || MAX_ROUNDS,
         round: 1, started: false, pg: 100, eg: 0, stance: null, potions: POTIONS_PER_BATTLE, manual: !!(!instant && (cfg.enemy.isEndless ? cfg.enemy.isBoss : (cfg.enemy.isBoss && !player.quick))),
@@ -6039,7 +6115,7 @@ function noSkip(b) { return !!(b && b.enemy && b.enemy.isEndless && b.enemy.isBo
 function skipBattle() { if (!battle) return; if (noSkip(battle)) { showToast("無限江湖首領戰無法跳過"); return; } finishBattleNow(); }
 
 function addRage(b, n) {
-    if (n > 0) n = Math.round(n * (1 + (gearStat('rageGain') + talentStat('rageGain') + eb('rageGain') + (player.sectKey === 'shaolin' ? 2 * brkLv() : 0)) / 100));
+    if (n > 0) n = Math.round(n * (1 + (gearStat('rageGain') + talentStat('rageGain') + eb('rageGain') + getEffectiveAttr('insight') * INS_RAGE + (player.sectKey === 'shaolin' ? 2 * brkLv() : 0)) / 100));
     const before = b.rage;
     b.rage = Math.min(100, b.rage + n);
     if (b.rage >= 100 && player.sectKey === 'shaolin') {   // 梵羅【渡魔】：怒氣滿立刻施展
@@ -6170,8 +6246,8 @@ function battleBossSkill(b) {
     if (c.choice === "guard" && enemy.hell && enemy.boss === 'qiaofeng' && Math.random() < 0.5) {
         logCombat(`💢 【破防】【${c.name}】五截連環，硬生生砸穿你的防禦！`, "bad");
     } else if (c.choice === "guard") {
-        mul *= 0.5;
-        logCombat("🛡️ 你擺開架勢全力防禦，傷害減半。", "event");
+        mul *= guardMul();
+        logCombat(gdOn() ? "🧘 你入定硬受，傷害 -65%。" : "🛡️ 你擺開架勢全力防禦，傷害減半。", "event");
     } else if (c.choice === "evade") {
         if (Math.random() < Math.min(evadeCap(), 0.5 + getPlayerDodgeRate())) {
             logCombat(`💨 你看準時機，驚險閃過【${c.name}】！`, "crit"); zuiDodge(b);
@@ -6190,6 +6266,7 @@ function battleBossSkill(b) {
         addRage(b, 40);
         logCombat("⚔️ 你咬牙硬接，準備反擊！下一擊威力 +60%，怒氣 +40。", "event");
     }
+    if (panguanOn()) { mul *= 1 - PANGUAN_CUT; logCombat(`⚖️ 【判官護體】判官筆一勾，蓄力招傷害 -${PANGUAN_CUT * 100}%。`, "crit"); }   // 不死判官：蓄力招也適用
     if (b.skillBoost) { mul *= 1 + b.skillBoost; logCombat(`⚔️ 【${enemy.name}】蓄積的氣勁化入招式，威力 +${Math.round(b.skillBoost * 100)}%！`, "bad"); b.skillBoost = 0; }
     if (c.choice === "guard" && enemy.guardBuff) { b.skillBoost = enemy.guardBuff; }
     enemy._skill = c.name;
@@ -6250,6 +6327,20 @@ function setOnPlayerHit(b) {
 // 反擊傷害 = 敵人這一擊實際造成的傷害 ×（1＋反擊傷害％），再計算敵人防禦減傷；沒有反擊機率就不會反擊
 const DUMO_HEAL_PCT = 0.40, DUMO_MP_PCT = 0.60, GANG_HEAL_PCT = 0;   // 渡魔回血、回內力；反擊回血只剩天賦（%）
 const JINSHEN_P = 0.50, JINSHEN_RED = 0.30, JINSHEN_CTR = 80;
+// ===== 梵羅【梵音】【入定】【金剛法相】（Beta8.80）=====
+const GD_GUARD = 0.01, GD_MAX = 10, GD_CTR = 6, FX_ROUNDS = 3, FX_CTR_MUL = 2.0, JS_CTR_CUT = 0.40, RD_GUARD = 0.35;
+function guardMul() { return gdOn() ? RD_GUARD : 0.5; }   // 防禦的受傷倍率：梵羅【入定】-65%，其他門派 -50%
+function gdOn() { return player.sectKey === 'shaolin'; }
+function faxiangOn() { return !!(battle && gdOn() && battle.faxiang >= battle.round); }
+function gdGain(b, n, why) {
+    if (!b || !gdOn() || faxiangOn()) return;
+    b.gd = Math.min(GD_MAX, (b.gd || 0) + n);
+    if (b.gd >= GD_MAX) {
+        b.gd = 0; b.faxiang = b.round + FX_ROUNDS - 1; b.jinshen = Math.max(b.jinshen || 0, b.faxiang);
+        logCombat(`🪷 【金剛法相】梵音圓滿，金剛法相現身！${FX_ROUNDS} 回合內金身不散、每次受擊必定反擊，反擊傷害 ×${FX_CTR_MUL}。`, "supreme");
+        if (fxOK()) fxFloat("🪷金剛法相", "player", "#f7dc6f", true);
+    } else if (why) logCombat(`🔔 【梵音】${why}，梵音 ${b.gd}/${GD_MAX}。`, "event");
+}
 // 清除玩家身上的負面效果，回傳清掉的名稱
 function cleanseDebuffs(b) {
     const out = [];
@@ -6264,6 +6355,7 @@ function cleanseDebuffs(b) {
 }
 // 受到攻擊（含被閃開、反擊）時的觸發：梵羅【金身】
 function onAttacked(b) {
+    gdGain(b, 1, "");
     if (player.sectKey === 'shaolin' && Math.random() < JINSHEN_P + (talentStat('jinshenUp') + eb('js')) / 100) {
         const was = jinshenOn();
         if (talentStat('jinshenHeal') > 0) { const h = Math.floor(getMaxHP() * talentStat('jinshenHeal') / 100); player.hp = Math.min(getMaxHP(), player.hp + h); }
@@ -6275,13 +6367,14 @@ function duMoOn() { return !!(battle && battle.duMo > 0 && player.sectKey === 's
 function getCounterRate() {
     let r = 5 + talentStat('counter') + talentStat('gangProc') + talentStat('reflect') + eb('ctr');   // 所有人物基本 5%
     if (jinshenOn()) r += JINSHEN_CTR;
+    if (faxiangOn()) r = 100;
     return Math.min(100, r);
 }
 function getCounterDmg() {
     // 反擊傷害（以攻擊力計）：基本 20%＋裝備＋天賦＋定性每點 1%＋梵伽經每級 3%
     let p = 20 + gearStat('counterDmg') + talentStat('counterDmg') + talentStat('reflectDmg') + getEffectiveAttr('fortune') + eb('ctrDmg');
     if (player.sectKey === 'shaolin') {
-        p += 3 * brkLv();
+        p += 3 * brkLv() + (battle ? (battle.gd || 0) * GD_CTR : 0) + nmAttr('shaolin', 'con') * NM_SL_CTR;
         if (lionOn()) p += 150;   // 梵羅【法王獅吼】
     }
     return p;
@@ -6292,7 +6385,7 @@ function playerCounter(b, d, wind) {
     if (ghostBlock(b)) return;
     const ch = getCounterRate() / 100;
     if (ch <= 0 || Math.random() >= ch) return;
-    let dmg = getAtk() * getCounterDmg() / 100 * (wind ? WIND_K : 1);   // 反擊為特殊傷害：以攻擊力計算，不計敵人防禦減傷
+    let dmg = getAtk() * getCounterDmg() / 100 * (wind ? WIND_K : 1) * (faxiangOn() ? FX_CTR_MUL : 1);   // 反擊為特殊傷害：以攻擊力計算，不計敵人防禦減傷
     if ((b.enemy.mechs || []).includes('iron')) dmg = Math.min(dmg, b.enemy.maxHp * IRON_CAP);
     let crit = false;
     if (player.sectKey === 'gaibang') { crit = Math.random() < Math.min(1, getCritRate() + talentStat('counterCrit') / 100); if (crit) dmg *= getCritMul(); }
@@ -6301,6 +6394,7 @@ function playerCounter(b, d, wind) {
     if (rb('fmsh') && !b.lionStun && Math.random() < 0.30) { b.lionStun = true; logCombat(`🦁 【佛門獅吼】一聲獅吼震懾【${b.enemy.name}】，其下一次攻擊傷害 -40%！`, "crit"); }
     dmg = Math.max(1, Math.floor(dmg));
     b.enemyHp -= dmg;
+    if (gdOn()) gdGain(b, 1, "");
     if (player.sectKey === 'shaolin' && rb('fonu') && (b.foNu || 0) < 10) { b.foNu = (b.foNu || 0) + 1; logCombat(`🔱 【佛怒金剛】佛怒 ${b.foNu}/10。`, "event"); }
     if (player.sectKey === 'shaolin') {
         const hp = gangHealPct(), heal = hp > 0 ? Math.max(1, Math.floor(getMaxHP() * hp / 100)) : 0;
@@ -6333,11 +6427,30 @@ function fenghuaReflect(b, d) {
     logCombat(`🌙 【風華血月】血鞭反噬！將所受傷害的 ${120 + talentStat('fhRefl')}% 反彈給【${b.enemy.name}】，造成 ${fmt(r)} 點傷害。`, "supreme");
     if (fxOK()) fxFloat("🌙反彈 -" + fmt(r), "enemy", "#e74c8c", false);
 }
+// ===== 血煞【血河】（Beta8.92）：燒掉的氣血匯成血河；滿河化【血河倒懸】，致命時【血遁】=====
+// 血河倒懸，取「血流漂杵」之勢（《尚書・武成》）
+const XH_CAP = 1.0, XH_BURST = 2.5, XH_BURST_COST = 0.5, XD_COST = 0.4, XD_HEAL = 0.3;
+function xhOn() { return player.sectKey === 'xuesha'; }
+function xhGain(b, amt) {
+    if (!b || !xhOn() || amt <= 0) return;
+    const cap = xhCap(), before = b.xh || 0;
+    b.xh = Math.min(cap, before + amt);
+    if (before < cap && b.xh >= cap) logCombat("🌊 【血河】血河已滿，下一招化為【血河倒懸】！", "supreme");
+}
+// ===== 碧林【險勢】（Beta8.60）：閃躲累積險勢，每層加傷；滿層下一招化為【反撲】=====
+const XS_MAX = 5, XS_STEP = 0.06, XS_BURST = 2.0, XS_CTR_DODGE = 0.6;
+function xsOn() { return player.sectKey === 'gaibang'; }
+function xsStep() { return XS_STEP + talentStat('xsStep') / 100; }
+function xsGain(b, n, why) {
+    if (!b || !xsOn()) return;
+    const before = b.xs || 0; b.xs = Math.min(XS_MAX, before + n);
+    if (b.xs > before) logCombat(`🍃 【險勢】${why}，險勢 ${b.xs}/${XS_MAX}${b.xs >= XS_MAX ? "：勢已滿，下一招化為【反撲】！" : "。"}`, b.xs >= XS_MAX ? "supreme" : "event");
+}
 function talentOnDodge() {
+    if (battle) xsGain(battle, 1, "險中求生");
     if (battle && rb('zuiquan')) battle.drunkCrit = true;
     const hp = (player.sectKey === 'gaibang' ? 9 : 0) + talentStat('dodgeHeal');   // 碧林【席地】：閃躲成功回復 9% 最大氣血，天賦【氣定神閒】再疊加
     if (hp > 0) { const h = Math.max(1, Math.floor(getMaxHP() * hp / 100)); player.hp = Math.min(getMaxHP(), player.hp + h); logCombat(`🍃 【${talentStat('dodgeHeal') > 0 ? "氣定神閒" : "席地"}】閃避之際調息，回復 ${fmt(h)} 點氣血。`, "crit"); }
-    if (talentStat('dodgeNext') > 0 && battle) battle.dodgeBoost = true;
     if (battle && gDrunkOn()) drunkConfuse(battle);
 }
 // 碧林【醉步亂心】：閃躲成功時有機率使敵人混亂 2 回合（效果同打狗棒法）
@@ -6370,22 +6483,22 @@ function battlePlayerAct(b) {
     window._xueshaBoost = false;
     if (player.sectKey === 'xuesha' && !(b.xueBuff >= b.round) && Math.random() < XUEJI_P + (talentStat('xueProc') + eb('xj')) / 100) {
         const costHp = Math.floor(player.hp * XUEJI_COST * (1 - talentStat('costCut') / 100));
-        player.hp = Math.max(1, player.hp - costHp); moonTrack(b, costHp); b.xBurn = (b.xBurn || 0) + costHp;
-        logCombat(`🩸 【血祭】你燃燒了 ${fmt(costHp)} 點氣血，這回合的傷害 ×${(XUEJI_MUL + talentStat('xueMul') / 100).toFixed(2)}！`, "bad");
+        player.hp = Math.max(1, player.hp - costHp); moonTrack(b, costHp); b.xBurn = (b.xBurn || 0) + costHp; xhGain(b, costHp);
+        logCombat(`🩸 【血祭】你燃燒了 ${fmt(costHp)} 點氣血，這回合的傷害 ×${(xuejiMul()).toFixed(2)}！`, "bad");
         window._xueshaBoost = true;
     }
     if (b.rage >= 100 && player.sectKey !== "shaolin") { b.rage = 0; const r = triggerSectBurst(b); xue = r.xue || 0; tangNow = false; if (r.tang && talentStat('tangNext') > 0) b.tcrit = true; }
     const boost = b.braveBoost; b.braveBoost = false;
     if (xxOn() && b.stealth && (b.snow || 0) > 0) {
         const full = b.snow >= snowCap();
-        let mul = 1 + b.snow * snowStep() + getEffectiveAttr('power') * 0.0005 * talentRank('wb3');
+        let mul = 1 + b.snow * snowStep() + getEffectiveAttr('power') * 0.0005 * talentRank('wb3') + nmAttr('xixue', 'power') * NM_XX_PX;
         if (full && talentStat('poxueFull') > 0) mul *= 1 + talentStat('poxueFull') / 100;
         b.poxueNow = { mul, crit: full, full, snow: b.snow };
     } else b.poxueNow = null;
     if (txOn()) {
         const yf = txYangF(b);
         if (yf > 0) {
-            let mul = 1 + yf * (neijinK() * txMpRatio(b) + (b.tai || 0) * taiStep());
+            let mul = 1 + yf * (neijinK() * txMpRatio(b) + (b.tai || 0) * taiStep() + nmAttr('taixuan', 'insight') * NM_TX_YANG);
             mul *= 1 + yf * getEffectiveAttr('power') * 0.0005 * talentRank('yb3');
             if (txMpRatio(b) >= 0.8) mul *= 1 + yf * 0.10 * talentRank('yb4');
             if (b.txYuan) mul *= yuanMul();
@@ -6412,6 +6525,7 @@ function battlePlayerAct(b) {
     const d = endlessHit(b, executePlayerTurn(enemy, { xue, boost, tang: !!tangNow, shipo }));
     if (window._pCrit) anyCrit = true;
     b.enemyHp -= d;
+    if (d > 0 && anqiVolley(b)) anyCrit = true;
     if (rb('anqi') && b.shield > 0 && b.enemyHp > 0 && Math.random() < 0.2) {
         logCombat("🗡️ 【暗器連發】護盾之下暗器齊發，你多出手一次！", "crit");
         const d3 = endlessHit(b, executePlayerTurn(enemy, { xue: 0, boost: false, tang: false, shipo: 0 })); b.enemyHp -= d3;
@@ -6633,13 +6747,14 @@ function playerTurn(b) {
         const wjCut = txWujiOn() && txYinF(b) >= 1;   // 太虛無極：陰儀時毒傷減半
         if (wjCut) pd = Math.max(1, Math.floor(pd * 0.5));
         if (enemy.isEndless) pd = Math.min(pd, Math.max(1, Math.floor(getMaxHP() * ENDLESS_POISON_CAP)));   // 無限江湖：每回合毒傷上限
+        if (conDotCut() > 0) pd = Math.max(1, Math.floor(pd * (1 - conDotCut())));   // 體質：持續傷害減免
         { const real = absorbShield(b, pd); noteHit(b, `${eName(enemy)}留下的【中毒】`, real, '持續傷害（無視減傷）'); player.hp = Math.max(0, player.hp - real); } moonTrack(b, pd);
         b.poison.turns--;
         logCombat(`☠️ 毒發！你損失 ${fmt(pd)} 點氣血${wjCut ? "（太虛無極：陰儀中毒傷減半）" : ""}。`, "bad");
         if (player.hp <= 0) { endBattle(); return; }
     }
     if (b.pBurn && b.pBurn.turns > 0) {   // 燐霜【火炎劍】灼傷（無視減傷）
-        const bd = b.pBurn.dmg; { const real = absorbShield(b, bd); noteHit(b, `${eName(b.enemy)}留下的【灼傷】`, real, '持續傷害（無視減傷）'); player.hp = Math.max(0, player.hp - real); } moonTrack(b, bd); b.pBurn.turns--;
+        const bd = Math.max(1, Math.floor(b.pBurn.dmg * (1 - conDotCut()))); { const real = absorbShield(b, bd); noteHit(b, `${eName(b.enemy)}留下的【灼傷】`, real, '持續傷害（無視減傷）'); player.hp = Math.max(0, player.hp - real); } moonTrack(b, bd); b.pBurn.turns--;
         logCombat(`🔥 【灼傷】烈焰灼身，你損失 ${fmt(bd)} 點氣血（剩 ${b.pBurn.turns} 回合）。`, "bad");
         if (player.hp <= 0) { endBattle(); return; }
     }
@@ -6704,6 +6819,8 @@ function autoChoose(b) {
     }
     // 小怪：追魂殘影回合防禦回內力；爆炸兵引信將盡且傷害可觀時防禦
     if (b.ghostOn) return 'guard';
+    if (b.tombReady) return 'guard';   // 劍冢【萬劍歸宗】將至：防禦減半
+    if (gdOn() && !jinshenOn() && pct < 0.45 && b.rage < 100) return 'guard';   // 梵羅：氣血偏低又沒有金身時【入定】
     if (bombArmed(b) && b.eg >= 50 && b.enemy.atk * (hasCombo(b.enemy, 'bomb', 'armored') ? 5 : BOMB_MUL) * (1 - playerGuard()) > player.hp * 0.3) return 'guard';
     // 太玄：陽儀出手後轉陰儀（累積太極、回內力），陰儀時出手；純陽無極可連續出手，內力不足才轉陰
     if (txOn() && b.rage < 100) {
@@ -6793,6 +6910,15 @@ function doAction(b, act) {
     if (act === 'guard') {
         b.stance = 'guard'; addRage(b, 8);
         logCombat("🛡️ 你擺開架勢防禦，直到下次行動前，敵方傷害減半。", "event");
+        if (aqOn()) {   // 唐門【千機匣】：防禦時開匣，必定凝聚冥念護盾（倍率 +0.5）
+            const sh = Math.floor(player.hp * (MINIAN_MUL + QJ_PLUS + eb('mmul')));
+            if (sh > (b.shield || 0)) { b.shield = sh; paintHp(); logCombat(`🧰 【千機匣】機括一轉，冥念凝成 ${fmt(sh)} 點護盾。`, "crit"); }
+        }
+        if (gdOn()) {   // 梵羅【入定】：防禦必定進入金身，梵音 +2
+            const was = jinshenOn(); b.jinshen = Math.max(b.jinshen || 0, b.round + 1);
+            logCombat(`🧘 【入定】你閉目入定，${was ? "金身延續" : "金身護體"}（兩回合）。`, "crit");
+            gdGain(b, 2, "入定修持");
+        }
     } else if (act === 'evade') {
         b.stance = 'evade'; addRage(b, 8);
         logCombat("💨 你踏開步法專心閃避，直到下次行動前，閃躲率大增。", "event");
@@ -6820,6 +6946,14 @@ const MAX_ROUNDS = 66, DRAW_REWARD = 0.25;   // 回合上限 66；時限到仍�
 function endBattle() {
     const b = battle;
     if (!b || b.done) return;
+    if (player.sectKey === 'gaibang') player.xsCarry = b.xs || 0;
+    if (player.sectKey === 'shaolin') player.gdCarry = b.gd || 0;
+    if (player.sectKey === 'xuesha') player.xhCarry = b.xh || 0;
+    if (player.hp <= 0 && b.enemyHp > 0 && xhOn() && !b.xdUsed && (b.xh || 0) >= getMaxHP() * XD_COST) {   // 血煞【血遁】
+        b.xdUsed = true; b.xh -= getMaxHP() * XD_COST; player.hp = Math.floor(getMaxHP() * XD_HEAL);
+        logCombat(`🌊 【血遁】血河化作血霧，替你擋下致命一擊！耗去 ${Math.round(XD_COST * 100)}% 血河，回復 ${fmt(player.hp)} 點氣血（每場一次）。`, "supreme");
+        updateHpBar(); return;
+    }
     // Beta8.32：免死順序＝每場一次的先用（不滅血身 → 鐵骨），最後才動用每趟一次的九轉金丹
     if (player.hp <= 0 && b.enemyHp > 0 && xueSaveOn() && !b.xueSaved) {
         b.xueSaved = true; player.hp = Math.floor(getMaxHP() * 0.3);
@@ -7098,11 +7232,11 @@ function executePlayerTurn(enemy, opts) {
     // 血煞魔鞭：絕學觸發時 100% 啟動【血祭】，持續 2 回合；與原本特性不疊加（威力 ×1.35 只算一次）
     const bb = battle;
     let xBoost = !!window._xueshaBoost || !!(bb && bb.xueBuff >= bb.round);
-    if (isJue && xueFrenzyOn() && bb) { const hc = Math.floor(player.hp * FRENZY_COST); player.hp = Math.max(1, player.hp - hc); bb.xBurn = (bb.xBurn || 0) + hc; logCombat(`🩸 【瀕死狂鞭】以血代氣，燃燒 ${fmt(hc)} 點氣血施展絕學${frenzyNow() ? "，殘血狂暴，必出終式！" : "。"}`, "bad"); }
+    if (isJue && xueFrenzyOn() && bb) { const hc = Math.floor(player.hp * FRENZY_COST); player.hp = Math.max(1, player.hp - hc); bb.xBurn = (bb.xBurn || 0) + hc; xhGain(bb, hc); logCombat(`🩸 【瀕死狂鞭】以血代氣，燃燒 ${fmt(hc)} 點氣血施展絕學${frenzyNow() ? "，殘血狂暴，必出終式！" : "。"}`, "bad"); }
     if (isJue && player.sectKey === 'xuesha' && bb) {
         if (!xBoost) {
             const costHp = Math.floor(player.hp * XUEJI_COST * (1 - talentStat('costCut') / 100));
-            player.hp = Math.max(1, player.hp - costHp); moonTrack(bb, costHp); bb.xBurn = (bb.xBurn || 0) + costHp;
+            player.hp = Math.max(1, player.hp - costHp); moonTrack(bb, costHp); bb.xBurn = (bb.xBurn || 0) + costHp; xhGain(bb, costHp);
             logCombat(`🩸 【血煞魔鞭】引動血祭！你燃燒了 ${fmt(costHp)} 點氣血，威力暴增，持續 2 回合。`, "bad");
             xBoost = true;
         } else {
@@ -7110,7 +7244,7 @@ function executePlayerTurn(enemy, opts) {
         }
         if (!(bb.fenghua >= bb.round)) {
             const lossH = Math.max(1, Math.floor(getMaxHP() * 0.05));
-            player.hp = Math.max(1, player.hp - lossH); moonTrack(bb, lossH); bb.xBurn = (bb.xBurn || 0) + lossH;
+            player.hp = Math.max(1, player.hp - lossH); moonTrack(bb, lossH); bb.xBurn = (bb.xBurn || 0) + lossH; xhGain(bb, lossH);
             logCombat(`🌙 【風華血月】血鞭纏身！受到傷害 -${20 + talentStat('fhGuard')}%，並反彈所受傷害的 ${120 + talentStat('fhRefl')}%，持續 2 回合，血氣耗損 ${fmt(lossH)} 點。`, "supreme");
         } else logCombat("🌙 【風華血月】持續時間重置為 2 回合（效果不疊加）。", "event");
         bb.fenghua = bb.round + 1; bb.fenghuaFrom = bb.round;
@@ -7131,14 +7265,22 @@ function executePlayerTurn(enemy, opts) {
     if (nixin) logCombat("🐉 【逆鱗】怒意爆發，這一擊必定爆擊，爆擊傷害 +100%！", "supreme");
     if (tang) logCombat("🟣 【殺念】暗器出手，一擊必中要害！", "supreme");
 
-    if (battle && battle.dodgeBoost) { battle.dodgeBoost = false; const m = 1 + talentStat('dodgeNext') / 100; damage *= m; logCombat(`🍃 【乘勢而起】借閃避之勢，這一擊傷害 ×${m.toFixed(2)}！`, "crit"); }
+    if (battle && xsOn() && (battle.xs || 0) > 0) {   // 碧林【險勢】
+        if (battle.xs >= XS_MAX) { damage *= (1 + XS_MAX * xsStep()) * XS_BURST; battle.xs = 0; logCombat(`🍃 【反撲】險勢圓滿，以險制敵！傷害 ×${((1 + XS_MAX * xsStep()) * XS_BURST).toFixed(2)}，險勢歸零。`, "supreme"); if (fxOK()) fxFloat("🍃反撲", "enemy", "#78e08f", true); }
+        else damage *= 1 + battle.xs * xsStep();
+    }
+    if (battle && xhOn() && (battle.xh || 0) >= xhCap() - 1) {   // 血煞【血河倒懸】
+        damage *= XH_BURST; battle.xh = Math.max(0, battle.xh - getMaxHP() * XH_BURST_COST);
+        logCombat(`🌊 【血河倒懸】血河倒捲而上，這一擊傷害 ×${XH_BURST}！（血河剩 ${Math.round(battle.xh / getMaxHP() * 100)}%）`, "supreme");
+        if (fxOK()) fxFloat("🌊血河倒懸", "enemy", "#c0392b", true);
+    }
     if (battle && battle.wound && battle.round === battle.wound.round && talentStat('woundDmg') > 0) damage *= 1 + talentStat('woundDmg') / 100;
     if (talentStat('lowHpDmg') > 0 && player.hp / getMaxHP() < 0.5) damage *= 1 + talentStat('lowHpDmg') / 100;
     if (confuseOn()) { damage *= 1 + battle.confuse.pct + talentStat('confDmg') / 100; }
     if (battle && buffActive('gaibang')) { damage *= battle.buff.dmg; logCombat(`🟢 【避險】閃躲化為殺氣，傷害 ×${battle.buff.dmg.toFixed(2)}！`, "crit"); }
     if (xBoost) {
-        damage *= XUEJI_MUL + talentStat('xueMul') / 100;
-        logCombat(`🔥 【血祭】血煞之氣大盛，傷害 ×${(XUEJI_MUL + talentStat('xueMul') / 100).toFixed(2)}！`, "supreme");
+        damage *= xuejiMul();
+        logCombat(`🔥 【血祭】血煞之氣大盛，傷害 ×${(xuejiMul()).toFixed(2)}！`, "supreme");
     }
 
     if (battle) { if (!isJue && eb('wu')) damage *= 1 + eb('wu') / 100; if (battle.chaseNow) { battle.chaseNow = false; damage *= 1.5; logCombat("⚔️ 【乘勝追擊】挾前一戰之威，這一擊傷害 +50%！", "crit"); } battle.chainCrit = rb('chain') ? !!isCrit : false; }
@@ -7187,8 +7329,13 @@ function executePlayerTurn(enemy, opts) {
             logCombat(`🌀 【打狗棒法】令【${enemy.name}】陷入混亂（2 回合）！閃躲率 -${Math.round(pct * 100)}%、普通攻擊 ${Math.round(pct * 100 + talentStat('confuseMiss'))}% 機率落空、受到的傷害 +${Math.round(pct * 100 + talentStat('confDmg'))}%。`, "supreme");
         } else if (player.sectKey === 'tangmen' && (Math.random() < (JUE_FX.tangmen[jl - 1] + talentStat('mingmie')) / 100 || (isFinale && talentStat('finaleMing') > 0))) {
             const heal = Math.max(1, Math.floor(damage * (0.40 + talentStat('mingHeal') / 100)));
+            const room = getMaxHP() - player.hp, over = Math.max(0, heal - room);
             player.hp = Math.min(getMaxHP(), player.hp + heal);
-            logCombat(`💜 【冥滅】觸發！你吸取了 ${fmt(heal)} 點氣血。`, "supreme");
+            if (tPanguanOn() && battle && over > 0) {   // 不死判官：冥滅溢出的血量化為護盾（上限最大氣血 150%）
+                const cap = Math.floor(getMaxHP() * 1.5), before = battle.shield || 0;
+                battle.shield = Math.min(cap, Math.max(before, 0) + over); paintHp();
+                logCombat(`💜 【冥滅・判官勾魂】觸發！你吸取了 ${fmt(heal)} 點氣血，溢出的 ${fmt(battle.shield - before)} 點化為護盾。`, "supreme");
+            } else logCombat(`💜 【冥滅】觸發！你吸取了 ${fmt(heal)} 點氣血。`, "supreme");
         }
     }
     if (isCrit) fxShake("enemy");
@@ -7220,8 +7367,30 @@ function executePlayerTurn(enemy, opts) {
     return damage;
 }
 
-function playerGuard() { return (acidOn() ? 1 - ACID_P : 1) * Math.min(0.8, (battle ? Math.min(10, battle.foNu || 0) * 0.03 + (battle.zui || 0) * 0.04 : 0) + (gearStat('guard') + talentStat('guard') + eb('guard')) / 100 + txGuard() + (player.sectKey === 'shaolin' ? 0.10 + (jinshenOn() ? JINSHEN_RED + talentStat('jinshenRed') / 100 : 0) : 0)); }
+function playerGuard() { return (acidOn() ? 1 - ACID_P : 1) * Math.min(0.8, (battle ? Math.min(10, battle.foNu || 0) * 0.03 + (battle.zui || 0) * 0.04 + (gdOn() ? (battle.gd || 0) * GD_GUARD : 0) : 0) + nmAttr('shaolin', 'con') * NM_SL_GUARD + (gearStat('guard') + talentStat('guard') + eb('guard')) / 100 + txGuard() + (player.sectKey === 'shaolin' ? 0.10 + (jinshenOn() ? JINSHEN_RED + talentStat('jinshenRed') / 100 : 0) : 0)); }
 const MINIAN_P = 0.50, MINIAN_MUL = 1.5;
+// ===== 唐門【含沙射影】（Beta8.90）：出招時暗器隨發，護盾越厚暗器越多；暗器屬遠攻，不會引發敵人反擊 =====
+// 典出《搜神記》：「蜮，一名短狐，能含沙射人，所中者則身體筋急、頭痛發熱。」
+const AQ_K = 0.25, AQ_STEP = 0.15, AQ_MAX = 5, QJ_PLUS = 0.5;
+function aqOn() { return player.sectKey === 'tangmen'; }
+function aqCount(b) { const mh = getMaxHP(); return 1 + Math.min(AQ_MAX - 1, Math.floor(((b && b.shield) || 0) / mh / AQ_STEP)); }
+function anqiVolley(b) {
+    if (!aqOn() || !b || b.enemyHp <= 0 || player.hp <= 0) return false;
+    if (ghostBlock(b)) return false;
+    const n = aqCount(b), cr = getCritRate(), cm = getCritMul();
+    let tot = 0, crits = 0;
+    for (let i = 0; i < n; i++) {
+        let x = getAtk() * (AQ_K + talentStat('aqDmg') / 100) * (1 + nmAttr('tangmen', 'fortune') * NM_TM_AQ);
+        if (Math.random() < cr) { x *= cm; crits++; }
+        if ((b.enemy.mechs || []).includes('iron')) x = Math.min(x, b.enemy.maxHp * IRON_CAP);
+        tot += x;
+    }
+    tot = Math.max(1, Math.floor(endlessHit(b, Math.floor(tot))));
+    b.enemyHp -= tot;
+    logCombat(`🌧️ 【含沙射影】${n} 枚暗器破空而出${crits ? `（${crits} 枚正中要害）` : ""}，【${b.enemy.name}】受到 ${fmt(tot)} 點傷害（暗器不會引發反擊）。`, "crit");
+    if (fxOK()) fxFloat(`🌧️×${n} -${fmt(tot)}`, "enemy", "#a29bfe", crits > 0);
+    return crits > 0;   // 暗器爆擊也算這回合有爆擊（可震散劍意等）
+}
 // 唐門【冥念】護盾：受到攻擊時優先消耗護盾，回傳實際扣到氣血的傷害
 // ===== 死因紀錄（Beta8.31）：每次扣血都記下來源，倒下時列出致命一擊與最後三回合的傷害來源 =====
 function noteHit(b, src, amt, kind, crit) {
@@ -7273,6 +7442,10 @@ function executeEnemyTurn(eAtk, tag, enemy) {
         logCombat(`🌀 ${who}被打得暈頭轉向，這一擊打空了！`, "crit");
         return 0;
     }
+    if (special && battle && xsOn() && Math.random() < Math.min(0.6, getPlayerDodgeRate() * XS_CTR_DODGE)) {   // 碧林【險中求生】：唯一能閃開敵人反擊的門派
+        logCombat(`🍃 【險中求生】你看穿${who}的反擊，間不容髮地閃開了！`, "crit");
+        addRage(battle, 6); talentOnDodge(); return 0;
+    }
     const stDodge = (battle && battle.stance === 'evade' && tag !== 'skill') ? 0.30 : 0;
     if (!special && Math.random() < Math.min(0.95, getPlayerDodgeRate() + stDodge + (tag === 'skill' && battle ? battle._skillMiss || 0 : 0))) { 
         logCombat(`身法靈動！你側身閃躲了${who}的攻擊！`, "crit"); 
@@ -7280,9 +7453,10 @@ function executeEnemyTurn(eAtk, tag, enemy) {
         return 0; 
     }
 
+    if (battle && xsOn() && !special && (battle.xs || 0) > 0 && battle.xs < XS_MAX) { battle.xs--; logCombat(`🍃 【險勢】被擊中，險勢 -1（${battle.xs}/${XS_MAX}）。`, "bad"); }   // 滿層的險勢不會被打散
     let damage = Math.floor(eAtk * (0.85 + Math.random() * 0.3));
     let isCrit = (battle && battle.ghostOn && hasCombo(enemy, 'ghost', 'archer')) || Math.random() < ((enemy && enemy.critRate) || 0.05);   // 冷箭：殘影回合必定爆擊
-    if (isCrit) { damage = Math.floor(damage * ((enemy && enemy.critMul) || 1.5) * Math.max(0.2, 1 - eb('critCut') / 100)); fxShake("player"); if (enemy && enemy.critMul) logCombat(`🏹 ${who}一箭正中要害！`, "bad"); }
+    if (isCrit) { damage = Math.floor(damage * ((enemy && enemy.critMul) || 1.5) * Math.max(0.2, 1 - (eb('critCut') + Math.min(FOR_CRITCUT_CAP, getEffectiveAttr('fortune') * FOR_CRITCUT)) / 100)); fxShake("player"); if (enemy && enemy.critMul) logCombat(`🏹 ${who}一箭正中要害！`, "bad"); }
     window._eCrit = isCrit;
 
     if (frostOn() && !special) damage = Math.max(1, Math.floor(damage * (1 - battle.frost.pct)));   // 皙雪【寒霜】
@@ -7292,10 +7466,11 @@ function executeEnemyTurn(eAtk, tag, enemy) {
     let reduce = 0;
     if (!(enemy && enemy.ignoreGuard) && !special) reduce = playerGuard();
     if (reduce > 0) damage = Math.max(1, Math.floor(damage * (1 - Math.min(0.8, reduce))));
+    if (special && gdOn() && jinshenOn()) { damage = Math.max(1, Math.floor(damage * (1 - JS_CTR_CUT))); logCombat(`🟡 【金身不壞】金身硬接反擊，傷害 -${Math.round(JS_CTR_CUT * 100)}%。`, "crit"); }   // 梵羅：唯一能用金身減免敵人反擊的門派
     if (frenzyNow()) damage = Math.max(1, Math.floor(damage * (1 - FRENZY_RED)));   // 瀕死狂鞭：氣血低於 FRENZY_HP 時受傷 -FRENZY_RED
     if (panguanOn()) damage = Math.max(1, Math.floor(damage * (1 - PANGUAN_CUT)));   // 唐門【判官護體】
     if (buffActive('gaibang')) { if (gbPowerOn()) { damage = Math.max(1, Math.floor(damage * 0.7)); logCombat("🟢 【以力破巧】以力化勁，受到的傷害 -30%。", "event"); } else { const bh = BIXIAN_HURT * (rb('zuihou') ? 0.5 : 1); damage = Math.max(1, Math.floor(damage * (1 + bh))); logCombat(`🟢 【避險】殺氣外露，受到的傷害提高 ${Math.round(bh * 100)}%。`, "bad"); } }
-    if (battle && battle.stance === 'guard' && tag !== 'skill' && !special) { damage = Math.max(1, Math.floor(damage * 0.5)); logCombat("🛡️ 防禦架勢，傷害減半。", "crit"); }
+    if (battle && battle.stance === 'guard' && tag !== 'skill' && !special) { damage = Math.max(1, Math.floor(damage * guardMul())); logCombat(gdOn() ? "🧘 入定護身，傷害 -65%。" : "🛡️ 防禦架勢，傷害減半。", "crit"); }
     let tunXing = false;
     if (battle && battle.fenghua >= battle.round) {
         damage = Math.max(1, Math.floor(damage * (0.8 - talentStat('fhGuard') / 100)));

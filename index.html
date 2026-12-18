@@ -2595,7 +2595,7 @@ function breakBonus(k) {
 }
 function getSpeed() {
     const sp = (10 + getEffectiveAttr('agility') * agiSpdPer() + gearStat('speed')) * (1 + (gearStat('speedPct') + talentStat('speedPct') + eb('spd')) / 100);
-    return Math.floor(sp * (slowOn() ? 1 - LS_SLOW : 1) * (acidOn() ? 1 - ACID_P : 1));
+    return Math.floor(sp * (slowOn() ? 1 - LS_SLOW : 1) * (acidOn() ? 1 - ACID_P : 1) * Math.max(0.2, 1 - frostSlow()));
 }
 function shiOn() { const b = battle; return !!(b && b.shiUntil >= b.round && setOn("xixing")); }
 function kuiOn() { const b = battle; return !!(b && b.kuiFrom <= b.round && b.round <= b.kuiUntil); }
@@ -2836,9 +2836,11 @@ function addAttr(k) {
     }
 }
 
-const GAME_VERSION = "Beta8.95", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-17";
+const GAME_VERSION = "Beta8.96", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-17";
 // 版本規則：小改動 → 小數點第二位（4.01、4.02…）；大改動 → 小數點第一位（4.1、4.2…）
 const CHANGELOG = [
+    { v: "Beta8.96", d: "2026-12-19", items: ["無限江湖第 70 波【墮魔劍士・燐霜】新增護體：蓄力【火炎劍】時【烈焰纏身】——你每次攻擊他（含反擊、暗器）都會被反燒（敵方攻擊力 10%）並灼傷兩回合（每回合 15%）；蓄力【冰結刀】時【寒氣護體】——你每次攻擊他都會凍傷，每層速度 -20%（兩回合內可疊加），疊滿三層被【凍結】，一回合無法行動",
+        "木人樁新增「模擬無限江湖首領」：用選單選第 10～100 波的首領，強度與無限江湖相同（依你目前等級），不吃無限江湖的增益與秘寶，勝負沒有任何效果，結束後自動回滿氣血"] },
     { v: "Beta8.95", d: "2026-12-18", items: ["修正手機上背景音樂斷斷續續、常常跳回前面重播的問題：換歌時若原本的曲子還在播就接著播；音樂被系統暫停時原地續播",
         "戰鬥結束後等 3 秒才換回介面音樂，連續戰鬥時不會在戰鬥曲和介面曲之間反覆切換"] },
     { v: "Beta8.94", d: "2026-12-18", items: ["無限江湖：波次後的增益三選一、奇遇、首領秘寶視窗右上角新增【－ 縮小】。縮小後下方出現小工具列，可以【📜 戰鬥紀錄】、【👹 剛才的敵人】（敵人的類型說明、戰鬥結束時身上的狀態，點一下看說明），看完按【🔼 返回選擇】"] },
@@ -2931,7 +2933,7 @@ const CHANGELOG = [
         "無限江湖毒傷（含七仙毒霧、屍爆毒霧）每回合最多扣最大氣血 12%：模擬發現多數門派是在 50–89 波被疊層毒霧直接毒死"] },
     { v: "Beta8.10", d: "2026-12-14", items: ["無限江湖第 60、70、80 波改為全新的異界首領（不再疊加舊首領機制）；第 90 波起維持原本的「・貳」加強版",
         "第 60 波【天羽長老】：開戰為地面形態，蓄力【天羽奇劍】（傷害高），出招後飛天；飛天時蓄力【羽劍】（命中低：你的閃避 +35%），出招後落地。飛天時你的直接攻擊無效，反擊與持續傷害仍有效",
-        "第 70 波【墮魔劍士・燐霜】：每一擊都是蓄力招，【火炎劍】與【冰結刀】輪流施放；火炎劍命中使你灼傷兩回合（每回合損失敵方攻擊力 30% 的氣血，無視減傷），冰結刀命中使你緩速兩回合（速度 -20%）",
+        "第 70 波【墮魔劍士・燐霜】：每一擊都是蓄力招，【火炎劍】與【冰結刀】輪流施放；火炎劍命中使你灼傷兩回合（每回合損失敵方攻擊力 30% 的氣血，無視減傷），冰結刀命中使你緩速兩回合（速度 -20%）。蓄力火炎劍時【烈焰纏身】，攻擊他會被反燒並灼傷；蓄力冰結刀時【寒氣護體】，攻擊他會凍傷（每層速度 -20%），三層凍結一回合",
         "第 80 波【暴食魔物】：行動緩慢，平時吸收你所有傷害（含反擊與持續傷害）；只有蓄力【酸毒魔液】時才能傷到牠；酸毒魔液命中後兩回合內你的攻擊、防禦（減傷）、速度、命中 -20%",
         "千面狐：本體額外閃避 +18% → 0（打中本體後不再那麼容易被閃掉）",
         "奇遇改版：移除「什麼也不做」與回復氣血的選項，每個選項都有效果；新增限時增益（接下來數波攻擊 +20～40%、爆擊、無視敵人防禦、最大氣血等，顯示在戰鬥狀態欄）；新增奇遇【山野鐵匠】",
@@ -4565,7 +4567,7 @@ const ENDLESS_NEW = {
       intro: "老夫得了天外一對羽翼，這江湖……已經困不住我了。", phases: ["羽翼掀起的風，你接得住麼？", "天穹之上，無人能及！"], defeat: "羽……折了……" },
     70: { key: "e_linshuang", name: "墮魔劍士・燐霜", title: "冰火雙生", camp: "異", mech: "linshuang", type: "counter", hpMul: 3.6, atkMul: 1.35, speedMul: 2.0, dodgeAdd: 0.05, defPerLv: 4,
       skill: "火炎劍", skillMul: 1.6, chargeRounds: evRounds(1), always: true,
-      mechTip: "【冰火雙生】每一擊都是蓄力招，【火炎劍】與【冰結刀】輪流施放。火炎劍命中使你【灼傷】兩回合（每回合損失敵方攻擊力 30% 的氣血，無視減傷）；冰結刀命中使你【緩速】兩回合（速度 -20%）。",
+      mechTip: "【冰火雙生】每一擊都是蓄力招，【火炎劍】與【冰結刀】輪流施放。火炎劍命中使你【灼傷】兩回合（每回合損失敵方攻擊力 30% 的氣血，無視減傷）；冰結刀命中使你【緩速】兩回合（速度 -20%）。蓄力火炎劍時【烈焰纏身】：攻擊他會被反燒（敵方攻擊力 10%）並灼傷兩回合（每回合 15%）；蓄力冰結刀時【寒氣護體】：攻擊他會凍傷（每層速度 -20%，可疊加），滿三層凍結、一回合無法行動。",
       intro: "左手焚天，右手凍地。你想先死在哪一邊？", phases: ["冰與火，在我體內咆哮。", "墮入魔道又如何——這力量是我的！"], defeat: "冰……化了……火……也熄了……" },
     80: { key: "e_baoshi", name: "暴食魔物", title: "吞天之口", camp: "異", mech: "baoshi", type: "armored", hpMul: 3.4, atkMul: 1.5, speedMul: 0.7, dodgeAdd: 0, defPerLv: 4,
       skill: "酸毒魔液", skillMul: 2.2, chargeRounds: evRounds(2),
@@ -4574,6 +4576,27 @@ const ENDLESS_NEW = {
 };
 const NEW_FORM = { tianyu: { ground: ["天羽奇劍", 2.4, 0], fly: ["羽劍", 1.2, 0.35] }, linshuang: { fire: ["火炎劍", 1.6, 0], ice: ["冰結刀", 1.5, 0] } };
 const LS_BURN = 0.30, LS_SLOW = 0.20, ACID_P = 0.20;
+// Beta8.96：燐霜蓄力時的護體——火炎劍：烈焰纏身（攻擊他會被反燒並灼傷）；冰結刀：寒氣護體（攻擊他會凍傷，三層凍結）
+const LS_FIRE_REFL = 0.10, LS_FIRE_BURN = 0.15, LS_FROST_SLOW = 0.20, LS_FROST_MAX = 3;
+function lsAura(b) {
+    if (!b || !b.charge || b.charge.done || b.enemyHp <= 0 || player.hp <= 0) return;
+    const e = b.enemy; if (!(e.mechs || []).includes('linshuang')) return;
+    if (!b.lsIce) {
+        let r = Math.max(1, Math.floor(e.atk * LS_FIRE_REFL));
+        r = absorbShield(b, r); noteHit(b, `${eName(e)}的【烈焰纏身】反燒`, r, '特殊傷害', false); player.hp = Math.max(0, player.hp - r);
+        const bd = Math.max(1, Math.floor(e.atk * LS_FIRE_BURN));
+        if (!b.pBurn || b.pBurn.turns <= 0 || b.pBurn.dmg <= bd) b.pBurn = { turns: 2, dmg: bd }; else b.pBurn.turns = Math.max(b.pBurn.turns, 2);
+        logCombat(`🔥 【烈焰纏身】出手觸及火焰，反燒你 ${fmt(r)} 點氣血，並灼傷兩回合（每回合 ${fmt(b.pBurn.dmg)}）！`, "bad");
+        paintHp();
+    } else {
+        b.frost = (b.frostUntil >= b.round ? (b.frost || 0) : 0) + 1; b.frostUntil = b.round + 2;
+        if (b.frost >= LS_FROST_MAX) {
+            b.frost = 0; b.frostUntil = 0; b.paralyzed = true; b.frozen = true;
+            logCombat(`🧊 【凍結】寒氣凍透全身，你被凍成冰雕，下一回合無法行動！`, "bad");
+        } else logCombat(`❄️ 【寒氣護體】刀未出鞘寒氣已至，你被凍傷（${b.frost}/${LS_FROST_MAX} 層，速度 -${Math.round(b.frost * LS_FROST_SLOW * 100)}%）；滿 ${LS_FROST_MAX} 層會被凍結。`, "bad");
+    }
+}
+function frostSlow() { const b = battle; return (b && b.frostUntil >= b.round) ? (b.frost || 0) * LS_FROST_SLOW : 0; }
 function newBossCharge(b, bd) {   // 異界首領：依形態決定這次蓄力的招式 [名稱, 倍率, 額外閃避]
     if (bd.mech === 'tianyu') return NEW_FORM.tianyu[b.tyFly ? 'fly' : 'ground'];
     if (bd.mech === 'linshuang') return NEW_FORM.linshuang[b.lsIce ? 'ice' : 'fire'];
@@ -4862,7 +4885,7 @@ const RB = {
 };
 const RB_RARITY = { w: { n: "凡品", c: "#d8d2c4", wt: 60, max: 5 }, b: { n: "稀有", c: "#5dade2", wt: 30, max: 5 }, g: { n: "絕品", c: "#f5b041", wt: 10, max: 1 } };
 function hasT(en, t) { return !!en && (en.type === t || !!(en.xt && en.xt.includes(t))); }
-function endlessRunActive() { const r = player.endless && player.endless.run; return !!(r && (!battle || (battle.enemy && battle.enemy.isEndless))); }
+function endlessRunActive() { const r = player.endless && player.endless.run; return !!(r && (!battle || (battle.enemy && battle.enemy.isEndless && !battle.enemy.isDummy))); }   // 木人樁模擬不吃無限江湖的增益
 function rb(id) { return endlessRunActive() ? ((player.endless.run.buffs || {})[id] || 0) : 0; }
 function eb(key) {
     if (!endlessRunActive()) return 0;
@@ -5485,6 +5508,28 @@ function startDummy(ti, instant) {
         statLine: `⚔️ 氣血 ${fmt(enemy.maxHp)}、攻擊 ${fmt(enemy.atk)}、防禦減傷 ${(getEnemyReduction(enemy) * 100).toFixed(0)}%。　${bd.tip}` }, instant);
 }
 
+// Beta8.96：木人樁模擬無限江湖首領（強度與無限江湖相同，依你目前等級；勝負沒有任何效果）
+const DUMMY_END_WAVES = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+function startDummyEndless(w, instant) {
+    if (battle) { logCombat("戰鬥進行中！", "bad"); return; }
+    w = Number(w) || 10;
+    quietLog = false;
+    if (!instant && player.quick) { instant = true; quietLog = true; }
+    const enemy = makeEndlessEnemy(w);
+    enemy.isDummy = true; enemy.label = "模擬首領";
+    player.hp = getMaxHP();
+    if (!instant) openBattleOverlay();
+    const lines = [
+        [`=== 木人樁模擬：無限江湖第 ${w} 波【${enemy.name}】===`, "supreme"],
+        [`🗣️ 【${enemy.name}】：「${enemy.bdef.intro}」`, "event"],
+        ["（模擬戰：強度與無限江湖相同，但不吃無限江湖的增益、秘寶，勝負沒有任何效果，結束後自動回滿氣血。）", "event"]
+    ];
+    beginBattle({ type: "boss", enemy, expGain: 0, moneyGain: 0, maxRounds: MAX_ROUNDS, ritual: lines, tierName: `模擬・第 ${w} 波`,
+        statLine: `⚔️ ${enemy.name} LV.${enemy.lv}：氣血 ${fmt(enemy.maxHp)}、攻擊 ${fmt(enemy.atk)}、防禦減傷 ${(getEnemyReduction(enemy) * 100).toFixed(0)}%。　${enemy.tip || ""}` }, instant);
+}
+function dummyEndOpts() {
+    return DUMMY_END_WAVES.map(w => { let n = ""; try { n = makeEndlessEnemy(w).name; } catch (e) {} return `<option value="${w}">第 ${w} 波・${esc(n)}</option>`; }).join("");
+}
 let celebQueue = [], celebOn = false;
 function celebrate(icon, title, text, theme) {
     celebQueue.push({ icon, title, text, theme });
@@ -5567,7 +5612,9 @@ function renderBosses() {
         <div class="gear-meta">${esc(DUMMY_DEF.tip)}</div>
         <div class="gear-meta" style="margin-top:4px;">${dstat}</div>
         <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:8px;">${DUMMY_TIERS.map((t, i) => `<button class="btn" style="margin:0; padding:6px 2px; ${i === 3 ? "border-color:#c0392b; color:#ff8a7a;" : ""}" onclick="startDummy(${i})" ${battle || player.hp <= 0 ? "disabled" : ""}>${t.name}</button>`).join("")}</div>
-        <div class="gear-meta" style="margin-top:4px;">「苦難」為木人樁專屬難度：氣血與攻擊皆為地獄的 2 倍。</div>`;
+        <div class="gear-meta" style="margin-top:4px;">「苦難」為木人樁專屬難度：氣血與攻擊皆為地獄的 2 倍。</div>
+        <div class="gear-meta" style="margin-top:10px; color:var(--accent-gold);">♾️ 模擬無限江湖首領（強度相同，依你目前等級；勝負沒有任何效果）</div>
+        <div style="display:flex; gap:6px; margin-top:4px; align-items:center;"><select id="dummy-end-w" style="flex:1; min-width:0; padding:6px; background:var(--t-0d0d0f); color:#fff; border:1px solid var(--accent-gold); border-radius:4px; font-family:inherit; font-size:16px;">${dummyEndOpts()}</select><button class="btn" style="width:auto; margin:0; padding:6px 12px; white-space:nowrap;" onclick="startDummyEndless(document.getElementById('dummy-end-w').value)">⚔️ 挑戰</button></div>`;
     box.appendChild(dd);
 }
 
@@ -5697,7 +5744,7 @@ function renderChips() {
         const M = b.enemy.mechs;
         if (b.phantom > 0) ec.push(chip(`🦊幻影 ${b.phantom}`, "#e0a0ff", `幻影：你的攻擊有 ${Math.round(b.phantom / (b.phantom + 1) * 100)}% 機率打到幻影（沒有傷害，打散一個）。每 4 回合再生成 2 個（最多 4 個）。`));
         if (M.includes('tianyu')) ec.push(chip(b.tyFly ? "🪽飛天" : "🪶地面", b.tyFly ? "#ff5a5a" : "#7fd67f", b.tyFly ? "飛天：你的直接攻擊完全無效（反擊、持續傷害仍有效）。施放【羽劍】後落地。建議防禦或閃避。" : "地面：可以攻擊。施放【天羽奇劍】後會飛上天。"));
-        if (M.includes('linshuang')) ec.push(chip(b.lsIce ? "❄️冰結刀" : "🔥火炎劍", b.lsIce ? "#9fd8ff" : "#ff8c42", b.lsIce ? "下一招【冰結刀】：命中使你緩速兩回合（速度 -20%）。" : `下一招【火炎劍】：命中使你灼傷兩回合（每回合損失敵方攻擊力 ${Math.round(LS_BURN * 100)}% 的氣血）。`));
+        if (M.includes('linshuang')) ec.push(chip(b.lsIce ? "❄️冰結刀" : "🔥火炎劍", b.lsIce ? "#9fd8ff" : "#ff8c42", b.lsIce ? `蓄力【冰結刀】中：命中使你緩速兩回合（速度 -20%）。蓄力期間【寒氣護體】——你每次攻擊他都會凍傷（每層速度 -${LS_FROST_SLOW * 100}%），滿 ${LS_FROST_MAX} 層凍結一回合。` : `蓄力【火炎劍】中：命中使你灼傷兩回合（每回合損失敵方攻擊力 ${Math.round(LS_BURN * 100)}% 的氣血）。蓄力期間【烈焰纏身】——你每次攻擊他都會被反燒（敵方攻擊力 ${LS_FIRE_REFL * 100}%）並灼傷兩回合（每回合 ${LS_FIRE_BURN * 100}%）。`));
         if (M.includes('baoshi')) ec.push(chip(b.immune ? "🫃吞噬中" : "🫦張口蓄力", b.immune ? "#ff5a5a" : "#7fd67f", b.immune ? "吞天之口：所有傷害無效。等牠蓄力【酸毒魔液】時才能傷到牠。" : "牠正張口蓄力——現在可以造成傷害！"));
         if (M.includes('tomb')) ec.push(chip(`🗡️劍意 ${b.swordIntent}/5`, b.tombReady ? "#ff5a5a" : "#f1c40f", b.tombReady ? "萬劍歸宗：下一次出手釋放攻擊力 400% 的劍氣，無法閃避；這回合選擇防禦可減半。" : "劍意：每回合 +1，你每次爆擊 -1；滿 5 層時下一次出手釋放【萬劍歸宗】。"));
         if (M.includes('mirror')) ec.push(chip(b.round % 2 === 1 ? "🪞鏡面開啟" : "🪞鏡面閉合", "#9fe3ff", "鏡花水月：奇數回合鏡面開啟，你出招（外功、絕學、連擊）造成的傷害有 30% 反彈到你身上（特殊傷害，不計減傷，最多打到剩 1 點氣血）。反擊、借力、持續傷害不會被反彈；偶數回合安全。"));
@@ -5730,7 +5777,8 @@ function renderChips() {
     if (b.stance === "evade") pc.push(chip("💨閃避", "#5dade2", "閃避：直到你下次行動前，閃躲率大增（普通攻擊 +30%）。"));
     if (b.shield > 0) pc.push(chip(`🌀護盾 ${fmt(b.shield)}`, "#5dade2", `護盾：受到傷害（含毒傷）時優先扣除護盾，扣完才傷到氣血${player.sectKey === "tangmen" ? "；唐門有護盾時爆擊率 +10%" : ""}。`));
     if (b.dodgeDown && b.dodgeDown.round >= r) pc.push(chip(`🌀鎖定 -${Math.round(b.dodgeDown.pct * 100)}%閃躲`, "#ec7063", `氣機鎖定：你的閃躲率下降 ${Math.round(b.dodgeDown.pct * 100)}%（至第 ${b.dodgeDown.round} 回合）。`));
-    if (b.paralyzed) pc.push(chip("⚡麻痺", "#ec7063", "麻痺：你將無法行動一回合。"));
+    if (b.paralyzed) pc.push(b.frozen ? chip("🧊凍結", "#9fd8ff", "凍結：你被凍成冰雕，將無法行動一回合。") : chip("⚡麻痺", "#ec7063", "麻痺：你將無法行動一回合。"));
+    if (frostSlow() > 0) pc.push(chip(`❄️凍傷 ${b.frost}/${LS_FROST_MAX}`, "#9fd8ff", `凍傷（至第 ${b.frostUntil} 回合）：每層速度 -${LS_FROST_SLOW * 100}%（目前 -${Math.round(frostSlow() * 100)}%，已計入狀態欄數值）；滿 ${LS_FROST_MAX} 層凍結一回合。`));
     // ---- 接下來的效果 ----
     const N = (lv, icon, title, desc) => nx.push(`<div class="nx ${lv}"><b>${icon} ${title}</b>　${desc}</div>`);
     const sb = SECT_BURST[player.sectKey];
@@ -6155,7 +6203,7 @@ function finishBattleNow() {
     let guard = 0;
     while (battle && !battle.done && guard++ < 3000) battleTick();
 }
-function noSkip(b) { return !!(b && b.enemy && b.enemy.isEndless && b.enemy.isBoss && !(typeof ENDLESS_SYNC !== "undefined" && ENDLESS_SYNC)); }
+function noSkip(b) { return !!(b && b.enemy && b.enemy.isEndless && b.enemy.isBoss && !b.enemy.isDummy && !(typeof ENDLESS_SYNC !== "undefined" && ENDLESS_SYNC)); }
 function skipBattle() { if (!battle) return; if (noSkip(battle)) { showToast("無限江湖首領戰無法跳過"); return; } finishBattleNow(); }
 
 function addRage(b, n) {
@@ -6438,6 +6486,7 @@ function playerCounter(b, d, wind) {
     if (rb('fmsh') && !b.lionStun && Math.random() < 0.30) { b.lionStun = true; logCombat(`🦁 【佛門獅吼】一聲獅吼震懾【${b.enemy.name}】，其下一次攻擊傷害 -40%！`, "crit"); }
     dmg = Math.max(1, Math.floor(dmg));
     b.enemyHp -= dmg;
+    lsAura(b);
     if (gdOn()) gdGain(b, 1, "");
     if (player.sectKey === 'shaolin' && rb('fonu') && (b.foNu || 0) < 10) { b.foNu = (b.foNu || 0) + 1; logCombat(`🔱 【佛怒金剛】佛怒 ${b.foNu}/10。`, "event"); }
     if (player.sectKey === 'shaolin') {
@@ -6518,7 +6567,7 @@ function xueBurn(b, enemy) {
 function battlePlayerAct(b) {
     const enemy = b.enemy;
     if (b.paralyzed) {
-        b.paralyzed = false; b.skipRound = b.round;
+        b.paralyzed = false; b.frozen = false; b.skipRound = b.round;
         logCombat("⚡ 你身體麻痺，無法行動！這一回合錯失出手機會。", "bad");
         return;
     }
@@ -6569,10 +6618,11 @@ function battlePlayerAct(b) {
     const d = endlessHit(b, executePlayerTurn(enemy, { xue, boost, tang: !!tangNow, shipo }));
     if (window._pCrit) anyCrit = true;
     b.enemyHp -= d;
+    if (d > 0) lsAura(b);
     if (d > 0 && anqiVolley(b)) anyCrit = true;
     if (rb('anqi') && b.shield > 0 && b.enemyHp > 0 && Math.random() < 0.2) {
         logCombat("🗡️ 【暗器連發】護盾之下暗器齊發，你多出手一次！", "crit");
-        const d3 = endlessHit(b, executePlayerTurn(enemy, { xue: 0, boost: false, tang: false, shipo: 0 })); b.enemyHp -= d3;
+        const d3 = endlessHit(b, executePlayerTurn(enemy, { xue: 0, boost: false, tang: false, shipo: 0 })); b.enemyHp -= d3; if (d3 > 0) lsAura(b);
     }
     if (rb('jili') && d > 0 && b.enemyHp > 0) { b.thorn = { dmg: Math.floor(getAtk() * 0.15), turns: 3 }; }
     if (d > 0) xueBurn(b, enemy);
@@ -6582,6 +6632,7 @@ function battlePlayerAct(b) {
         const d2 = endlessHit(b, executePlayerTurn(enemy, { xue: 0, boost: false, tang: false, shipo: 0 }));
         if (window._pCrit) anyCrit = true;
         b.enemyHp -= d2;
+        if (d2 > 0) lsAura(b);
         if (d2 > 0) xueBurn(b, enemy);
         addRage(b, d2 > 0 ? 15 : 6);
         if (d2 > 0) setOnPlayerHit(b);
@@ -7029,7 +7080,7 @@ function endBattle() {
     if (player.hp > 0 && b.enemyHp <= 0 && enemy.isBoss && !b.instant) sfxVictory();
     if (player.hp <= 0 && b.enemyHp > 0) {
         const dr = deathReport(b); dr.forEach((t, i) => logCombat(t, i ? "event" : "supreme"));
-        if (enemy.isEndless && player.endless) player.endless.lastDeath = { wave: enemy.wave, txt: dr.join(" ").replace(/^☠️ 【死因】/, "") };
+        if (enemy.isEndless && !enemy.isDummy && player.endless) player.endless.lastDeath = { wave: enemy.wave, txt: dr.join(" ").replace(/^☠️ 【死因】/, "") };
     }
     let expGain = b.expGain, moneyGain = b.moneyGain;
     const _pl = pillOf();
@@ -7037,11 +7088,11 @@ function endBattle() {
     if (xiu) expGain *= _pl.mult;
     if (jin) moneyGain *= _pl.mult;
 
-    if (enemy.isEndless) {
-        endlessResult(b, enemy, draw);
-    } else if (enemy.isDummy) {
+    if (enemy.isDummy) {
         logCombat(b.enemyHp <= 0 ? "🪵 木人樁倒下，訓練結束（不計入任何紀錄，氣血已回滿）。" : "🪵 訓練結束，你倒下了（不計入任何紀錄，氣血已回滿）。", "event");
         player.hp = getMaxHP();
+    } else if (enemy.isEndless) {
+        endlessResult(b, enemy, draw);
     } else if (draw) {
         if (enemy.isElder) {
             logCombat(`🤝 與【${enemy.name}】戰成平手，挑戰沒有成功（長老挑戰平手沒有獎勵），可以再來。`, "event");
@@ -7108,7 +7159,7 @@ function endBattle() {
     battle = null;
     renderBattleHud();
     updateUI();
-    if (enemy.isEndless) endlessAfter(b.enemyHp <= 0 && !draw);
+    if (enemy.isEndless && !enemy.isDummy) endlessAfter(b.enemyHp <= 0 && !draw);
 }
 
 function toggleSpeed() {
@@ -7437,6 +7488,7 @@ function anqiVolley(b) {
     }
     tot = Math.max(1, Math.floor(endlessHit(b, Math.floor(tot))));
     b.enemyHp -= tot;
+    lsAura(b);
     logCombat(`🌧️ 【含沙射影】${n} 枚暗器破空而出${crits ? `（${crits} 枚正中要害）` : ""}，【${b.enemy.name}】受到 ${fmt(tot)} 點傷害（暗器不會引發反擊）。`, "crit");
     if (fxOK()) fxFloat(`🌧️×${n} -${fmt(tot)}`, "enemy", "#a29bfe", crits > 0);
     return crits > 0;   // 暗器爆擊也算這回合有爆擊（可震散劍意等）

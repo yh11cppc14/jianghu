@@ -1695,7 +1695,7 @@ function bgmFadeTo(k) {
         el.src = BGM_FILES[k];
         const pos = bgmPos[k] || 0;
         if (pos > 0) el.addEventListener("loadedmetadata", () => { try { if (next.key === k) el.currentTime = pos; } catch (e) {} }, { once: true });
-    } else { try { if (bgmPos[k]) el.currentTime = bgmPos[k]; } catch (e) {} }
+    } else if (el.paused) { try { if (bgmPos[k]) el.currentTime = bgmPos[k]; } catch (e) {} }   // 還在播（例如淡出到一半又切回來）就接著播，不要跳回舊位置
     el.loop = isUiTrack(k) ? !!uiFixed() : true;
     const p = el.play(); if (p && p.catch) p.catch(() => {});
     if (bgmFadeT) clearInterval(bgmFadeT);
@@ -1718,14 +1718,24 @@ function bgmFallback() {   // 音檔讀不到時（例如單獨開啟 html 檔�
     bgmNext = a.currentTime + 0.1; bgmStep = 0;
     bgmTimer = setInterval(bgmTick, 120);
 }
+// Beta8.95：戰鬥結束後先等 3 秒再換回介面曲；連續戰鬥（繼續戰鬥、無限江湖下一波）時不會在兩首歌之間來回切換
+let bgmCalmSince = 0;
+function bgmWantStable() {
+    const w = bgmWant();
+    if (isUiTrack(w) && bgmCur && !isUiTrack(bgmCur)) {
+        if (!bgmCalmSince) bgmCalmSince = Date.now();
+        if (Date.now() - bgmCalmSince < 3000) return bgmCur;
+    } else bgmCalmSince = 0;
+    return w;
+}
 function bgmStart() {
     if (JH_SET.music === false) return;
     if (!bgmWatch) bgmWatch = setInterval(() => {
         if (JH_SET.music === false) return;
         if (bgmCur && bgmBad[bgmCur]) { bgmFallback(); return; }
         const S = bgmCurSlot();
-        if (S && S.el.paused && !bgmFadeT && !S.el.ended) { const p = S.el.play(); if (p && p.catch) p.catch(() => {}); if (S.v < bgmVol()) { const k = bgmCur; bgmCur = null; bgmFadeTo(k); } }
-        if (!bgmSynth) bgmFadeTo(bgmWant());
+        if (S && S.el.paused && !bgmFadeT && !S.el.ended) { const p = S.el.play(); if (p && p.catch) p.catch(() => {}); if (S.v < bgmVol()) slotSetV(S, bgmVol()); }   // 被系統暫停就原地續播
+        if (!bgmSynth) bgmFadeTo(bgmWantStable());
     }, 700);
     bgmFadeTo(bgmWant());
 }
@@ -2826,9 +2836,11 @@ function addAttr(k) {
     }
 }
 
-const GAME_VERSION = "Beta8.94", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-17";
+const GAME_VERSION = "Beta8.95", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-17";
 // 版本規則：小改動 → 小數點第二位（4.01、4.02…）；大改動 → 小數點第一位（4.1、4.2…）
 const CHANGELOG = [
+    { v: "Beta8.95", d: "2026-12-18", items: ["修正手機上背景音樂斷斷續續、常常跳回前面重播的問題：換歌時若原本的曲子還在播就接著播；音樂被系統暫停時原地續播",
+        "戰鬥結束後等 3 秒才換回介面音樂，連續戰鬥時不會在戰鬥曲和介面曲之間反覆切換"] },
     { v: "Beta8.94", d: "2026-12-18", items: ["無限江湖：波次後的增益三選一、奇遇、首領秘寶視窗右上角新增【－ 縮小】。縮小後下方出現小工具列，可以【📜 戰鬥紀錄】、【👹 剛才的敵人】（敵人的類型說明、戰鬥結束時身上的狀態，點一下看說明），看完按【🔼 返回選擇】"] },
     { v: "Beta8.93", d: "2026-12-18", items: ["新增「本命屬性」：每個門派有一項屬性效益特別高（人物頁會標「★本命」）——碧林敏捷（閃躲 0.4%、上限 85%）、梵羅體質（每點減傷 +0.1%、反擊傷害 +0.5%）、唐門定性（每點暗器傷害 +1%、爆擊傷害 +0.5%）、血煞體質（每點血河上限 +1%、血祭倍率 +0.003）、皙雪力量（每點破雪一擊 +0.3%）、太玄悟性（每點陽儀出招傷害 +0.3%）",
         "悟性新用途：每點怒氣獲得 +0.5%（所有門派）",

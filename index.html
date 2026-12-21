@@ -2839,9 +2839,10 @@ function addAttr(k) {
     }
 }
 
-const GAME_VERSION = "Beta9.03", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-22";
+const GAME_VERSION = "Beta9.04", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-22";
 // 版本規則：小改動 → 小數點第二位（4.01、4.02…）；大改動 → 小數點第一位（4.1、4.2…）
 const CHANGELOG = [
+    { v: "Beta9.04", d: "2026-12-22", items: ["【黑觀音・倒駕慈航】從第 110 波移到第 90 波，取代原本的「千面狐・貳」；第 110 波恢復原本的首領。木人樁模擬改為第 90 波"] },
     { v: "Beta9.03", d: "2026-12-22", items: ["無限江湖第 110 波（苦難）新首領【黑觀音・倒駕慈航】：【千手威壓】你的閃避率 -15%；【九品黑蓮】她每次出手都在你身邊種下黑蓮（最多 9 朵），每回合開始時每朵使你損失她攻擊力 5% 的氣血（無視減傷）；絕學淨化 2 朵，爆擊、反擊、防禦各淨化 1 朵",
         "黑觀音【慈悲相】（氣血一半以上）：出手為【楊枝甘露】，回復你 5% 氣血卻種下 2 朵黑蓮；跌破一半現【修羅相】，立刻再種 3 朵，此後每次出手都會傷人並種 1 朵。每 4 回合蓄力【寂滅蓮華】：攻擊力 150%，每朵黑蓮再 +30%，出招後黑蓮全數凋謝",
         "木人樁的無限江湖首領模擬新增第 110 波黑觀音"] },
@@ -4629,14 +4630,14 @@ const ENDLESS_NEW = {
       skill: "酸毒魔液", skillMul: 2.2, chargeRounds: evRounds(2),
       mechTip: "【吞天之口】行動緩慢，平時吸收你所有的傷害（直接攻擊、反擊、持續傷害全部無效）；只有在蓄力【酸毒魔液】時才能傷到牠。酸毒魔液命中後，你的攻擊、防禦、速度、命中 -20%，持續兩回合。",
       intro: "（一團蠕動的肉山張開巨口，發出飢餓的低吼）", phases: ["（牠的肚子咕嚕作響，似乎更餓了）", "（酸液從牠全身的裂口滲出）"], defeat: "（肉山轟然倒下，化成一灘腥臭的黑水）" },
-    110: { key: "e_heiguanyin", name: "黑觀音", title: "倒駕慈航", camp: "異", mech: "heiguanyin", type: "swift", hpMul: 3.4, atkMul: 1.3, speedMul: 1.3, dodgeAdd: 0.03, defPerLv: 4,
+    90: { key: "e_heiguanyin", name: "黑觀音", title: "倒駕慈航", camp: "異", mech: "heiguanyin", type: "swift", hpMul: 3.4, atkMul: 1.3, speedMul: 1.3, dodgeAdd: 0.03, defPerLv: 4,
       skill: "寂滅蓮華", skillMul: 1, chargeRounds: evRounds(4),
       mechTip: "【千手威壓】你的閃避率 -15%。【九品黑蓮】她每次出手都在你身邊種下黑蓮（最多 9 朵），每回合開始時每朵黑蓮使你損失她攻擊力 5% 的氣血（無視減傷）；你施展絕學淨化 2 朵，爆擊、反擊、防禦各淨化 1 朵。【慈悲相】氣血一半以上時，她的出手是【楊枝甘露】——回復你 5% 氣血，卻種下 2 朵黑蓮；跌破一半轉為【修羅相】，立刻再種 3 朵，此後每次出手都會傷人並種 1 朵。每 4 回合蓄力【寂滅蓮華】：攻擊力 150%，每朵黑蓮再 +30%，出招後黑蓮全數凋謝。",
       intro: "眾生皆苦。本座渡你……往生。", phases: ["蓮開九品，你身上已有幾朵了？", "慈悲？那是給活人看的。"], defeat: "蓮……謝了……原來，我也渡不了自己……" }
 };
 const NEW_FORM = { tianyu: { ground: ["天羽奇劍", 2.4, 0], fly: ["羽劍", 1.2, 0.35] }, linshuang: { fire: ["火炎劍", 1.6, 0], ice: ["冰結刀", 1.5, 0] } };
 const LS_BURN = 0.30, LS_SLOW = 0.20, ACID_P = 0.20;
-// Beta9.03：第 110 波【黑觀音】——九品黑蓮（典出《觀無量壽經》九品往生）、倒駕慈航
+// Beta9.03：第 90 波【黑觀音】（Beta9.04 由第 110 波移到第 90 波）——九品黑蓮（典出《觀無量壽經》九品往生）、倒駕慈航
 const HG_PRESS = 0.15, HG_MAX = 9, HG_DOT = 0.05, HG_BASE = 1.5, HG_PER = 0.30, HG_HEAL = 0.05;
 function hgOn(b) { return !!(b && b.enemy && (b.enemy.mechs || [])[0] === 'heiguanyin'); }
 function hgPlant(b, n, why) {
@@ -5591,7 +5592,7 @@ function startDummy(ti, instant) {
 }
 
 // Beta8.96：木人樁模擬無限江湖首領（強度與無限江湖相同，依你目前等級；勝負沒有任何效果）
-const DUMMY_END_WAVES = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110];
+const DUMMY_END_WAVES = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
 function startDummyEndless(w, instant) {
     if (battle) { logCombat("戰鬥進行中！", "bad"); return; }
     w = Number(w) || 10;

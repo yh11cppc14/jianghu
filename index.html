@@ -2452,7 +2452,8 @@ function getPlayerDodgeRate() {
     let agiBonus = getEffectiveAttr('agility') * agiDodgePer();
     let sectBonus = (player.sectKey === 'gaibang') ? 0.12 : 0;
     const down = (battle && battle.dodgeDown && battle.dodgeDown.round === battle.round) ? battle.dodgeDown.pct : 0;   // 天元總訣式：被閃避後削弱閃避率
-    return Math.max(0, Math.min(dodgeCap(), baseDodge + agiBonus + sectBonus + (gearStat('dodge') + talentStat('dodge') + eb('dodgeAdd')) / 100 + (restOn() ? 0.20 : 0)) - down);
+    const press = hgOn(battle) ? HG_PRESS : 0;   // 黑觀音【千手威壓】
+    return Math.max(0, Math.min(dodgeCap(), baseDodge + agiBonus + sectBonus + (gearStat('dodge') + talentStat('dodge') + eb('dodgeAdd')) / 100 + (restOn() ? 0.20 : 0)) - down - press);
 }
 
 // 敵人獨立閃躲率 (固定 5% + 等級微幅成長，不再吃玩家敏捷)
@@ -2838,9 +2839,12 @@ function addAttr(k) {
     }
 }
 
-const GAME_VERSION = "Beta9.02", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-17";
+const GAME_VERSION = "Beta9.03", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-22";
 // 版本規則：小改動 → 小數點第二位（4.01、4.02…）；大改動 → 小數點第一位（4.1、4.2…）
 const CHANGELOG = [
+    { v: "Beta9.03", d: "2026-12-22", items: ["無限江湖第 110 波（苦難）新首領【黑觀音・倒駕慈航】：【千手威壓】你的閃避率 -15%；【九品黑蓮】她每次出手都在你身邊種下黑蓮（最多 9 朵），每回合開始時每朵使你損失她攻擊力 5% 的氣血（無視減傷）；絕學淨化 2 朵，爆擊、反擊、防禦各淨化 1 朵",
+        "黑觀音【慈悲相】（氣血一半以上）：出手為【楊枝甘露】，回復你 5% 氣血卻種下 2 朵黑蓮；跌破一半現【修羅相】，立刻再種 3 朵，此後每次出手都會傷人並種 1 朵。每 4 回合蓄力【寂滅蓮華】：攻擊力 150%，每朵黑蓮再 +30%，出招後黑蓮全數凋謝",
+        "木人樁的無限江湖首領模擬新增第 110 波黑觀音"] },
     { v: "Beta9.02", d: "2026-12-19", items: ["血煞新增【血甲】（以血換盾）：血祭、燃血、血月耗損燒掉的氣血 ×1.5 化為護盾（上限最大氣血 80%）",
         "血煞【風華血月】減傷從 20% 提高到 30%",
         "玄武套裝改為不掉落，直接在神元商店兌換（普通／惡夢／地獄三個品級都開放，不需擊敗首領）"] },
@@ -4624,10 +4628,26 @@ const ENDLESS_NEW = {
     80: { key: "e_baoshi", name: "暴食魔物", title: "吞天之口", camp: "異", mech: "baoshi", type: "armored", hpMul: 3.4, atkMul: 1.5, speedMul: 0.7, dodgeAdd: 0, defPerLv: 4,
       skill: "酸毒魔液", skillMul: 2.2, chargeRounds: evRounds(2),
       mechTip: "【吞天之口】行動緩慢，平時吸收你所有的傷害（直接攻擊、反擊、持續傷害全部無效）；只有在蓄力【酸毒魔液】時才能傷到牠。酸毒魔液命中後，你的攻擊、防禦、速度、命中 -20%，持續兩回合。",
-      intro: "（一團蠕動的肉山張開巨口，發出飢餓的低吼）", phases: ["（牠的肚子咕嚕作響，似乎更餓了）", "（酸液從牠全身的裂口滲出）"], defeat: "（肉山轟然倒下，化成一灘腥臭的黑水）" }
+      intro: "（一團蠕動的肉山張開巨口，發出飢餓的低吼）", phases: ["（牠的肚子咕嚕作響，似乎更餓了）", "（酸液從牠全身的裂口滲出）"], defeat: "（肉山轟然倒下，化成一灘腥臭的黑水）" },
+    110: { key: "e_heiguanyin", name: "黑觀音", title: "倒駕慈航", camp: "異", mech: "heiguanyin", type: "swift", hpMul: 3.4, atkMul: 1.3, speedMul: 1.3, dodgeAdd: 0.03, defPerLv: 4,
+      skill: "寂滅蓮華", skillMul: 1, chargeRounds: evRounds(4),
+      mechTip: "【千手威壓】你的閃避率 -15%。【九品黑蓮】她每次出手都在你身邊種下黑蓮（最多 9 朵），每回合開始時每朵黑蓮使你損失她攻擊力 5% 的氣血（無視減傷）；你施展絕學淨化 2 朵，爆擊、反擊、防禦各淨化 1 朵。【慈悲相】氣血一半以上時，她的出手是【楊枝甘露】——回復你 5% 氣血，卻種下 2 朵黑蓮；跌破一半轉為【修羅相】，立刻再種 3 朵，此後每次出手都會傷人並種 1 朵。每 4 回合蓄力【寂滅蓮華】：攻擊力 150%，每朵黑蓮再 +30%，出招後黑蓮全數凋謝。",
+      intro: "眾生皆苦。本座渡你……往生。", phases: ["蓮開九品，你身上已有幾朵了？", "慈悲？那是給活人看的。"], defeat: "蓮……謝了……原來，我也渡不了自己……" }
 };
 const NEW_FORM = { tianyu: { ground: ["天羽奇劍", 2.4, 0], fly: ["羽劍", 1.2, 0.35] }, linshuang: { fire: ["火炎劍", 1.6, 0], ice: ["冰結刀", 1.5, 0] } };
 const LS_BURN = 0.30, LS_SLOW = 0.20, ACID_P = 0.20;
+// Beta9.03：第 110 波【黑觀音】——九品黑蓮（典出《觀無量壽經》九品往生）、倒駕慈航
+const HG_PRESS = 0.15, HG_MAX = 9, HG_DOT = 0.05, HG_BASE = 1.5, HG_PER = 0.30, HG_HEAL = 0.05;
+function hgOn(b) { return !!(b && b.enemy && (b.enemy.mechs || [])[0] === 'heiguanyin'); }
+function hgPlant(b, n, why) {
+    const l0 = b.lotus || 0; b.lotus = Math.min(HG_MAX, l0 + n);
+    if (b.lotus > l0) logCombat(`🪷 【九品黑蓮】${why}，你身邊綻開 ${b.lotus - l0} 朵黑蓮（${b.lotus}/${HG_MAX}）。`, "bad");
+}
+function hgPurge(b, n, why) {
+    if (!hgOn(b) || !(b.lotus > 0) || n <= 0) return;
+    const k = Math.min(n, b.lotus); b.lotus -= k;
+    logCombat(`✨ 【淨蓮】${why}，淨化 ${k} 朵黑蓮（剩 ${b.lotus}/${HG_MAX}）。`, "crit");
+}
 // Beta8.96：燐霜蓄力時的護體——火炎劍：烈焰纏身（攻擊他會被反燒並灼傷）；冰結刀：寒氣護體（攻擊他會凍傷，三層凍結）
 const LS_FIRE_REFL = 0.10, LS_FIRE_BURN = 0.15, LS_FROST_SLOW = 0.20, LS_FROST_MAX = 3;
 function lsAura(b) {
@@ -4669,6 +4689,9 @@ function newBossAfter(b, c, d) {   // 異界首領：招式結算後的效果
         if (d > 0 && player.hp > 0) { b.acid = b.round + 2; logCombat(`🟢 【酸蝕】酸毒魔液蝕入筋骨！兩回合內你的攻擊、防禦、速度、命中 -${Math.round(ACID_P * 100)}%。`, "bad"); }
         b.immune = true;
         logCombat(`🫃 【吞天之口】【${e.name}】闔上巨口，又開始吸收一切傷害。`, "bad");
+    } else if (m === 'heiguanyin') {
+        if (b.lotus > 0) logCombat(`🥀 【寂滅蓮華】${b.lotus} 朵黑蓮隨招式綻盡，盡數凋謝。`, "event");
+        b.lotus = 0;
     }
 }
 function acidOn() { const b = battle; return !!(b && b.acid >= b.round); }
@@ -4734,6 +4757,11 @@ function endlessRoundStart(b) {   // 回傳 true 表示戰鬥結束
         b.swordIntent = (b.swordIntent || 0) + 1;
         if (b.swordIntent >= 5) { b.tombReady = true; logCombat(`🗡️ 【萬劍歸宗】劍冢萬劍齊鳴！【${e.name}】的下一次出手將釋放攻擊力 400% 的劍氣（無法閃避，這回合防禦可減半）！`, "bad"); }
         else logCombat(`🗡️ 劍冢迴響，劍意 ${b.swordIntent}/5。`, "event");
+    }
+    if (M.includes('heiguanyin') && !b.hgShura && b.enemyHp < e.maxHp * 0.5) {
+        b.hgShura = true;
+        logCombat(`👁️ 【修羅相】【${e.name}】低垂的眉眼緩緩睜開——慈悲相褪去，修羅相現！此後她的每次出手都會傷人。`, "bad");
+        hgPlant(b, 3, "修羅相現");
     }
     if (M.includes('mirror') && b.round % 2 === 1) logCombat(`🪞 【鏡花水月】鏡面開啟——這回合你造成的傷害有 30% 會反彈回來。`, "bad");
     return player.hp <= 0;
@@ -5563,7 +5591,7 @@ function startDummy(ti, instant) {
 }
 
 // Beta8.96：木人樁模擬無限江湖首領（強度與無限江湖相同，依你目前等級；勝負沒有任何效果）
-const DUMMY_END_WAVES = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+const DUMMY_END_WAVES = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110];
 function startDummyEndless(w, instant) {
     if (battle) { logCombat("戰鬥進行中！", "bad"); return; }
     w = Number(w) || 10;
@@ -5800,6 +5828,11 @@ function renderChips() {
         if (M.includes('tianyu')) ec.push(chip(b.tyFly ? "🪽飛天" : "🪶地面", b.tyFly ? "#ff5a5a" : "#7fd67f", b.tyFly ? "飛天：你的直接攻擊完全無效（反擊、持續傷害仍有效）。施放【羽劍】後落地。建議防禦或閃避。" : "地面：可以攻擊。施放【天羽奇劍】後會飛上天。"));
         if (M.includes('linshuang')) ec.push(chip(b.lsIce ? "❄️冰結刀" : "🔥火炎劍", b.lsIce ? "#9fd8ff" : "#ff8c42", b.lsIce ? `蓄力【冰結刀】中：命中使你緩速兩回合（速度 -20%）。蓄力期間【寒氣護體】——你每次攻擊他都會凍傷（每層速度 -${LS_FROST_SLOW * 100}%），滿 ${LS_FROST_MAX} 層凍結一回合。` : `蓄力【火炎劍】中：命中使你灼傷兩回合（每回合損失敵方攻擊力 ${Math.round(LS_BURN * 100)}% 的氣血）。蓄力期間【烈焰纏身】——你每次攻擊他都會被反燒（敵方攻擊力 ${LS_FIRE_REFL * 100}%）並灼傷兩回合（每回合 ${LS_FIRE_BURN * 100}%）。`));
         if (M.includes('baoshi')) ec.push(chip(b.immune ? "🫃吞噬中" : "🫦張口蓄力", b.immune ? "#ff5a5a" : "#7fd67f", b.immune ? "吞天之口：所有傷害無效。等牠蓄力【酸毒魔液】時才能傷到牠。" : "牠正張口蓄力——現在可以造成傷害！"));
+        if (M.includes('heiguanyin')) {
+            ec.push(chip(b.hgShura ? "👁️修羅相" : "🌿慈悲相", b.hgShura ? "#ff5a5a" : "#7fd67f", b.hgShura ? "修羅相：她的每次出手都會傷人，並種下 1 朵黑蓮。" : `慈悲相（氣血一半以上）：她的出手是【楊枝甘露】，回復你 ${HG_HEAL * 100}% 氣血，但種下 2 朵黑蓮。跌破一半轉為修羅相，立刻再種 3 朵。`));
+            ec.push(chip(`🪷黑蓮 ${b.lotus || 0}/${HG_MAX}`, (b.lotus || 0) >= 6 ? "#ff5a5a" : "#b48ead", `九品黑蓮：每回合開始時每朵使你損失她攻擊力 ${HG_DOT * 100}% 的氣血（無視減傷，現在 ${fmt(Math.floor(b.enemy.atk * HG_DOT * (b.lotus || 0)))}／回合）；蓄力【寂滅蓮華】每朵 +${HG_PER * 100}% 威力（現在 ${Math.round((HG_BASE + HG_PER * (b.lotus || 0)) * 100)}%）。絕學淨化 2 朵，爆擊、反擊、防禦各淨化 1 朵。`));
+            pc.push(chip(`🙏威壓 閃避-${HG_PRESS * 100}%`, "#ff5a5a", `千手威壓：與黑觀音交手時，你的閃避率 -${HG_PRESS * 100}%（已計入狀態欄數值）。`));
+        }
         if (M.includes('tomb')) ec.push(chip(`🗡️劍意 ${b.swordIntent}/5`, b.tombReady ? "#ff5a5a" : "#f1c40f", b.tombReady ? "萬劍歸宗：下一次出手釋放攻擊力 400% 的劍氣，無法閃避；這回合選擇防禦可減半。" : "劍意：每回合 +1，你每次爆擊 -1；滿 5 層時下一次出手釋放【萬劍歸宗】。"));
         if (M.includes('mirror')) ec.push(chip(b.round % 2 === 1 ? "🪞鏡面開啟" : "🪞鏡面閉合", "#9fe3ff", "鏡花水月：奇數回合鏡面開啟，你出招（外功、絕學、連擊）造成的傷害有 30% 反彈到你身上（特殊傷害，不計減傷，最多打到剩 1 點氣血）。反擊、借力、持續傷害不會被反彈；偶數回合安全。"));
         if (M.includes('iron')) ec.push(chip("🛕金身", "#f7dc6f", `丈六金身：每次受到的傷害最多為其最大氣血的 ${Math.round(IRON_CAP * 100)}%；每 5 回合回復 ${Math.round(IRON_HEAL * 100)}% 最大氣血。`));
@@ -6178,7 +6211,7 @@ function beginBattle(cfg, instant) {
         pre: !!(cfg.ritual && !instant), preReady: false, wound: null, confuse: null, xueBuff: 0,
         mp: getMaxMP(), mode: 'wai', mpPills: MP_PILLS_PER_BATTLE, mpPillRound: 0,
         kuiShen: !!(cfg.enemy.hell && cfg.enemy.boss === 'dongfang'), weak: 0,
-        phantom: (cfg.enemy.mechs || []).includes('fox') ? 2 : 0, immune: (cfg.enemy.mechs || []).includes('baoshi'), tyFly: false, lsIce: false, swordIntent: 0, tombReady: false, eHook: false,
+        phantom: (cfg.enemy.mechs || []).includes('fox') ? 2 : 0, immune: (cfg.enemy.mechs || []).includes('baoshi'), tyFly: false, lsIce: false, lotus: 0, hgShura: false, swordIntent: 0, tombReady: false, eHook: false,
         yy: 'yin', tai: 0,
         stealth: player.sectKey === 'xixue', snow: player.sectKey === 'xixue' ? 1 + (talentRank('wa4') >= 2 ? 1 : 0) : 0, frost: null
     };
@@ -6300,6 +6333,15 @@ function battleEnemyAct(b, atk, tag) {
         else logCombat(`💨 【${enemy.name}】調整架勢，蓄勢待發。`, "event");
         return;
     }
+    if (!tag && hgOn(b)) {
+        if (!b.hgShura) {
+            const h0 = player.hp; player.hp = Math.min(getMaxHP(), player.hp + Math.floor(getMaxHP() * HG_HEAL));
+            logCombat(`🌿 【楊枝甘露】【${enemy.name}】拈起柳枝輕灑甘露${player.hp > h0 ? `，你回復 ${fmt(player.hp - h0)} 點氣血` : ""}……`, "event");
+            hgPlant(b, 2, "甘露落處");
+            paintHp(); return;
+        }
+        hgPlant(b, 1, "千手拂過");
+    }
     if (!tag && b.tombReady) { endlessTombRelease(b); return; }
     if (!tag && b.eHook) { b.eHook = false; atk = Math.floor(atk * 1.5); logCombat(`🎣 【鉤魂】【${enemy.name}】借你的怒氣出手，這一擊 +50%！`, "bad"); }
     if (!tag && hasT(enemy, 'mist')) {
@@ -6418,6 +6460,7 @@ function battleBossSkill(b) {
     if (panguanOn()) { mul *= 1 - PANGUAN_CUT; logCombat(`⚖️ 【判官護體】判官筆一勾，蓄力招傷害 -${PANGUAN_CUT * 100}%。`, "crit"); }   // 不死判官：蓄力招也適用
     if (b.skillBoost) { mul *= 1 + b.skillBoost; logCombat(`⚔️ 【${enemy.name}】蓄積的氣勁化入招式，威力 +${Math.round(b.skillBoost * 100)}%！`, "bad"); b.skillBoost = 0; }
     if (c.choice === "guard" && enemy.guardBuff) { b.skillBoost = enemy.guardBuff; }
+    if (hgOn(b)) { mul *= HG_BASE + HG_PER * (b.lotus || 0); logCombat(`🪷 【寂滅蓮華】${b.lotus || 0} 朵黑蓮同時綻放，威力 ${Math.round((HG_BASE + HG_PER * (b.lotus || 0)) * 100)}%！`, "bad"); }
     enemy._skill = c.name;
     b._windAtk = 0; b._skillMiss = c.miss || 0;
     const d = executeEnemyTurn(Math.floor(enemy.atk * mul), "skill", enemy);
@@ -6541,6 +6584,7 @@ function playerCounter(b, d, wind) {
     dmg = Math.max(1, Math.floor(dmg));
     b.enemyHp -= dmg;
     lsAura(b);
+    hgPurge(b, 1, "反擊震散蓮瓣");
     if (gdOn()) gdGain(b, 1, "");
     if (player.sectKey === 'shaolin' && rb('fonu') && (b.foNu || 0) < 10) { b.foNu = (b.foNu || 0) + 1; logCombat(`🔱 【佛怒金剛】佛怒 ${b.foNu}/10。`, "event"); }
     if (player.sectKey === 'shaolin') {
@@ -6691,6 +6735,7 @@ function battlePlayerAct(b) {
         addRage(b, d2 > 0 ? 15 : 6);
         if (d2 > 0) setOnPlayerHit(b);
     }
+    if (hgOn(b)) hgPurge(b, (b.mode === 'jue' ? 2 : 0) + (anyCrit ? 1 : 0), b.mode === 'jue' ? (anyCrit ? "絕學帶著爆擊勁力" : "絕學真氣激盪") : "爆擊劍氣");
     if (anyCrit && b.swordIntent > 0 && (b.enemy.mechs || []).includes('tomb')) { b.swordIntent--; logCombat(`🗡️ 你的爆擊震散了一縷劍意（劍意 ${b.swordIntent}/5）。`, "crit"); }
     if (anyCrit && setOn("kuihua") && !(b.kuiCd >= b.round)) {
         b.kuiFrom = b.round + 1; b.kuiUntil = b.round + 2; b.restFrom = b.round + 3; b.restUntil = b.round + 3; b.kuiCd = b.round + 4;
@@ -6908,6 +6953,12 @@ function playerTurn(b) {
         logCombat(`🔥 【灼傷】烈焰灼身，你損失 ${fmt(bd)} 點氣血（剩 ${b.pBurn.turns} 回合）。`, "bad");
         if (player.hp <= 0) { endBattle(); return; }
     }
+    if (hgOn(b) && b.lotus > 0) {   // 黑觀音【九品黑蓮】（無視減傷）
+        const ld = Math.max(1, Math.floor(enemy.atk * HG_DOT * b.lotus * (1 - conDotCut())));
+        { const real = absorbShield(b, ld); noteHit(b, `${eName(enemy)}的【九品黑蓮】`, real, '持續傷害（無視減傷）'); player.hp = Math.max(0, player.hp - real); } moonTrack(b, ld);
+        logCombat(`🪷 【九品黑蓮】${b.lotus} 朵黑蓮吸食你的氣血，你損失 ${fmt(ld)} 點氣血。`, "bad");
+        if (player.hp <= 0) { endBattle(); return; }
+    }
 
     // 偷襲：敵人搶先出手一次（先扣掉他的行動條）
     if (enemy.sneak && !(b.charge && !b.charge.done) && Math.random() < (enemy.hell ? 1 : enemy.sneak)) {
@@ -7060,6 +7111,7 @@ function doAction(b, act) {
     if (act === 'guard') {
         b.stance = 'guard'; addRage(b, 8);
         logCombat("🛡️ 你擺開架勢防禦，直到下次行動前，敵方傷害減半。", "event");
+        hgPurge(b, 1, "你靜心觀想");
         if (aqOn()) {   // 唐門【千機匣】：防禦時開匣，必定凝聚冥念護盾（倍率 +0.5）
             const sh = Math.floor(player.hp * (MINIAN_MUL + QJ_PLUS + eb('mmul')));
             if (sh > (b.shield || 0)) { b.shield = sh; paintHp(); logCombat(`🧰 【千機匣】機括一轉，冥念凝成 ${fmt(sh)} 點護盾。`, "crit"); }

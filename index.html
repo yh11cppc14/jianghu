@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>江湖</title>
+<meta name="claude:search" content="江湖：繁體中文的文字武俠網頁遊戲。創立角色、選擇六大門派，修練內外功與絕學，挑戰首領與無限江湖，也能在江湖地圖上遊歷。深色水墨介面，回合制行動條戰鬥，含裝備套裝與天賦樹；放置養成、Roguelike、wuxia text RPG。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
@@ -489,6 +490,7 @@
         .loc-card .loc-h { font-size:0.95rem; color:var(--accent-gold, #e8c56a); font-weight:bold; margin-bottom:4px; }
         .loc-acts { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:6px; }
         .loc-acts .btn { margin:0; }
+        .wm-hit.elder { border-color: rgba(190,140,255,0.95); box-shadow: 0 0 12px rgba(190,140,255,0.9), inset 0 0 8px rgba(190,140,255,0.5); }
         .wm-hit.here { border-color: rgba(120,220,160,0.95); box-shadow: 0 0 10px rgba(120,220,160,0.8); }
         .bh-side { border-radius: 6px; padding: 5px 7px; margin-top: 5px; }
         .bh-enemy { background: rgba(231,76,60,0.07); border: 1px solid rgba(231,76,60,0.25); }
@@ -587,8 +589,24 @@
         #bh-help-btn { font-size: 0.7rem; font-family: inherit; padding: 2px 7px; border: 1px solid var(--t-6b5a3a); border-radius: 10px; background: rgba(0,0,0,0.4); color: var(--text-dim); cursor: pointer; white-space: nowrap; }
         #bh-help-btn.has { color: #e8c56a; border-color: #e8c56a; }
         #bh-help-btn.bad { color: #ec7063; border-color: #ec7063; animation: nxPulse 1.4s ease-in-out infinite; }
-        #moves-modal { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; padding: 14px; }
-        #moves-card { width: 100%; max-width: 420px; background: var(--t-141417); border: 1px solid var(--accent-purple); border-radius: 8px; padding: 14px; }
+        /* ===== 新手引導（Beta9.48）===== */
+        #tut { position: fixed; inset: 0; z-index: 5000; display: none; overflow: hidden; touch-action: none; }
+        #tut.on { display: block; }
+        #tut-spot { position: absolute; border: 2px solid var(--accent-gold); border-radius: 8px; box-shadow: 0 0 0 200vmax rgba(5,4,3,0.82), 0 0 18px rgba(230,190,100,0.65), inset 0 0 14px rgba(230,190,100,0.25); pointer-events: none; transition: left .28s, top .28s, width .28s, height .28s; }
+        #tut-spot.none { border-color: transparent; box-shadow: 0 0 0 200vmax rgba(5,4,3,0.82); }
+        #tut-card { position: absolute; left: 50%; transform: translateX(-50%); width: min(400px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow-y: auto; background: linear-gradient(180deg, var(--t-221e17, #221e17), var(--t-141417, #141417)); border: 1px solid var(--accent-gold); border-radius: 8px; padding: 14px 16px 12px; box-shadow: 0 10px 34px rgba(0,0,0,0.8); touch-action: pan-y; }
+        #tut-card h3 { margin: 0 0 6px; font-size: 1.05rem; color: var(--accent-gold); letter-spacing: 1px; overflow-wrap: anywhere; }
+        #tut-card .tt { font-size: 0.88rem; line-height: 1.75; color: var(--text-main); overflow-wrap: anywhere; }
+        #tut-card .tt b { color: var(--accent-gold); }
+        #tut-card .tt ol { margin: 6px 0 0; padding-left: 1.4em; }
+        #tut-card .tt li { margin: 2px 0; }
+        #tut-card .tn { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+        #tut-card .tn .btn { width: auto; margin: 0; padding: 8px 14px; flex: none; }
+        #tut-card .tp { flex: 1; font-size: 0.75rem; color: var(--text-dim); }
+        #tut-card .ts { background: none; border: 0; color: var(--text-dim); font-size: 0.78rem; text-decoration: underline; padding: 8px 4px; cursor: pointer; }
+        @media (prefers-reduced-motion: reduce) { #tut-spot { transition: none; } }
+        #moves-modal, #elder-modal { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; padding: 14px; }
+        #moves-card, #elder-body { width: 100%; max-width: 420px; background: var(--t-141417); border: 1px solid var(--accent-purple); border-radius: 8px; padding: 14px; }
         .move-row { padding: 7px 8px; border-bottom: 1px solid var(--border-color); font-size: 0.88rem; display: flex; justify-content: space-between; gap: 8px; }
         .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
         .grid-4 .btn { padding: 8px 2px; font-size: 0.75rem; }
@@ -931,6 +949,7 @@
         <button class="btn btn-primary" style="margin-top:10px;" onclick="closeChangelog()">關閉</button>
     </div></div>
 
+    <div id="elder-modal" onclick="if(event.target===this) closeElderModal()"><div id="elder-body"></div></div>
     <div id="moves-modal" onclick="if(event.target===this) closeMoves()"><div id="moves-card">
         <div id="moves-title" style="color:var(--accent-purple); font-weight:bold; margin-bottom:6px;">-</div>
         <div id="moves-list"></div>
@@ -1020,7 +1039,7 @@
             <div style="color:var(--accent-purple); font-size:0.85rem; font-weight:bold;" id="juexue-name">鎮派絕學</div>
             <div style="font-size:0.8rem; margin:4px 0;" id="juexue-info">-</div>
             <div class="bh-actions">
-                <button class="btn" id="juexue-challenge" onclick="startElder()">⚔️ 門派挑戰</button>
+                <button class="btn" id="juexue-challenge" onclick="switchTab('tab-battle')">🗺️ 前往江湖地圖</button>
                 <button class="btn" id="juexue-btn" onclick="upgradeJuexue()">升級絕學</button>
                 <button class="btn" onclick="openMoves()">📜 查看招式</button>
             </div>
@@ -1093,6 +1112,7 @@
     </div>
 </div>
 
+<div id="tut" role="dialog" aria-modal="true" aria-labelledby="tut-h"><div id="tut-spot"></div><div id="tut-card"></div></div>
 <div id="fab-dock"><button class="fab" id="fab-quick" onclick="toggleQuick()" title="快速戰鬥：略過戰鬥畫面與文字過程，只顯示結果；首領蓄力自動防禦">⚡<small id="fab-quick-s">快速：關</small></button>
 <button class="fab" id="fab-log" onclick="openLogOv()" title="戰鬥紀錄">📜<small>戰鬥紀錄</small></button>
 <button class="fab" id="fab-rest" onclick="restHP()" title="打坐調息">🧘<small>打坐調息</small></button>
@@ -1270,6 +1290,7 @@ function applySave(loaded, msg) {
         startShopTimer();
         updateUI();
         if (msg) logCombat(msg);
+        tutResume();
         return true;
     } catch (e) { console.error("套用存檔失敗", e); player = old; return false; }
 }
@@ -1507,6 +1528,104 @@ function tsImportGo(i) {
 }
 function openSettings() { document.getElementById("set-body").innerHTML = settingsHtml(false); document.getElementById("set-modal").style.display = "flex"; }
 function closeSettings() { document.getElementById("set-modal").style.display = "none"; }
+// ==================== 新手引導（Beta9.48）====================
+// 三段：main 主畫面（創角後）、battle 第一場戰鬥、manual 第一次手動出招。狀態記在瀏覽器：pend 等待播放／done 看過或略過；沒有記錄＝老玩家，不會跳出
+const TUT_KEY = 'jh_tutorial';
+function tutState() { try { return JSON.parse(localStorage.getItem(TUT_KEY) || "{}") || {}; } catch (e) { return {}; } }
+function tutSet(o) { try { localStorage.setItem(TUT_KEY, JSON.stringify(Object.assign(tutState(), o))); } catch (e) {} }
+const TUT = {
+    main: () => [
+        { h: `${esc(player.name)}，歡迎踏入江湖`, t: `你已拜入<b>${sectDB[player.sectKey].name}</b>門下。先花一分鐘認識這個畫面，之後就能自己闖蕩了。`, tab: "tab-battle" },
+        { el: ".stats-panel", h: "你的狀態", t: `<b>修為</b>用來修練武功${isBeta() ? "" : "和升級人物"}，<b>銀兩</b>用來買裝備與丹藥。<b>氣血</b>打完不會自動補滿，出戰前記得看一眼。` },
+        { el: "#diff-row", h: "難度", t: "分成普通、惡夢、地獄。剛開始留在<b>普通</b>就好，越難的敵人越強，獎勵也越多。" },
+        { el: "#wm", h: "江湖地圖", t: `點地圖上的<b>地名</b>，就能看到那裡可以做什麼，再按「前往」。綠框是你現在的位置：<b>${esc(player.loc || LOC_TOWN)}</b>。` },
+        { el: "#ap-bar", h: "行動點", t: `前往新地點會用掉 1 點，每 ${AP_REGEN_MS / 60000} 分鐘回復 1 點。留在原地一直戰鬥<b>不用</b>行動點，回落葉鎮也免費。` },
+        { el: "#loc-panel", h: "這裡能做的事", t: "到了一個地方，能做的事都列在這裡：戰鬥、遊歷、買裝備、挑戰首領。" },
+        { el: "#lvup-btn", h: "升級人物", t: isBeta() ? "按這裡提升人物等級，每升一級都有<b>屬性點</b>可以分配。（Beta版升級免費）" : "修為夠了就按這裡升級，每升一級都有<b>屬性點</b>可以分配。" },
+        { el: "#nei-box", tab: "tab-skill", h: "武學技能", t: "<b>內功</b>增加氣血，<b>外功</b>增加傷害，都用修為修練。這一頁也能看門派特性、點天賦，以及學習鎮派絕學的條件。" },
+        { el: "#attr-panel", tab: "tab-attr", h: "人物配點", t: "升級拿到的屬性點在這裡分配，每項屬性下面都寫了效果。標著<b>★本命</b>的，是你門派最划算的一項。" },
+        { el: "#equip-panel", tab: "tab-equip", h: "人物裝備", t: "武器、身軀、飾品各穿一件，可以<b>強化</b>。打到的裝備會放進下方背包，記得回來換上更好的。" },
+        { el: "#fab-dock", tab: "tab-battle", h: "底部工具列", t: "<b>快速</b>：略過過程直接看結果。<b>戰鬥紀錄</b>：回頭查看細節。<b>打坐調息</b>：回復 25% 氣血，每 30 秒一次。" },
+        { el: "header", h: "存檔與設定", t: "進度會<b>自動存檔</b>。音樂、音效、主題顏色在「設定」裡，想重看這份介紹也在那裡。" },
+        { h: "你的第一步", t: `<ol><li>前往<b>隱秘梯田</b>，按「野外遇敵」賺修為和銀兩</li><li>用修為修練內功、外功，再升級人物、分配屬性點</li><li>回<b>落葉鎮</b>買裝備，氣血低了就打坐調息</li><li>人物 <b>${BOSS_MIN_LV} 級</b>可以開始挑戰首領</li><li>滿 <b>${JUE_REQ.lv} 級</b>並打完普通難度首領，回門派學絕學</li></ol>`, next: "開始闖蕩" }
+    ],
+    battle: () => [
+        { el: ".bh-enemy", h: "第一場戰鬥：敵人", t: "上面是敵人的氣血和行動條。血條下的<b>小標籤</b>是他的特性或狀態，點一下就有說明。" },
+        { el: ".bh-me", h: "你自己", t: "<b>行動條</b>滿了就輪到你出手，速度越快滿得越快。<b>怒氣</b>滿 100 會自動施展門派怒氣招式。<b>內力</b>留給絕學用。" },
+        { el: "#bo-live", h: "戰鬥控制", t: "一般敵人會<b>自動</b>戰鬥，想自己出招就按左邊切成手動。也可以加速，或直接跳到結果。" },
+        { el: "#bh-help-btn", h: "隨時查說明", t: "忘了招式或行動的效果，按這裡就能查。戰鬥從現在開始！", next: "開始戰鬥" }
+    ],
+    manual: () => [
+        { el: "#ch-grid", h: "輪到你出招", t: `<b>出招</b>：普通攻擊。<b>防禦</b>：受到的傷害${player.sectKey === "shaolin" ? "大減" : "減半"}，並回復內力。<b>閃避</b>：有機會完全躲開，也回復內力。<b>金創藥</b>：回復 ${Math.round(POTION_HEAL * 100)}% 氣血，不佔用這次行動。` },
+        { el: ".bh-enemy", h: "小心蓄力招", t: "首領會先預告「正在蓄力」，血條冒出<b>黑色氣焰</b>。這時改用防禦或閃避，等大招過去再反擊。", next: "知道了" }
+    ]
+};
+let tutRun = null;
+function tutStart(k, done) {
+    if (tutRun || !TUT[k]) return false;
+    tutRun = { k, steps: TUT[k](), i: 0, done: done || null, focus: document.activeElement };
+    document.getElementById("tut").classList.add("on");
+    if (k === "main") { closeSettings(); window.scrollTo(0, 0); }
+    tutShow(); return true;
+}
+function tutShow() {
+    const R = tutRun; if (!R) return;
+    const st = R.steps[R.i], last = R.i === R.steps.length - 1;
+    if (st.tab) switchTab(st.tab);
+    document.getElementById("tut-card").innerHTML = `<h3 id="tut-h">${st.h}</h3><div class="tt">${st.t}</div>
+        <div class="tn"><span class="tp">${R.i + 1}／${R.steps.length}</span>${last ? "" : `<button class="ts" onclick="tutEnd(true)">略過介紹</button>`}${R.i ? `<button class="btn" onclick="tutGo(-1)">上一步</button>` : ""}<button class="btn btn-primary" id="tut-next" onclick="tutGo(1)">${st.next || "下一步"}</button></div>`;
+    const el = st.el && document.querySelector(st.el);
+    if (el && getComputedStyle(el).position !== "fixed") el.scrollIntoView({ block: el.getBoundingClientRect().height > window.innerHeight * 0.5 ? "start" : "center" });
+    tutPlace();
+    const nb = document.getElementById("tut-next"); if (nb) nb.focus({ preventScroll: true });
+}
+function tutPlace() {   // 亮框對準目標；說明卡放在空間較大的那一側，目標太高時只框住看得到的部分
+    const R = tutRun; if (!R) return;
+    const st = R.steps[R.i], el = st.el && document.querySelector(st.el), sp = document.getElementById("tut-spot"), cd = document.getElementById("tut-card");
+    const W = window.innerWidth, H = window.innerHeight, ch = cd.offsetHeight, g = 12, r = el && el.getBoundingClientRect();
+    if (!r || !r.width || !r.height) {
+        sp.className = "none"; sp.style.cssText = `left:${W / 2}px; top:${H / 2}px; width:0; height:0;`;
+        cd.style.top = Math.max(g, (H - ch) / 2) + "px"; return;
+    }
+    let t = Math.max(6, r.top - 6), b = Math.min(H - 6, r.bottom + 6);
+    const need = ch + g * 2; let top;
+    if (H - b >= need) top = b + g;
+    else if (t >= need) top = t - g - ch;
+    else if (H - b >= t) { top = H - ch - g; b = Math.max(t + 40, top - g); }
+    else { top = g; t = Math.min(b - 40, top + ch + g); }
+    const l = Math.max(4, r.left - 6), w = Math.min(W - 4, r.right + 6) - l;
+    sp.className = ""; sp.style.cssText = `left:${l}px; top:${t}px; width:${w}px; height:${b - t}px;`;
+    cd.style.top = Math.max(g, Math.min(H - ch - g, top)) + "px";
+}
+function tutGo(d) { const R = tutRun; if (!R) return; if (R.i + d >= R.steps.length) { tutEnd(false); return; } R.i = Math.max(0, R.i + d); tutShow(); }
+function tutEnd(skip) {
+    const R = tutRun; if (!R) return; tutRun = null;
+    document.getElementById("tut").classList.remove("on");
+    tutSet(skip ? { main: "done", battle: "done", manual: "done" } : { [R.k]: "done" });
+    if (R.k === "main") {
+        switchTab("tab-battle"); window.scrollTo(0, 0);
+        if (skip) showToast("想重看介紹：右上角「設定」→ 新手引導");
+        else { selectPlace("隱秘梯田"); const w = document.getElementById("wm"); if (w) w.scrollIntoView({ block: "start" }); }
+    } else if (R.focus && R.focus.focus) { try { R.focus.focus({ preventScroll: true }); } catch (e) {} }
+    if (R.done) R.done();
+}
+function tutNew() { if (!tutState().main) { tutSet({ main: "pend", battle: "pend", manual: "pend" }); } tutResume(); }   // 這個瀏覽器第一次創角
+function tutResume() { if (tutState().main === "pend" && !battle && !titleOn()) setTimeout(() => { if (!battle && !titleOn()) tutStart("main"); }, 350); }
+function tutReplay() { if (battle) return; tutSet({ main: "pend", battle: "pend", manual: "pend" }); tutStart("main"); }
+function tutBattle(b) {   // 第一場看得到的戰鬥：先暫停，介紹完才開打
+    if (!b || b.instant || b.pre || !boOpen || tutState().battle !== "pend") return false;
+    return tutStart("battle", () => { if (battle === b && !b.done && !b.awaiting) scheduleBattle(450); });
+}
+window.addEventListener("resize", () => { if (tutRun) tutPlace(); });
+document.addEventListener("keydown", e => {
+    if (!tutRun) return;
+    if (e.key === "Escape") tutEnd(true);
+    else if (e.key === "ArrowRight") tutGo(1);
+    else if (e.key === "ArrowLeft") tutGo(-1);
+    else if (e.key === "Tab") { const f = [...document.querySelectorAll("#tut-card button")], i = f.indexOf(document.activeElement); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); }
+    else return;
+    e.preventDefault();
+});
 function refreshSettings() { const a = document.getElementById("set-body"); if (a && document.getElementById("set-modal").style.display === "flex") a.innerHTML = settingsHtml(false); const p = document.getElementById("ts-panel"); if (p && p.dataset.mode === "set") p.innerHTML = settingsHtml(true); }
 function pickTheme(k) { applyTheme(k); refreshSettings(); }
 function settingsHtml(onTitle) {
@@ -1525,6 +1644,7 @@ function settingsHtml(onTitle) {
             <div class="tm-sw">${t.sw.map(c => `<b style="background:${c}"></b>`).join("")}</div>
             <div style="min-width:0;"><div style="font-family:'Noto Serif TC',serif;font-weight:bold;color:var(--text-main);">${t.n}${t.k === cur ? "　✔" : ""}</div>
             <div style="font-size:0.7rem;color:var(--text-dim);">${t.d}</div></div></div>`).join("")}
+        ${onTitle ? "" : `<div class="ts-opt"><div class="l"><b>新手引導</b><div>重新看一次介面與戰鬥介紹</div></div><button class="btn" style="width:auto; margin:0; padding:5px 12px; flex:none;" onclick="tutReplay()">重看</button></div>`}
         <div style="color:var(--text-dim); font-size:0.68rem; margin-top:6px;">設定記在這個瀏覽器，所有角色共用。</div>`;
 }
 function tsSettings() {
@@ -2045,6 +2165,7 @@ function confirmCharacter() {
     updateUI();
     saveGame();
     logCombat(`你踏入江湖，拜入了【${sectDB[player.sectKey].name}】門下！門派特性：【${sectDB[player.sectKey].traitName}】${traitDescOf(player.sectKey)}`);
+    tutNew();
 }
 
 const SY_MAX = 9999;
@@ -2118,7 +2239,7 @@ const TALENT_TREES = {
             { id: "sc2", name: "震碎護體", max: 3, tier: 0, fx: { woundChance: 10 }, d: r => `【絕學】重創機率 +${10 * r}%（原 50%）` },
             { id: "sc3", name: "破甲加深", max: 3, tier: 3, fx: { woundPlus: 10 }, d: r => `【絕學】重創的破甲幅度 +${10 * r}%` },
             { id: "sc4", name: "佛光普照", max: 2, tier: 6, fx: { jueDmg: 5 }, d: r => `【絕學】絕學傷害 +${5 * r}%` },
-            { id: "sc5", name: "佛門獅子吼（終極）", max: 1, tier: 9, fx: { finaleWound: 1, woundDmg: 20 }, d: r => `【絕學】終式必定重創；對重創中的敵人，你的傷害 +40%` }
+            { id: "sc5", name: "佛門獅子吼（終極）", max: 1, tier: 9, fx: { finaleWound: 1, woundDmg: 20 }, d: r => `【絕學】終式必定重創；對重創中的敵人，你的傷害 +20%` }
         ] }
     ] },
     tangmen: { name: "唐門天賦", branches: [
@@ -2127,7 +2248,7 @@ const TALENT_TREES = {
             { id: "ta2", name: "噬氣", max: 3, tier: 0, fx: { shieldRegen: 1 }, d: r => `身上有護盾時，每回合開始回復最大氣血 ${r}%` },
             { id: "ta3", name: "唐門心法精要", max: 3, tier: 3, fx: { neiMul: 4 }, d: r => `【內功】內功的氣血加成 +${4 * r}%（乘算）` },
             { id: "ta4", name: "金蟬脫殼", max: 2, tier: 6, fx: { shieldBreakHeal: 8 }, d: r => `護盾被打破時，回復最大氣血 ${8 * r}%` },
-            { id: "ta5", name: "不死之身（終極）", max: 1, tier: 9, fx: { minianRage: 15, shieldRegen: 1 }, d: r => `【冥念】觸發時 +15 點怒氣；有護盾時每回合回復氣血再 +2%` }
+            { id: "ta5", name: "不死之身（終極）", max: 1, tier: 9, fx: { minianRage: 15, shieldRegen: 1 }, d: r => `【冥念】觸發時 +15 點怒氣；有護盾時每回合回復氣血再 +1%` }
         ] },
         { key: "tb", name: "暗器（爆擊流）", desc: "爆擊與殺念，一擊定生死。", nodes: [
             { id: "tb1", name: "準頭", max: 3, tier: 0, fx: { crit: 1 }, d: r => `爆擊率 +${r}%` },
@@ -2146,11 +2267,11 @@ const TALENT_TREES = {
     ] },
     xuesha: { name: "血煞天賦", branches: [
         { key: "xa", name: "血祭（血祭流）", desc: "提高血祭的觸發與威力，降低燃血的代價。", nodes: [
-            { id: "xa1", name: "嗜血", max: 3, tier: 0, fx: { xueProc: 8 }, d: r => `【血祭】觸發機率 +${5 * r}%（原 40%）` },
-            { id: "xa2", name: "血氣翻湧", max: 3, tier: 0, fx: { xueMul: 8 }, d: r => `【血祭】傷害倍率 +${(0.05 * r).toFixed(2)}（原 ×1.8）` },
+            { id: "xa1", name: "嗜血", max: 3, tier: 0, fx: { xueProc: 8 }, d: r => `【血祭】觸發機率 +${8 * r}%（原 40%）` },
+            { id: "xa2", name: "血氣翻湧", max: 3, tier: 0, fx: { xueMul: 8 }, d: r => `【血祭】傷害倍率 +${(0.08 * r).toFixed(2)}（原 ×1.8）` },
             { id: "xa3", name: "血煉心法精要", max: 3, tier: 3, fx: { neiMul: 4 }, d: r => `【內功】內功的氣血加成 +${4 * r}%（乘算）` },
             { id: "xa4", name: "以血養血", max: 2, tier: 6, fx: { costCut: 25 }, d: r => `【血祭】燃燒氣血量 -${25 * r}%` },
-            { id: "xa5", name: "血祭天地（終極）", max: 1, tier: 9, fx: { xueLeech: 12, xueMul: 30 }, d: r => `【血祭】期間吸血 +8%、傷害倍率再 +0.10` }
+            { id: "xa5", name: "血祭天地（終極）", max: 1, tier: 9, fx: { xueLeech: 12, xueMul: 30 }, d: r => `【血祭】期間吸血 +12%、傷害倍率再 +0.30` }
         ] },
         { key: "xb", name: "狂血（爆發流）", desc: "怒氣來得更快，越是瀕死打得越狠。", nodes: [
             { id: "xb1", name: "殺意", max: 3, tier: 0, fx: { rageGain: 8 }, d: r => `怒氣獲得量 +${8 * r}%` },
@@ -2684,9 +2805,9 @@ function updateUI() {
     document.getElementById("juexue-name").innerText = jl ? `鎮派絕學：${sect.juexue}（LV.${jl}/5）` : `鎮派絕學：${sect.juexue}（未學習）`;
     document.getElementById("juexue-info").innerHTML = jl
         ? `戰鬥中手動施放，消耗內力 ${jueCost()}（絕學免耗率 ${(getJuexueRate() * 100).toFixed(0)}%：這個機率不耗內力），傷害 ×${(2.5 * (1 + getJueDmgBonus())).toFixed(2)}（五式隨機，終式 ${(getFinaleRate() * 100).toFixed(0)}% 觸發、再 ×1.3）<br><span style="color:var(--accent-purple)">${esc(juexueFxText(player.sectKey, jl))}</span>`
-        : `挑戰本門長老【${ELDER_DEFS[player.sectKey].name}】並擊敗他，即可習得。長老強度約等於第一位首領，會隨你的等級成長；失敗沒有任何補償。`;
+        : `達成以下條件後，在江湖地圖點自己的門派【${ownSectPlace()}】，擊敗長老【${ELDER_DEFS[player.sectKey].name}】即可習得。${elderReqHtml()}`;
     const chBtn = document.getElementById("juexue-challenge"), upBtn = document.getElementById("juexue-btn");
-    chBtn.style.display = jl ? "none" : "block"; chBtn.disabled = !!battle || player.hp <= 0;
+    chBtn.style.display = jl ? "none" : "block"; chBtn.disabled = !!battle;
     upBtn.style.display = jl ? "block" : "none";
     if (jl >= 5) { upBtn.innerText = "絕學已達滿級"; upBtn.disabled = true; }
     else if (jl) { const c = JUE_COST[jl - 1]; upBtn.innerText = `升級絕學 LV.${jl}→${jl + 1}（${fmt(c)} 神元）`; upBtn.disabled = !!battle || player.sy < c; }
@@ -2845,9 +2966,28 @@ function addAttr(k) {
     }
 }
 
-const GAME_VERSION = "Beta9.44", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-24";
+const GAME_VERSION = "Beta9.48", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-24";
 // 版本規則：小改動 → 小數點第二位（4.01、4.02…）；大改動 → 小數點第一位（4.1、4.2…）
 const CHANGELOG = [
+    { v: "Beta9.48", d: "2026-12-24", items: [
+        "新增【新手引導】：第一次創立角色後，逐步亮起畫面各區塊並說明用途，最後指引第一個目的地；可以隨時略過",
+        "第一場戰鬥與第一次手動出招時，會暫停並介紹戰鬥畫面、行動選擇與蓄力招",
+        "「設定」裡可以重看新手引導；已有角色的玩家不會自動跳出"] },
+    { v: "Beta9.47", d: "2026-12-24", items: [
+        "六派長老大幅加強：剛達到學習條件時（Lv.25、內外功 25、傳說裝備 +5），勝率從幾乎必勝調到約 75%",
+        "混元幫長老、星辰派高手、東廠公公、御林錦衣衛、天元守門人、六派長老與木人樁：蓄力招原本只到第 15～20 回合，現在會持續到第 99 回合"] },
+    { v: "Beta9.46", d: "2026-12-24", items: [
+        "戰鬥回合上限由 66 改為 99",
+        "學習鎮派絕學的條件改為：人物、內功、外功都達到 25 級，並且普通難度的五位首領全部通關",
+        "門派長老的挑戰搬到江湖地圖：條件達成後，自己的門派會亮起紫光，點下去就跳出挑戰視窗；武學技能分頁改為顯示各項條件的進度",
+        "已經學會絕學的角色不受影響"] },
+    { v: "Beta9.45", d: "2026-12-24", items: [
+        "地獄首領全面強化：傳說裝備 +10 滿配的勝率從約 96% 調到約 70%，天元守門人最難；穿套裝仍有九成以上",
+        "惡夢【天元守門人】強化：原本攻擊比普通難度還低，現在是惡夢最難的首領（惡夢木人樁同步）",
+        "血煞【血河】：上限由最大氣血 100% 改為 70%（更快滿河），【血河倒懸】傷害 ×2.5 → ×3，耗去 50% → 35%",
+        "東廠套裝：袖劍傷害加成 160% → 180%，棉襖氣血 12% → 20%；已經擁有的套裝會自動更新",
+        "自動戰鬥：面對無限江湖第 60 波以後的首領蓄力時，會把護盾算進承受力；血煞還有【血遁】時會繼續搶攻，不再守過頭",
+        "說明修正：血煞嗜血、血氣翻湧、血祭天地、風華血月、血月輪迴，梵羅佛門獅子吼，唐門不死之身，改為顯示實際數值（效果不變）"] },
     { v: "Beta9.44", d: "2026-12-24", items: ["技術調整：地圖與六張門派終式圖改成獨立圖片檔（img/ 資料夾），遊戲主檔從約 1.4MB 縮小到約 0.87MB，畫面與功能不變"] },
     { v: "Beta9.43", d: "2026-12-24", items: ["江湖地圖換成精緻的插畫版，15 個地點都以牌匾標上地名"] },
     { v: "Beta9.42", d: "2026-12-24", items: ["江湖地圖換成新繪的水墨版，所有地點都標在圖上，並新增【太玄宮】與【皙雪谷】兩個門派據點（門派切磋、遊歷、抵達事件）"] },
@@ -3484,7 +3624,7 @@ function juexueFxText(k, lv) {
     if (k === "taixuan") return `陰陽太虛訣視為陽儀出手（吃內勁加成），命中後「回氣」回復 ${JUE_FX.taixuan[lv - 1]}% 最大內力；第九式終式額外累積 2 層太極`;
     if (k === "xixue") return `白雪十三劍每次隨機出一劍：連斬（${2 + t('slashSeg')} 段，傷害 ×${(1 + 0.25 * (1 + t('slashSeg'))).toFixed(2)}）、寒霜（敵人攻擊力 -${JUE_FX.xixue[lv - 1] + t('frostPlus')}%，2 回合）或回春（回復傷害 10% 的氣血）；第十三劍終式三種效果同時發動` + (t('snowFinale') > 0 ? "；終式後進入隱匿並補滿雪勢" : "");
     if (k === "tangmen") return `七步滅殺施放時 ${JUE_FX.tangmen[lv - 1] + t('mingmie')}% 機率「冥滅」，吸取該次傷害的 ${40 + t('mingHeal')}%` + (t('finaleMing') > 0 ? "；終式必定冥滅" : "");
-    return `血煞魔鞭施放時 100% 啟動「血祭」（傷害 ×${(XUEJI_MUL + t('xueMul') / 100).toFixed(2)}，燃燒 3% 當前氣血），並附帶吸血 ${[3, 4, 5, 6, 8][lv - 1] + t('whipDrain')}%（僅施放絕學時才有吸血），持續 2 回合（不與原本特性疊加）；同時觸發「風華血月」：受到的傷害 -${20 + t('fhGuard')}%、反彈所受傷害的 ${120 + t('fhRefl')}%`;
+    return `血煞魔鞭施放時 100% 啟動「血祭」（傷害 ×${(XUEJI_MUL + t('xueMul') / 100).toFixed(2)}，燃燒 3% 當前氣血），並附帶吸血 ${[3, 4, 5, 6, 8][lv - 1] + t('whipDrain')}%（僅施放絕學時才有吸血），持續 2 回合（不與原本特性疊加）；同時觸發「風華血月」：受到的傷害 -${FH_GUARD + t('fhGuard')}%、反彈所受傷害的 ${120 + t('fhRefl')}%`;
 }
 function openMoves() {
     const sect = sectDB[player.sectKey], lv = jLv();
@@ -3512,7 +3652,7 @@ function upgradeJuexue() {
     updateUI();
 }
 
-// 各派長老（門派挑戰）：強度比照第一位首領，等級隨玩家成長
+// 各派長老（門派挑戰）：等級隨玩家成長，強度見 ELDER_MUL
 const ELDER_MIN_LV = 10;   // 長老等級下限：低等級新手無法裸裝速勝
 const ELDER_DEFS = {
     shaolin: { key: "elder_shaolin", name: "渡厄長老", title: "梵羅寺戒律院首座", camp: "正", type: "armored",
@@ -3544,10 +3684,50 @@ const ELDER_BY_KEY = {};
 for (const k in ELDER_DEFS) ELDER_BY_KEY[ELDER_DEFS[k].key] = ELDER_DEFS[k];
 function getBossDef(key) { return BOSS_DEFS[key] || ELDER_BY_KEY[key] || (key === 'dummy' ? DUMMY_DEF : undefined); }
 
-const ELDER_MUL = { hp: 1.15, atk: 1.08 };   // 長老強度係數（相對首領公式）
+// 長老強度係數（相對首領公式）。Beta9.47：逐派用模擬校準，達到學絕學條件（Lv25、內外功 25、傳說裝備 +5、還沒有絕學）時勝率約 75%
+const ELDER_MUL = { shaolin: [12.9, 5.9], gaibang: [9.3, 4.7], tangmen: [12.9, 5.9], xuesha: [7.8, 4.1], xixue: [8.2, 4.3], taixuan: [11.6, 5.4] };
+// Beta9.46：學絕學的條件（人物、內功、外功等級＋普通難度首領全通關）；達成後在地圖點自己的門派即可挑戰
+const JUE_REQ = { lv: 25, nei: 25, wu: 25 };
+function elderReqs() {
+    const kills = (player.bossKills && player.bossKills[0]) || {}, ks = Object.keys(BOSS_DEFS), done = ks.filter(k => kills[k]).length;
+    return [
+        { t: `人物等級 ${JUE_REQ.lv}`, now: `LV.${player.level}`, ok: player.level >= JUE_REQ.lv },
+        { t: `內功等級 ${JUE_REQ.nei}`, now: `LV.${player.neiLvl}`, ok: player.neiLvl >= JUE_REQ.nei },
+        { t: `外功等級 ${JUE_REQ.wu}`, now: `LV.${player.wuLvl}`, ok: player.wuLvl >= JUE_REQ.wu },
+        { t: "普通難度首領全通關", now: `${done}/${ks.length}`, ok: done >= ks.length,
+          miss: ks.filter(k => !kills[k]).map(k => BOSS_DEFS[k].name) }
+    ];
+}
+function elderReady() { return jLv() <= 0 && elderReqs().every(x => x.ok); }
+function elderReqHtml() {
+    return elderReqs().map(x => `<div style="font-size:0.8rem; color:${x.ok ? "#4fc47a" : "var(--text-dim)"};">${x.ok ? "✅" : "▫️"} ${x.t}（目前 ${x.now}）${!x.ok && x.miss ? `<br><span style="font-size:0.72rem;">　　尚未擊敗：${x.miss.join("、")}</span>` : ""}</div>`).join("");
+}
+function ownSectPlace() { return Object.keys(LOC_DEF).find(n => LOC_DEF[n].sect === player.sectKey) || ""; }
+function openElderModal() {
+    if (battle || !elderReady()) return;
+    const sect = sectDB[player.sectKey], ed = ELDER_DEFS[player.sectKey], pl = ownSectPlace(), here = player.loc === pl;
+    apTick();
+    const noAp = !here && player.ap < 1, noHp = player.hp <= 0, ev = !here && !!player.evPending;
+    document.getElementById("elder-body").innerHTML = `<div style="color:var(--accent-purple); font-weight:bold; font-size:1.05rem;">🏯 ${pl}・門派挑戰</div>
+        <div style="margin-top:8px; color:var(--accent-gold); font-weight:bold;">【${esc(ed.name)}】${esc(ed.title)}</div>
+        <div style="font-size:0.85rem; margin:6px 0;">「${esc(ed.intro)}」</div>
+        <div style="font-size:0.8rem; color:var(--text-dim);">你的修為已得師門認可。擊敗${esc(ed.name)}，即可習得鎮派絕學【${esc(sect.juexue)}】；失敗沒有補償，可以再來。</div>
+        <div style="margin:8px 0;">${elderReqHtml()}</div>
+        <button class="btn btn-primary" onclick="elderGo()" ${noAp || noHp || ev ? "disabled" : ""}>⚔️ ${here ? "接受挑戰" : "前往並接受挑戰（消耗 1 行動點）"}</button>
+        ${noAp ? `<div style="font-size:0.75rem; color:#e07a6a;">行動點不足，稍後再來。</div>` : noHp ? `<div style="font-size:0.75rem; color:#e07a6a;">氣血耗盡，請先調息。</div>` : ev ? `<div style="font-size:0.75rem; color:#e07a6a;">先處理完眼前的奇緣，再動身吧。</div>` : ""}
+        <button class="btn" style="margin-top:6px;" onclick="closeElderModal()">稍後再說</button>`;
+    document.getElementById("elder-modal").style.display = "flex";
+}
+function closeElderModal() { document.getElementById("elder-modal").style.display = "none"; }
+function elderGo() {
+    const pl = ownSectPlace();
+    if (player.loc !== pl) { travelTo(pl); if (player.loc !== pl) return; }
+    closeElderModal(); startElder();
+}
 function startElder(instant) {
     if (battle) { logCombat("戰鬥進行中！", "bad"); return; }
     if (jLv() > 0) { logCombat("你已學成本門絕學。", "bad"); return; }
+    if (!elderReady()) { logCombat(`🔒 尚未達到學習絕學的條件：${elderReqs().filter(x => !x.ok).map(x => `${x.t}（目前 ${x.now}）`).join("、")}。`, "bad"); return; }
     if (player.hp <= 0) { logCombat("氣血耗盡，請先打坐調息！", "bad"); return; }
     quietLog = false;
     if (!instant && player.quick) { instant = true; quietLog = true; }
@@ -3557,7 +3737,7 @@ function startElder(instant) {
     const tier = TIERS[0];
     const enemy = makeBoss(bd, tier);
     enemy.label = "長老"; enemy.bdef = bd; enemy.isElder = true;
-    enemy.maxHp = Math.floor(enemy.maxHp * ELDER_MUL.hp); enemy.atk = Math.floor(enemy.atk * ELDER_MUL.atk);
+    const em = ELDER_MUL[player.sectKey]; enemy.maxHp = Math.floor(enemy.maxHp * em[0]); enemy.atk = Math.floor(enemy.atk * em[1]);
     const lines = [
         [`=== 門派挑戰：【${ed.name}】${ed.title} ===`, "supreme"],
         [`你來到${sect.name}的演武場，${ed.name}早已負手等候。`, "event"],
@@ -4445,7 +4625,7 @@ const SETS = {
                  t3: "施展絕學時引發「星隕」：額外造成「星力 ×300%」的傷害並清空星力；同時讓敵人「蝕星」3 回合（你的攻擊力 ×1.2、爆擊率 +20%、爆擊傷害 +100%）" },
     kuihua:    { name: "東廠", pieces: { weapon: "東廠袖劍", armor: "東廠棉襖", acc: "東廠信物" },
                  base: { weapon: [110, 140], armor: [280, 520], acc: ["speedPct", 10, 18] },
-                 aff: { weapon: [["dmgPct", 160], ["crit", 30], ["a_agility", 30]], armor: [["dodge", 15], ["hpPct", 12], ["a_agility", 20]], acc: [["critDmg", 40], ["rageGain", 30], ["a_fortune", 20]] },
+                 aff: { weapon: [["dmgPct", 180], ["crit", 30], ["a_agility", 30]], armor: [["dodge", 15], ["hpPct", 20], ["a_agility", 20]], acc: [["critDmg", 40], ["rageGain", 30], ["a_fortune", 20]] },
                  b2: [], b3: [],
                  t2: "攻擊時 80% 機率觸發「雙飛燕」：連續攻擊兩次，第二擊造成 80% 傷害",
                  t3: "任何攻擊爆擊時觸發「葵花」（每 4 回合最多一次）：接下來兩回合，每回合開始回復 30% 最大氣血、受到的傷害 -30%、爆擊傷害 +200%；結束後化為「葵花殘影」，閃避 +20%，持續 2 回合" },
@@ -4474,28 +4654,28 @@ const SETS = {
 const BOSS_DEFS = {
     chengkun: { key: "chengkun", name: "混元幫長老", title: "混元霹靂手", camp: "邪", off: 0, prev: null, set: "hunyuan",
         type: "poison", hpMul: 3.2, atkMul: 1.2, speedMul: 1.3, dodgeAdd: 0.08, defPerLv: 2, counter: 0.20,
-        skill: "混元魔爪功", skillMul: 2.2, sneak: 0.30, chargeRounds: [4, 9, 14, 19],
+        skill: "混元魔爪功", skillMul: 2.2, sneak: 0.30, chargeRounds: evRounds(5, 4),
         hellTip: "【地獄】每回合必定偷襲；出手命中（含反擊、蓄力招）必定使你中毒；第二階段毒傷 +30%、第三階段 +40%，進入第三階段時立刻偷襲。", tip: "擅長偷襲與下毒：普通攻擊有 30% 機率偷襲先手，被打中時有 20% 機率反擊。",
         intro: "擅闖混元幫之人，一個也別想活著離開。",
         phases: ["你的武功倒有幾分門道，可惜還不夠看！", "不知死活……那就別怪我下毒手！"],
         defeat: "老夫坐鎮混元幫數十年……竟敗在你手裡……" },
     renwoxing: { key: "renwoxing", name: "星辰派高手", title: "星辰吸功", camp: "邪", off: 3, prev: "chengkun", set: "xixing",
         type: "counter", hpMul: 3.6, atkMul: 1.3, speedMul: 1.1, dodgeAdd: 0.05, defPerLv: 3, vamp: 0.20, counter: 0.15,
-        skill: "星辰大法", skillMul: 2.0, chargeRounds: [4, 8, 12, 16, 20],
+        skill: "星辰大法", skillMul: 2.0, chargeRounds: evRounds(4),
         hellTip: "【地獄】每 3 回合施展【星辰吸功】，抽走你當前內力的 50%（無法閃避或防禦）；進入第三階段時立刻抽光你所有內力。", tip: "每次傷害都會吸取你的氣血回復自己，需要速戰速決。",
         intro: "無垠星辰，開天闢地時就已存在的大自然規律，你也敢來挑戰？",
         phases: ["有點意思！本座多年未曾這般痛快！", "星辰大法，收！"],
         defeat: "好！好！長江後浪推前浪，是本座輸了！" },
     dongfang: { key: "dongfang", name: "東廠公公", title: "袖劍無影", camp: "邪", off: 6, prev: "renwoxing", set: "kuihua",
         type: "swift", hpMul: 3.0, atkMul: 1.15, speedMul: 2.2, dodgeAdd: 0.32, defPerLv: 1, doubleAct: true,
-        skill: "無影袖劍零式", skillMul: 2.4, chargeRounds: [5, 10, 15, 20],
+        skill: "無影袖劍零式", skillMul: 2.4, chargeRounds: evRounds(5),
         hellTip: "【地獄】【葵花身法】開戰時與進入第二、第三階段時，你的下一次攻擊（出招或絕學）有 60% 機率落空（獨立計算，不受雙方閃躲／命中影響）；防禦或閃避不會消除，出手攻擊一次後才解除。", tip: "身法快如鬼魅，行動條充得極快、出手頻繁，且極難命中。",
         intro: "咱家倒要看看，是誰這般不知好歹。",
         phases: ["閃得過一劍，閃得過十劍麼？", "夠了！你惹惱咱家了！"],
         defeat: "咱家……竟栽在你手裡……" },
     qiaofeng: { key: "qiaofeng", name: "御林錦衣衛", title: "五截鞭", camp: "正", off: 9, prev: "dongfang", set: "xianglong",
         type: "armored", hpMul: 3.4, atkMul: 1.4, speedMul: 0.9, dodgeAdd: 0.0, defPerLv: 5,
-        skill: "追魂五截鞭", skillMul: 3.0, braveParalyze: 0.15, chargeRounds: [3, 7, 11, 15, 19],
+        skill: "追魂五截鞭", skillMul: 3.0, braveParalyze: 0.15, chargeRounds: evRounds(4, 3),
         hellTip: "【地獄】蓄力招式有 50% 機率【破防】，無視你的防禦直接命中；硬拚時 50% 機率陷入【虛弱】，下一回合攻擊力 -50%。", tip: "防禦極高、力道沉猛，蓄力大招的威力驚人；硬抗大招有 15% 機率被麻痺，無法行動一回合。",
         intro: "奉命守衛御林，閣下請亮兵刃！",
         phases: ["有兩下子！再來！", "五截齊出，傾我所有！"],
@@ -4503,7 +4683,7 @@ const BOSS_DEFS = {
     dugu: { key: "dugu", name: "天元守門人", title: "天元雙刀", camp: "正", off: 12, prev: null, set: "wuzhao", hidden: true,
         requires: ["chengkun", "renwoxing", "dongfang", "qiaofeng"],
         type: "counter", hpMul: 4.0, atkMul: 1.6, speedMul: 1.6, dodgeAdd: 0.15, defPerLv: 3, counter: 0.25, ignoreGuard: true,
-        skill: "天元總訣式", skillMul: 2.6, dodgeDown: 0.20, guardBuff: 0.05, chargeRounds: [3, 6, 9, 12, 15, 18],
+        skill: "天元總訣式", skillMul: 2.6, dodgeDown: 0.20, guardBuff: 0.05, chargeRounds: evRounds(3),
         insight: [0.04, 0.05, 0.08], insightMax: 10,   // 洞悉：連續選同一種行動 +1 層，每層 x% 機率看破（閃避或格擋 -70%），依難度
         hellTip: "【地獄】【洞悉】一次疊 2 層（變招仍只減 1 層）；第二階段洞悉至少 2 層、第三階段至少 5 層，換行動也不會低於此值。", tip: "雙刀無招：攻擊無視你的減傷，還會反擊；大招被閃避後會削弱你下回合的閃避率，被防禦則強化下一次大招。【洞悉】你連續選擇同一種行動（出招／絕學／防禦／閃避），他就看穿你一層（最多 10 層），每層提高他「看破」的機率——看破時會完全閃開，或格擋掉 70% 傷害。換一種行動會讓他少看穿一層（變招），而且由防禦／閃避轉為出招或絕學時，那次攻擊傷害 +100%。",
         intro: "天元之門前，只有一個對手，便是你自己。",
@@ -4515,7 +4695,7 @@ const BOSS_LIST = Object.values(BOSS_DEFS);
 const DUMMY_DEF = Object.assign({}, BOSS_DEFS.dugu, { key: "dummy", name: "木人樁", title: "訓練用", hidden: false, requires: null, prev: null, off: 0,
     // 蓄力招式：模仿玩家門派的鎮派絕學，五式隨機，威力同御林錦衣衛「追魂五截鞭」，終式再 ×1.3；沒有天元總訣式的鎖定閃避與強化
     skill: "（模仿你的絕學）", skillMul: BOSS_DEFS.qiaofeng.skillMul, dodgeDown: 0, guardBuff: 0, mimic: true, insight: null, insightMax: 0,
-    tip: "訓練用木人：屬性同「天元守門人」（沒有洞悉），蓄力招式則模仿你門派的鎮派絕學（五式隨機，威力同御林錦衣衛的追魂五截鞭，終式再 ×1.3）。不計入任何紀錄、沒有獎勵，戰鬥結束後自動回滿氣血。",
+    tip: "訓練用木人：屬性同「天元守門人」（沒有洞悉；地獄不含首領的額外強化），蓄力招式則模仿你門派的鎮派絕學（五式隨機，威力同御林錦衣衛的追魂五截鞭，終式再 ×1.3）。不計入任何紀錄、沒有獎勵，戰鬥結束後自動回滿氣血。",
     intro: "（木人樁靜靜立在場中，一動也不動——直到你出手。）",
     phases: ["（木人樁微微一震，擺出與你相同的起手式。）", "（木人樁身上的刻痕發出紅光。）"], defeat: "（木人樁應聲倒下。）" });
 const DUMMY_TIERS = [TIERS[0], TIERS[1], TIERS[2],
@@ -4593,7 +4773,12 @@ function makeSetPiece(setKey, slot, lv, tier) {
     return it;
 }
 function upgradeSetItem(it) {   // 舊版套裝自動換成 Beta9.00 新數值（保留強化等級、保底、鎖定）
-    if (!it || !it.set || it.sv === 2 || !SETS[it.set]) return it;
+    if (it && it.set && it.sv === 2 && SETS[it.set]) {   // Beta9.45：固定詞條跟著目前的套裝設定走（調整數值後，舊的套裝也會更新）
+        const tm = SET_TIER_MUL[it.tier || 0];
+        it.affixes = SETS[it.set].aff[it.slot].map(([k, v]) => ({ k, v: Math.max(1, Math.round(v * tm)) }));
+        return it;
+    }
+    if (!it || !it.set || !SETS[it.set]) return it;
     const n = makeSetPiece(it.set, it.slot, it.lv || 50, it.tier || 0);
     n.id = it.id; n.enh = it.enh || 0; n.pity = it.pity || 0; if (it.locked !== undefined) n.locked = it.locked;
     return n;
@@ -4609,11 +4794,12 @@ function bossUnlockInfo(bd) {
 
 const BOSS_SCALE = { hp: 0.7, atk: 0.85 };
 // 各首領在各難度（普通／惡夢／地獄）的額外強度倍率（氣血 × m、攻擊 × m^0.7），用模擬校準勝率
-const BOSS_TIER_MUL = { chengkun: [1, 3.64, 4.1], renwoxing: [1, 4.24, 4.92], dongfang: [1, 2.74, 3.09], qiaofeng: [1, 2.9, 3.69], dugu: [1, 1.37, 2.2] };
+const BOSS_TIER_MUL = { chengkun: [1, 3.64, 4.1], renwoxing: [1, 4.24, 4.92], dongfang: [1, 2.74, 3.09], qiaofeng: [1, 2.9, 3.69], dugu: [1, 2.75, 2.2] };   // Beta9.45：天元惡夢 1.37→2.75（原本攻擊比普通還低）
 function bossTierMul(key, tier) { const a = BOSS_TIER_MUL[key === 'dummy' ? 'dugu' : key]; const i = Math.min(2, tierIdx(tier)); return (a && a[i]) || 1; }
 // 地獄首領強化（Beta8.04）：首領是單一目標挑戰的難度門檻，目標勝率 50～80%
 const HELL_BOSS_HP = 1.10, HELL_BOSS_ATK = 1.08;
-const HELL_BOSS_EXTRA = { dongfang: [1.25, 1.12], dugu: [1.06, 1.04] };   // 個別首領再加強（東廠公公原本幾乎必勝）
+// Beta9.45：依模擬逐位校準，傳說橘裝 +10 滿配約 70%（天元最難）；套裝仍有九成以上
+const HELL_BOSS_EXTRA = { chengkun: [1.95, 1.65], renwoxing: [2.40, 1.93], dongfang: [3.40, 2.35], qiaofeng: [3.15, 2.36], dugu: [3.05, 2.27] };
 function makeBoss(bd, tier) {
     const lv = bossLv(bd, tier), hb = tierIdx(tier) >= 2 && bd.key !== "dummy", hx = (hb && HELL_BOSS_EXTRA[bd.key]) || [1, 1];
     return {
@@ -4663,7 +4849,7 @@ function startBoss(key, instant) {
 // 一路連戰直到戰死；每波一名野外敵人，每 10 波一位無限首領。越往後越強。
 const ENDLESS_GROW = 1.05, IRON_CAP = 0.20, IRON_HEAL = 0.05, ENDLESS_HEAL = 0.20;
 let ENDLESS_SYNC = false;   // 模擬用：同步連續執行
-function evRounds(n) { const a = []; for (let r = n; r <= 66; r += n) a.push(r); return a; }
+function evRounds(n, from) { const a = []; for (let r = from || n; r <= 99; r += n) a.push(r); return a; }   // 每 n 回合蓄力一次（from：第一次的回合），排到第 99 回合
 const ENDLESS_BOSSES = [
     { key: "e_fisher", name: "寒江釣叟", title: "孤舟蓑笠", camp: "隱", mech: "hook", type: "counter", hpMul: 3.2, atkMul: 1.2, speedMul: 1.0, dodgeAdd: 0.05, defPerLv: 3, counter: 0.15,
       skill: "獨釣寒江", skillMul: 2.4, chargeRounds: evRounds(4),
@@ -5861,14 +6047,14 @@ function renderEndlessCard() {
     const bossList = ENDLESS_BOSSES.map((x, i) => `第 ${(i + 1) * 10} 波【${x.name}】${x.mechTip}`).join("<br>") + "<br>" + Object.keys(ENDLESS_NEW).map(w => `第 ${w} 波【${ENDLESS_NEW[w].name}】${ENDLESS_NEW[w].mechTip}`).join("<br>");
     return `<div class="gear-card" style="border-color:#7fb8dd;">
         <div class="gear-name">🏔️ 無限江湖　<span class="gear-meta">戰死方休・越後越難</span></div>
-        <div class="gear-meta">一路連戰直到倒下：每波一名野外敵人，每 10 波一位無限首領，越往後越強；第 60–80 波是全新的異界首領，之後的首領會疊加下一位首領的機制；第 90–100 波為終局關卡，第 101 波起進入【苦難】。每突破一波回復 20% 氣血，氣血會一路帶下去；每場戰鬥只有 1 顆金創藥、1 顆調息丸。每突破 5 波可選一張【機緣】增益，同類增益集滿觸發【羈絆】；途中可能遇到【奇遇】與【精英】。每次踏入先抽【命格】三選一；擊敗首領可得【秘寶】；增益疊滿 5 層會【進化】。</div>
+        <div class="gear-meta">一路連戰直到倒下：每波一名野外敵人，每 10 波一位無限首領，越往後越強；第 60–80 波是異界首領，第 110–200 波是上古神魔；第 90–100 波為終局關卡，第 101 波起進入【苦難】。每突破一波回復 20% 氣血，氣血會一路帶下去；每場戰鬥只有 1 顆金創藥、1 顆調息丸。每突破 5 波可選一張【機緣】增益，同類增益集滿觸發【羈絆】；途中可能遇到【奇遇】與【精英】。每次踏入先抽【命格】三選一；擊敗首領可得【秘寶】；增益疊滿 5 層會【進化】。</div>
         <div class="gear-meta" style="margin-top:4px;">最佳紀錄：第 ${R.best} 波｜挑戰 ${R.runs} 次${run ? `｜<span style="color:#e07a6a;">進行中：第 ${run.wave} 波</span>` : ""}</div>
         ${!run && R.lastDeath ? `<div class="gear-meta" style="margin-top:3px; color:#e07a6a; overflow-wrap:anywhere;">☠️ 上次倒在第 ${R.lastDeath.wave} 波：${R.lastDeath.txt}</div>` : ""}
         ${!run && endlessLocked() ? `<button class="btn" style="margin-top:6px;" disabled>🔒 人物 Lv.${ENDLESS_MIN_LV} 開放（目前 Lv.${player.level}）</button>` : !run && endlessSkipStart(R.best) > 1 ? `<button class="btn btn-primary" style="margin-top:6px;" onclick="startEndless(false, true)" ${battle ? "disabled" : ""}>⏩ 從第 ${endlessSkipStart(R.best)} 波開始</button>
         <div class="gear-meta" style="margin-top:3px; color:#e8b04a;">⚠️ 略過第 1–${endlessSkipStart(R.best) - 1} 波：沿途的增益、奇遇、秘寶照樣讓你選，但這些波數<b>不給修為、金錢與神元</b>。</div>
         <button class="btn" style="margin-top:6px;" onclick="startEndless()" ${battle ? "disabled" : ""}>⚔️ 從第 1 波開始</button>` :
         `<button class="btn btn-primary" style="margin-top:6px;" onclick="startEndless()" ${battle ? "disabled" : ""}>${run ? `繼續挑戰（第 ${run.wave} 波${run.skipTo && run.wave < run.skipTo ? "，跳關中" : ""}）` : "⚔️ 踏入無限江湖"}</button>`}
-        <details style="margin-top:6px;"><summary class="gear-meta" style="cursor:pointer;">無限首領一覽</summary><div class="gear-meta" style="margin-top:4px; line-height:1.6;">${bossList}<br>第 60、70、80 波為異界首領；第 90 波起首領再次輪替並加上「・貳」，同時擁有下一位首領的機制；第 110 波起擁有三種機制。</div></details>
+        <details style="margin-top:6px;"><summary class="gear-meta" style="cursor:pointer;">無限首領一覽</summary><div class="gear-meta" style="margin-top:4px; line-height:1.6;">${bossList}<br>第 60、70、80 波為異界首領；第 90、100 波為終局首領；第 110～200 波為上古神魔。第 210 波起首領再次輪替，同時擁有三種機制。</div></details>
     </div>`;
 }
 
@@ -6032,7 +6218,7 @@ function traitDescOf(k) {
     }
     if (k === "xixue") return `開戰時與選擇防禦／閃避時進入【隱匿】：敵人的直接攻擊 ${Math.round((k === player.sectKey ? stealthMissRate() : STEALTH_MISS) * 100)}% 落空、每回合回復 ${+(k === player.sectKey ? stealthHealPct() : STEALTH_HEAL).toFixed(2)}% 最大氣血、雪勢每回合 +${k === player.sectKey && xxAssassinOn() ? 2 : 1}（最多 ${k === player.sectKey ? snowCap() : 3} 層）。從隱匿中出手為【破雪一擊】：每層雪勢傷害 +${Math.round((k === player.sectKey ? snowStep() : SNOW_STEP) * 100)}%，滿層必定爆擊；定性每點使破雪一擊的爆擊率 +${+(XX_FORT_CRIT * 100).toFixed(1)}%、爆擊傷害 +${+(XX_FORT_CDMG * 100).toFixed(1)}%${k === player.sectKey ? `（目前 +${(getEffectiveAttr('fortune') * XX_FORT_CRIT * 100).toFixed(1)}%／+${Math.round(getEffectiveAttr('fortune') * XX_FORT_CDMG * 100)}%）` : ""}；出手後隱匿解除、雪勢歸零。` + (k === player.sectKey && t('keepStealth') > 0 ? `出手後 ${t('keepStealth')}% 機率保持隱匿。` : "") + (k === player.sectKey && xxIceOn() ? "【冰魄寒心】隱匿中施放絕學不會解除隱匿。" : "") + (k === player.sectKey && xxFrostOn() ? "【一劍霜寒】破雪一擊必定附帶寒霜，寒霜期間敵人無法閃避。" : "") + (k === player.sectKey && xxAssassinOn() ? "【雪夜刺客】隱匿中每回合雪勢 +2。" : "");
     if (k === "tangmen") return `每次攻擊有 ${50 + t('minian')}% 機率，將當前氣血的 ${MINIAN_MUL} 倍轉化為護盾（不疊加，取較高者）。護盾優先承受所有的傷害（含毒傷）。有護盾在身上時，爆擊率 +10%。【含沙射影】：出招命中時同時射出暗器，護盾越厚暗器越多（每有最大氣血 ${Math.round(AQ_STEP * 100)}% 的護盾 +1 枚，最多 ${AQ_MAX} 枚），每枚攻擊力 ${Math.round(AQ_K * 100)}%、無視防禦、可爆擊、不會引發敵人反擊。【千機匣】：選擇防禦時必定凝聚護盾（當前氣血的 ${MINIAN_MUL + QJ_PLUS} 倍）。`;
-    if (k === "xuesha") return `行動條滿時，有 ${40 + t('xueProc')}% 機率燃燒當前氣血 ${+(3 * (1 - t('costCut') / 100)).toFixed(2)}%，該回合的傷害 ×${(XUEJI_MUL + t('xueMul') / 100).toFixed(2)}` + (t('xueLeech') > 0 ? `，並吸血 ${t('xueLeech')}%` : "") + "。" + (k === player.sectKey && xueSaveOn() ? "【不滅血身】每場一次，受到致命傷害時改為回復 30% 最大氣血。" : "") + (k === player.sectKey && xueMoonOn() ? "【血月輪迴】風華血月期間流失的氣血會累積，血月結束時每累積 1% 最大氣血造成攻擊力 35% 傷害，並回復累積的氣血。" : "") + (k === player.sectKey && xueFrenzyOn() ? `【瀕死狂鞭】絕學不耗內力改燃燒 5% 當前氣血、吸血 +${FRENZY_DRAIN}%；氣血低於 ${FRENZY_HP * 100}% 時絕學必出終式、受到的傷害 -${FRENZY_RED * 100}%。` : "") + `【血河】：燃燒的氣血匯入血河（上限最大氣血 100%），會帶到下一場；血河滿時下一招化為【血河倒懸】（傷害 ×${XH_BURST}），受到致命傷害時以血河發動【血遁】（耗 ${XD_COST * 100}%、回復 ${XD_HEAL * 100}% 氣血，每場一次）。【血甲】：燃燒的氣血 ×${XJ_SHIELD} 化為護盾（上限最大氣血 ${XJ_CAP * 100}%）。`;
+    if (k === "xuesha") return `行動條滿時，有 ${40 + t('xueProc')}% 機率燃燒當前氣血 ${+(3 * (1 - t('costCut') / 100)).toFixed(2)}%，該回合的傷害 ×${(XUEJI_MUL + t('xueMul') / 100).toFixed(2)}` + (t('xueLeech') > 0 ? `，並吸血 ${t('xueLeech')}%` : "") + "。" + (k === player.sectKey && xueSaveOn() ? "【不滅血身】每場一次，受到致命傷害時改為回復 30% 最大氣血。" : "") + (k === player.sectKey && xueMoonOn() ? "【血月輪迴】風華血月期間流失的氣血會累積，血月結束時每累積 1% 最大氣血造成攻擊力 ${Math.round(MOON_K * 100)}% 傷害，並回復累積的氣血。" : "") + (k === player.sectKey && xueFrenzyOn() ? `【瀕死狂鞭】絕學不耗內力改燃燒 5% 當前氣血、吸血 +${FRENZY_DRAIN}%；氣血低於 ${FRENZY_HP * 100}% 時絕學必出終式、受到的傷害 -${FRENZY_RED * 100}%。` : "") + `【血河】：燃燒的氣血匯入血河（上限最大氣血 ${Math.round((XH_CAP + (k === player.sectKey ? nmAttr('xuesha', 'con') * NM_XS_CAP : 0)) * 100)}%），會帶到下一場；血河滿時下一招化為【血河倒懸】（傷害 ×${XH_BURST}），受到致命傷害時以血河發動【血遁】（耗 ${XD_COST * 100}%、回復 ${XD_HEAL * 100}% 氣血，每場一次）。【血甲】：燃燒的氣血 ×${XJ_SHIELD} 化為護盾（上限最大氣血 ${XJ_CAP * 100}%）。`;
     return sectDB[k] ? sectDB[k].traitDesc : "";
 }
 function buffActive(k) { const b = battle; return !!(b && b.buff && b.buff.k === k && b.round >= b.buff.from && b.round <= b.buff.until); }
@@ -6217,7 +6403,7 @@ function renderChips() {
     if (sFumoOn() && jinshenOn()) pc.push(chip("☸️降魔金身", "#f7dc6f", `降魔金身：金身期間，絕學的終式機率 +${Math.round(FUMO_FIN * 100)}%。`));
     if (gWindOn()) pc.push(chip("🌪️迴風反打", "#c9e8b0", `迴風反打：閃躲成功時也會判定反擊（${getCounterRate()}%），這次反擊傷害 ×${WIND_K}（攻擊力 ${Math.round(getCounterDmg() * WIND_K)}%）。`));
     if (gDrunkOn()) pc.push(chip(`🍶醉步亂心 ${Math.round(DRUNK_P * 100)}%`, "#c9e8b0", `醉步亂心：閃躲成功時 ${Math.round(DRUNK_P * 100)}% 機率使敵人混亂 2 回合（效果同打狗棒法）。`));
-    if (xhOn()) { const xr = Math.round((b.xh || 0) / xhCap() * 100), bm = xuejiMul(); pc.push(chip(`🌊血河 ${xr}%${xr >= 100 ? " 倒懸" : ""}`, xr >= Math.round(XD_COST * 100) ? G : W, `血煞【血河】：燃燒的氣血匯入血河（上限最大氣血 ${XH_CAP * 100}%）。血河滿時下一招化為【血河倒懸】，傷害 ×${XH_BURST}，耗去 ${XH_BURST_COST * 100}%。受到致命傷害時，血河有 ${XD_COST * 100}% 以上就發動【血遁】：耗去 ${XD_COST * 100}%、回復 ${XD_HEAL * 100}% 氣血（每場一次）${b.xdUsed ? "——本場已用過" : ""}。目前血祭倍率 ×${bm.toFixed(2)}。`)); }
+    if (xhOn()) { const xr = Math.round((b.xh || 0) / xhCap() * 100), bm = xuejiMul(); pc.push(chip(`🌊血河 ${xr}%${xr >= 100 ? " 倒懸" : ""}`, xr >= Math.round(XD_COST * 100) ? G : W, `血煞【血河】：燃燒的氣血匯入血河（上限最大氣血 ${Math.round(xhCap() / getMaxHP() * 100)}%）。血河滿時下一招化為【血河倒懸】，傷害 ×${XH_BURST}，耗去 ${XH_BURST_COST * 100}%。受到致命傷害時，血河有 ${XD_COST * 100}% 以上就發動【血遁】：耗去 ${XD_COST * 100}%、回復 ${XD_HEAL * 100}% 氣血（每場一次）${b.xdUsed ? "——本場已用過" : ""}。目前血祭倍率 ×${bm.toFixed(2)}。`)); }
     if (aqOn()) pc.push(chip(`🌧️含沙射影 ×${aqCount(b)}`, aqCount(b) > 1 ? G : W, `唐門【含沙射影】：每次出招命中時，同時射出 ${aqCount(b)} 枚暗器（每枚攻擊力 ${Math.round((AQ_K + talentStat('aqDmg') / 100) * 100)}%，無視防禦、可爆擊、不會引發敵人反擊）。護盾每有最大氣血的 ${Math.round(AQ_STEP * 100)}%，暗器 +1 枚（最多 ${AQ_MAX} 枚）。`));
     if (gdOn()) pc.push(faxiangOn() ? chip("🪷金剛法相", "#f7dc6f", `金剛法相：金身不散、每次受擊必定反擊、反擊傷害 ×${FX_CTR_MUL}（至第 ${b.faxiang} 回合）。`) : chip(`🔔梵音 ${b.gd || 0}/${GD_MAX}`, (b.gd || 0) ? G : W, `梵羅【梵音】：受到攻擊（含閃開）、每次反擊 +1，【入定】（防禦）+2。每層反擊傷害 +${GD_CTR}%、減傷 +${Math.round(GD_GUARD * 100)}%（目前 +${(b.gd || 0) * GD_CTR}%／+${Math.round((b.gd || 0) * GD_GUARD * 100)}%）。滿 ${GD_MAX} 層現出【金剛法相】：${FX_ROUNDS} 回合金身不散、受擊必定反擊、反擊傷害 ×${FX_CTR_MUL}。`));
     if (jinshenOn()) pc.push(chip("🟡金身", G, `金身：減傷 +${Math.round(JINSHEN_RED * 100)}%（目前共 ${Math.round(playerGuard() * 100)}%）、反擊機率 +${JINSHEN_CTR}%（至第 ${b.jinshen} 回合）。`));
@@ -6595,6 +6781,7 @@ function leaveRitual() {
 
 function scheduleBattle(delay) {
     clearTimeout(battleTimer);
+    if (tutBattle(battle)) return;
     battleTimer = setTimeout(() => {
         battleTick();
         if (battle && !battle.done && !battle.awaiting) scheduleBattle();
@@ -6833,7 +7020,7 @@ function setRoundStart(b) {
     if (b.ePoison > 0 && b.enemyHp > 0 && !b.ghostOn && !b.immune) {
         const dmg = Math.max(1, Math.floor(b.enemyHp * 0.15));   // 持續性傷害，不計防禦減傷
         b.enemyHp -= dmg; b.ePoison--;
-        logCombat(`☠️ 【毒化】毒發！【${enemy.name}】損失 ${fmt(dmg)} 點氣血（當前氣血的 15%，計算防禦減傷）。`, "crit");
+        logCombat(`☠️ 【毒化】毒發！【${enemy.name}】損失 ${fmt(dmg)} 點氣血（當前氣血的 15%，不計防禦減傷）。`, "crit");
     }
     return b.enemyHp <= 0;
 }
@@ -6958,7 +7145,7 @@ function fenghuaReflect(b, d) {
 }
 // ===== 血煞【血河】（Beta8.92）：燒掉的氣血匯成血河；滿河化【血河倒懸】，致命時【血遁】=====
 // 血河倒懸，取「血流漂杵」之勢（《尚書・武成》）
-const XH_CAP = 1.0, XH_BURST = 2.5, XH_BURST_COST = 0.5, XD_COST = 0.4, XD_HEAL = 0.3;
+const XH_CAP = 0.7, XH_BURST = 3.0, XH_BURST_COST = 0.35, XD_COST = 0.4, XD_HEAL = 0.3;
 function xhOn() { return player.sectKey === 'xuesha'; }
 const XJ_SHIELD = 1.5, XJ_CAP = 0.8, FH_GUARD = 30;   // 血煞【血甲】：燃燒的氣血 ×1.5 化為護盾（上限最大氣血 80%）；風華血月減傷 30%
 function xhGain(b, amt) {
@@ -7345,7 +7532,10 @@ function autoChoose(b) {
         if (NM === 'houyi' && cw) return 'guard';
         if (NM === 'gonggong' && (b.water || 0) >= 6 && !canJue(b)) return 'guard';
         const next = (100 - (b.eg || 0)) / enemyTempo(b) < 100 / playerTempo();   // 敵人會在我下次行動前出手
-        if (cw && next && est >= player.hp * (NM === 'baoshi' ? 0.9 : 0.6)) return safe();
+        // Beta9.45：護盾、毒液盾也算進承受力；血煞還有【血遁】時不必守（原本只看氣血，護盾門派會守過頭）
+        const eff = player.hp + Math.max(0, b.shield || 0) + Math.max(0, b.vShield || 0);
+        const xdReady = xhOn() && !b.xdUsed && (b.xh || 0) >= getMaxHP() * XD_COST;
+        if (cw && next && !xdReady && est >= eff * 0.8) return safe();
         return autoMp(b);
     }
     if (b.potions > 0 && pct < 0.35 && b.potionRound !== b.round) usePotion(b);
@@ -7490,7 +7680,7 @@ function doAction(b, act) {
     updateHpBar(); renderBattleHud();
 }
 
-const MAX_ROUNDS = 66, DRAW_REWARD = 0.25;   // 回合上限 66；時限到仍未分出勝負＝平手，獲得勝利獎勵（修為、銀兩）的 25%，沒有裝備、物品或神元
+const MAX_ROUNDS = 99, DRAW_REWARD = 0.25;   // 回合上限 99（Beta9.46，原 66）；時限到仍未分出勝負＝平手，獲得勝利獎勵（修為、銀兩）的 25%，沒有裝備、物品或神元
 function endBattle() {
     const b = battle;
     if (!b || b.done) return;
@@ -7695,6 +7885,7 @@ function renderBattleHud() {
     document.getElementById("bh-espd").innerText = `速度倍率 ×${enemyTempo(b).toFixed(2)}`;
     document.getElementById("manual-btn").innerText = b.manual ? "✋ 手動" : "🤖 自動";
     { const sk = document.getElementById("skip-btn"); if (sk) { const ns = noSkip(b); sk.disabled = ns; sk.innerText = ns ? "🚫 不可跳過" : "⏩ 跳過"; } }
+    if (b.awaiting && !tutRun && !b.instant && boOpen && tutState().manual === "pend") setTimeout(() => { if (battle === b && b.awaiting) tutStart("manual"); }, 60);   // 第一次手動出招
     if (b.awaiting) {
         const cw = b.charge && !b.charge.done;
         document.getElementById("bh-charge-text").innerText = "";
@@ -8288,7 +8479,7 @@ function initWorldMap() {
     paintMapHere();
 }
 function paintMapHere() {
-    document.querySelectorAll("#wm .wm-hit").forEach(x => { x.classList.toggle("here", !!player && x.dataset.n === player.loc); x.classList.toggle("sel", x.dataset.n === wmSel && x.dataset.n !== (player && player.loc)); });
+    document.querySelectorAll("#wm .wm-hit").forEach(x => { x.classList.toggle("here", !!player && x.dataset.n === player.loc); x.classList.toggle("elder", !!player && (LOC_DEF[x.dataset.n] || {}).sect === player.sectKey && elderReady()); x.classList.toggle("sel", x.dataset.n === wmSel && x.dataset.n !== (player && player.loc)); });
 }
 function placeOf(n) { return WM_PLACES.find(p => p.n === n) || { n, h: "" }; }
 function locDesc(n) { const d = LOC_DEF[n] || {}; return d.h || placeOf(n).h; }
@@ -8300,9 +8491,11 @@ function locActsText(n) {
 function selectPlace(n) {
     apInit(); wmSel = n; paintMapHere();
     const inf = document.getElementById("wm-info"); if (!inf) return;
+    if ((LOC_DEF[n] || {}).sect === player.sectKey && elderReady()) openElderModal();   // Beta9.46：條件達成，點自己的門派跳出挑戰視窗
     if (n === player.loc) { inf.innerHTML = `<b>📍 ${n}（你在這裡）</b><span>能做的事在下方。</span>`; return; }
     const free = (LOC_DEF[n] || {}).free;
     inf.innerHTML = `<b>${n}</b><span>${locDesc(n)}</span><span style="display:block; margin-top:4px; color:var(--text-main, #ddd);">可以做：${locActsText(n) || "—"}</span>
+        ${(LOC_DEF[n] || {}).sect === player.sectKey && jLv() <= 0 ? `<span style="display:block; margin-top:4px; color:var(--accent-purple);">🔮 鎮派絕學【${sectDB[player.sectKey].juexue}】${elderReady() ? "：可以挑戰長老了！" : "的學習條件"}</span>${elderReady() ? "" : elderReqHtml()}` : ""}
         <button class="btn btn-primary" style="margin-top:6px;" onclick="travelTo('${n}')" ${battle || player.evPending || (!free && player.ap < 1) ? "disabled" : ""}>前往${free ? "（不耗行動點）" : `（消耗 1 行動點，剩 ${player.ap}）`}</button>`;
 }
 function travelTo(n) {
@@ -8329,6 +8522,7 @@ function renderLocPanel() {
     lp.innerHTML = `<div class="loc-card"><div class="loc-h">📍 ${n}${d.free ? "　<span style='font-size:0.72rem; color:var(--text-dim); font-weight:normal;'>城鎮：進出不耗行動點</span>" : ""}</div>
         <div style="font-size:0.78rem; color:var(--text-dim);">${locDesc(n)}</div>
         ${acts ? `<div class="loc-acts">${acts}</div>` : ""}
+        ${d.sect === player.sectKey && jLv() <= 0 ? `<div style="margin-top:8px; padding-top:6px; border-top:1px dashed var(--border-color, #444);"><div style="font-size:0.82rem; color:var(--accent-purple); font-weight:bold;">🔮 鎮派絕學【${sectDB[player.sectKey].juexue}】</div>${elderReady() ? `<button class="btn btn-primary" onclick="openElderModal()">⚔️ 門派挑戰：${esc(ELDER_DEFS[player.sectKey].name)}</button>` : elderReqHtml()}</div>` : ""}
         ${hasBoss ? `<div style="font-size:0.78rem; color:var(--accent-gold); margin-top:8px;">👑 戰意 <b>${player.will}</b>（每場普通戰鬥勝利 +1）</div><div id="loc-boss" style="margin-top:6px;"></div>` : ""}
         <div style="font-size:0.72rem; color:var(--text-dim); margin-top:6px;">在原地繼續戰鬥不耗行動點；點地圖上的其他地名可以查看並前往。</div></div>`;
     if (hasBoss) renderBosses();

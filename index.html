@@ -605,8 +605,17 @@
         #tut-card .tp { flex: 1; font-size: 0.75rem; color: var(--text-dim); }
         #tut-card .ts { background: none; border: 0; color: var(--text-dim); font-size: 0.78rem; text-decoration: underline; padding: 8px 4px; cursor: pointer; }
         @media (prefers-reduced-motion: reduce) { #tut-spot { transition: none; } }
-        #moves-modal, #elder-modal { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; padding: 14px; }
-        #moves-card, #elder-body { width: 100%; max-width: 420px; background: var(--t-141417); border: 1px solid var(--accent-purple); border-radius: 8px; padding: 14px; }
+        .god-open { margin-top: 6px; border-color: #7fb8dd; }
+        .god-h { font-size: 1.1rem; font-weight: bold; color: var(--accent-gold); }
+        .god-msg { font-weight: bold; margin: 6px 0; }
+        .god-st { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; font-size: 0.84rem; margin: 6px 0; }
+        .god-list { display: grid; gap: 6px; margin-top: 10px; font-size: 0.76rem; line-height: 1.5; }
+        .god-it { border-top: 1px solid var(--border-color, #444); padding-top: 5px; overflow-wrap: anywhere; }
+        .god-it b { font-size: 0.9rem; } .god-it .gq { margin-left: 8px; color: var(--text-dim); font-size: 0.7rem; }
+        .god-it.on { outline: 1px solid var(--accent-gold); padding: 5px 6px; border-radius: 4px; }
+        #god-modal, #moves-modal, #elder-modal { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; padding: 14px; }
+        #god-modal#god-modal { padding-bottom: 84px; } #god-body { max-height: calc(100vh - 104px); max-height: calc(100dvh - 104px); overflow-y: auto; }
+        #moves-card, #god-body, #elder-body { width: 100%; max-width: 420px; background: var(--t-141417); border: 1px solid var(--accent-purple); border-radius: 8px; padding: 14px; }
         .move-row { padding: 7px 8px; border-bottom: 1px solid var(--border-color); font-size: 0.88rem; display: flex; justify-content: space-between; gap: 8px; }
         .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
         .grid-4 .btn { padding: 8px 2px; font-size: 0.75rem; }
@@ -949,6 +958,7 @@
         <button class="btn btn-primary" style="margin-top:10px;" onclick="closeChangelog()">關閉</button>
     </div></div>
 
+    <div id="god-modal" onclick="if(event.target===this) closeGodModal()"><div id="god-body"></div></div>
     <div id="elder-modal" onclick="if(event.target===this) closeElderModal()"><div id="elder-body"></div></div>
     <div id="moves-modal" onclick="if(event.target===this) closeMoves()"><div id="moves-card">
         <div id="moves-title" style="color:var(--accent-purple); font-weight:bold; margin-bottom:6px;">-</div>
@@ -1164,7 +1174,7 @@ const BENMING_TXT = {
 function nmAttr(sect, attr) { return player.sectKey === sect ? getEffectiveAttr(attr) : 0; }
 function xuejiMul() { return XUEJI_MUL + talentStat('xueMul') / 100 + nmAttr('xuesha', 'con') * NM_XS_MUL; }
 function xhCap() { return getMaxHP() * (XH_CAP + nmAttr('xuesha', 'con') * NM_XS_CAP); }
-function conDotCut() { return Math.min(CON_DOT_CAP, getEffectiveAttr('con') * CON_DOT); }
+function conDotCut() { return Math.min(CON_DOT_CAP, getEffectiveAttr('con') * CON_DOT) + (godOn('jiuyang') ? 0.30 : 0); }
 
 let player = {
     name: "大俠", gender: "male", sectKey: "shaolin",
@@ -1545,7 +1555,7 @@ const TUT = {
         { el: "#lvup-btn", h: "升級人物", t: isBeta() ? "按這裡提升人物等級，每升一級都有<b>屬性點</b>可以分配。（Beta版升級免費）" : "修為夠了就按這裡升級，每升一級都有<b>屬性點</b>可以分配。" },
         { el: "#nei-box", tab: "tab-skill", h: "武學技能", t: "<b>內功</b>增加氣血，<b>外功</b>增加傷害，都用修為修練。這一頁也能看門派特性、點天賦，以及學習鎮派絕學的條件。" },
         { el: "#attr-panel", tab: "tab-attr", h: "人物配點", t: "升級拿到的屬性點在這裡分配，每項屬性下面都寫了效果。標著<b>★本命</b>的，是你門派最划算的一項。" },
-        { el: "#equip-panel", tab: "tab-equip", h: "人物裝備", t: "武器、身軀、飾品各穿一件，可以<b>強化</b>。打到的裝備會放進下方背包，記得回來換上更好的。" },
+        { el: "#equip-panel", tab: "tab-equip", h: "人物裝備", t: "武器、身軀、飾品各穿一件，可以<b>強化</b>；武器還能用無限江湖掉落的神晶石<b>神化</b>。打到的裝備會放進下方背包，記得回來換上更好的。" },
         { el: "#fab-dock", tab: "tab-battle", h: "底部工具列", t: "<b>快速</b>：略過過程直接看結果。<b>戰鬥紀錄</b>：回頭查看細節。<b>打坐調息</b>：回復 25% 氣血，每 30 秒一次。" },
         { el: "header", h: "存檔與設定", t: "進度會<b>自動存檔</b>。音樂、音效、主題顏色在「設定」裡，想重看這份介紹也在那裡。" },
         { h: "你的第一步", t: `<ol><li>前往<b>隱秘梯田</b>，按「野外遇敵」賺修為和銀兩</li><li>用修為修練內功、外功，再升級人物、分配屬性點</li><li>回<b>落葉鎮</b>買裝備，氣血低了就打坐調息</li><li>人物 <b>${AB_MIN_LV} 級</b>到<b>鏡月湖</b>下潛潛龍淵拿裝備，<b>${BOSS_MIN_LV} 級</b>可以開始挑戰首領</li><li>滿 <b>${JUE_REQ.lv} 級</b>並打完普通難度首領，回門派學絕學</li></ol>`, next: "開始闖蕩" }
@@ -2967,9 +2977,16 @@ function addAttr(k) {
     }
 }
 
-const GAME_VERSION = "Beta9.5", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-25";
+const GAME_VERSION = "Beta9.6", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-25";
 // 版本規則：小改動 → 小數點第二位（4.01、4.02…）；大改動 → 小數點第一位（4.1、4.2…）
 const CHANGELOG = [
+    { v: "Beta9.6", d: "2026-12-25", items: [
+        "新增【武器神化】：在「人物裝備」的武器下方，消耗 3 顆神晶石嘗試神化，成功率 10%；失敗用掉一次機會，10 次用盡後再失敗，武器完全毀損",
+        "神化成功隨機附加一項屬性，共八種：無雙、神速、鐵甲、極限、九陽、九陰、倚天、屠龍；每把武器一項，套裝武器也可以神化",
+        "新物品【神晶石】：無限江湖首領必掉（第 10～50 波 2 顆、60～100 波 3 顆、110 波起 5 顆），精英 12%、一般敵人 4% 機率掉 1 顆；跳關略過的波數不掉",
+        "無限江湖獎勵提高：修為與銀兩改以野外遇敵為基準，越深越多；首領的神元加倍",
+        "神化過的武器自動鎖定，也不會被一鍵拆解"
+    ] },
     { v: "Beta9.5", d: "2026-12-25", items: [
         "新增新手期的無限副本【潛龍淵】：人物 Lv.5 開放，入口在鏡月湖。每 5 層選機緣，每 10 層由龍生九子輪流鎮守，第 100 層為應龍，沒有盡頭；隨時可以「見好就收」離開",
         "潛龍淵第 10、20…100 層首次突破，送紫色或橘色裝備一件與神元；紀錄與無限江湖分開，兩邊同時只能進行一趟",
@@ -3897,7 +3914,7 @@ function gearStat(k) {
         if (it && it.affixes) for (const a of it.affixes) if (a.k === k) t += affixVal(it, a);
     }
     if (ACC_PCT[k]) t += accBasePct(player.accessory, k);
-    return t + setBonusStat(k);
+    return t + setBonusStat(k) + godStat(k);
 }
 function affixText(it) {
     if (!it.affixes || !it.affixes.length) return "";
@@ -4105,6 +4122,89 @@ function rollDrop(enemy, dungeon, tierOverride) {
     addToBag(it);
 }
 
+// ==================== 武器神化（Beta9.6）====================
+// 每次消耗神晶石；失敗扣一次機會，10 次機會用盡後再失敗，武器即毀損。成功後隨機附加一項神化屬性，每把武器一項
+const SJ_MAX = 999, GOD_COST = 3, GOD_RATE = 0.10, GOD_TRIES = 10;
+const GODS = {
+    wushuang: { n: "無雙", ico: "⚔️", c: "#f5b041", q: "國士無雙——《史記・淮陰侯列傳》", st: { crit: 15, critDmg: 80 }, d: "爆擊率 +15%、爆擊傷害 +80%、出手傷害 +25%；每次爆擊疊 1 層【無雙】，每層傷害 +4%（最多 10 層）" },
+    shensu:   { n: "神速", ico: "💨", c: "#7fd6e8", q: "兵貴神速——《三國志・郭嘉傳》", st: { speedPct: 30, extraAct: 35, dodge: 10 }, d: "速度 +30%、閃躲 +10%、出手傷害 +15%；每次行動後 35% 機率再出手一次" },
+    tiejia:   { n: "鐵甲", ico: "🛡️", c: "#b8c4cc", q: "寒光照鐵衣——《木蘭詩》", st: { guard: 12 }, d: "減傷 +12%、出手傷害 +15%；開場獲得最大氣血 30% 的護盾，之後每 4 回合補到至少 20%" },
+    jixian:   { n: "極限", ico: "🔥", c: "#ff7a5c", q: "物極則反——《鶡冠子・環流》", st: {}, d: "氣血越低傷害越高（每損失 10% 氣血，傷害 +6%）；每場一次，受到致命傷害時回復 20% 氣血" },
+    jiuyang:  { n: "九陽", ico: "☀️", c: "#ffb347", q: "至陽之氣，百毒不侵", st: {}, d: "每次命中追加攻擊力 150% 的九陽真火（不計防禦減傷）；每回合回復 3% 最大氣血；受到的持續傷害 -30%" },
+    jiuyin:   { n: "九陰", ico: "🌙", c: "#9fb8ff", q: "天之道，損有餘而補不足——《道德經》", st: { drain: 5 }, d: "吸血 +5%；每次命中疊 1 層【陰寒】（最多 8 層），每層使你的傷害 +6%、敵人造成的傷害 -4%" },
+    yitian:   { n: "倚天", ico: "🗡️", c: "#a8f0e0", q: "長劍耿耿倚天外——宋玉《大言賦》", st: { pierce: 30, jueDmg: 60 }, d: "破甲 +30%、絕學傷害 +60%、出手傷害 +15%" },
+    tulong:   { n: "屠龍", ico: "🐉", c: "#ff5a5a", q: "朱泙漫學屠龍——《莊子・列禦寇》", st: {}, d: "對首領傷害 +55%，對其他敵人傷害 +25%" }
+};
+function godOf(it) { return (it && it.god && GODS[it.god]) || null; }
+function godOn(k) { return !!(player.weapon && player.weapon.god === k); }
+function godStat(k) { const g = godOf(player.weapon); return (g && g.st[k]) || 0; }
+function godLeft(it) { return Math.max(0, GOD_TRIES - (it.godFail || 0)); }
+function crystalDrop(e) {   // 神晶石：首領波必掉，一般敵人 4%，精英 12%
+    if (e.isBoss) return e.wave > 100 ? 5 : e.wave > 50 ? 3 : 2;
+    return Math.random() < (e.elite ? 0.12 : 0.04) ? 1 : 0;
+}
+function godDmg(b, enemy, isCrit) {   // 神化：出手傷害倍率
+    if (!b || !player.weapon || !player.weapon.god) return 1;
+    if (godOn('wushuang')) { const m = 1.25 * (1 + 0.04 * (b.gWu || 0)); if (isCrit) b.gWu = Math.min(10, (b.gWu || 0) + 1); return m; }
+    if (godOn('jixian')) return 1 + 0.06 * Math.floor(Math.max(0, 1 - player.hp / getMaxHP()) * 10 + 1e-9);
+    if (godOn('jiuyin')) { const m = 1 + 0.06 * (b.gYin || 0); b.gYin = Math.min(8, (b.gYin || 0) + 1); return m; }
+    if (godOn('shensu') || godOn('tiejia') || godOn('yitian')) return 1.15;
+    if (godOn('tulong')) return enemy && enemy.isBoss ? 1.55 : 1.25;
+    return 1;
+}
+function godFire(b, enemy) {
+    if (!godOn('jiuyang') || b.enemyHp <= 0 || b.ghostOn || b.immune || b.tyFly) return;
+    const f = Math.max(1, Math.floor(getAtk() * 1.5)); b.enemyHp -= f;
+    logCombat(`☀️ 【神化・九陽】九陽真火隨招而至，額外造成 ${fmt(f)} 點傷害。`, "crit");
+}
+function godRound(b) {   // 我方回合開始
+    if (godOn('tiejia') && (b.round === 1 || b.round % 4 === 1)) {
+        const v = Math.floor(getMaxHP() * (b.round === 1 ? 0.30 : 0.20));
+        if ((b.shield || 0) < v) { b.shield = v; if (!quietLog) logCombat(`🛡️ 【神化・鐵甲】寒鐵護身，護盾 ${fmt(v)}。`, "good"); }
+    }
+    if (godOn('jiuyang') && player.hp > 0 && player.hp < getMaxHP()) { const h = Math.floor(getMaxHP() * 0.03); player.hp = Math.min(getMaxHP(), player.hp + h); if (!quietLog) logCombat(`☀️ 【神化・九陽】真氣流轉，回復 ${fmt(h)} 點氣血。`, "good"); }
+}
+let godArm = false, godMsg = null;
+function openGodModal() { if (battle || !player.weapon) return; godArm = false; godMsg = null; renderGodModal(); document.getElementById("god-modal").style.display = "flex"; }
+function closeGodModal() { document.getElementById("god-modal").style.display = "none"; }
+function renderGodModal() {
+    const it = player.weapon, box = document.getElementById("god-body"); if (!box) return;
+    const g = godOf(it), left = it ? godLeft(it) : 0, sj = player.sj || 0, last = it && !g && left <= 0;
+    const list = Object.keys(GODS).map(k => { const x = GODS[k], on = it && it.god === k; return `<div class="god-it${on ? " on" : ""}"><b style="color:${x.c}">${x.ico} ${x.n}</b><span class="gq">${x.q}</span><div>${x.d}</div></div>`; }).join("");
+    box.innerHTML = `<div class="god-h">💠 武器神化</div>
+        ${it ? `<div style="margin:6px 0 2px;">${itemTitle(it)}</div>` : `<div style="margin:8px 0; color:var(--accent-red);">你手上沒有武器。到商店購買，或從背包裝備一把。</div>`}
+        ${godMsg ? `<div class="god-msg" style="color:${godMsg.c}">${godMsg.t}</div>` : ""}
+        ${!it ? "" : g ? `<div style="font-size:0.82rem;">這把武器已經神化，屬性為【<b style="color:${g.c}">${g.n}</b>】。</div>`
+        : `<div class="god-st"><span>神晶石 <b>${fmt(sj)}</b></span><span>每次消耗 <b>${GOD_COST}</b></span><span>成功率 <b>${Math.round(GOD_RATE * 100)}%</b></span><span>剩餘機會 <b style="color:${left <= 2 ? "var(--accent-red)" : "inherit"}">${left}／${GOD_TRIES}</b></span></div>
+        <div style="font-size:0.76rem; color:${last ? "#ff8a7a" : "var(--text-dim)"};">${last ? "機會已經用盡：這次再失敗，武器會<b>完全毀損</b>，無法復原。" : `失敗會用掉一次機會；${GOD_TRIES} 次用盡後再失敗，武器會完全毀損。隨時可以停手，武器照常使用。`}</div>
+        <button class="btn btn-primary" id="god-go" style="margin-top:8px;" onclick="deifyWeapon()" ${sj < GOD_COST ? "disabled" : ""}>${sj < GOD_COST ? `神晶石不足（${sj}／${GOD_COST}）` : last ? (godArm ? "⚠️ 再按一次：失敗就毀損" : "⚠️ 背水一戰") : "💠 神化"}</button>`}
+        ${isBeta() ? `<button class="btn" style="margin-top:6px;" onclick="player.sj=Math.min(SJ_MAX,(player.sj||0)+30);saveGame();renderGodModal();renderEquip()">神晶石 +30（測試）</button>` : ""}
+        <div class="god-list">${list}</div>
+        <div style="font-size:0.74rem; color:var(--text-dim); margin-top:6px;">神晶石由無限江湖掉落：首領必掉 2～5 顆，精英與一般敵人有機率掉落。</div>
+        <button class="btn" style="margin-top:8px;" onclick="closeGodModal()">返回</button>`;
+}
+function deifyWeapon() {
+    if (battle) return;
+    const it = player.weapon; if (!it || it.god || (player.sj || 0) < GOD_COST) return;
+    const last = godLeft(it) <= 0;
+    if (last && !godArm) { godArm = true; renderGodModal(); return; }
+    godArm = false; player.sj -= GOD_COST;
+    if (Math.random() < GOD_RATE) {
+        it.god = pick(Object.keys(GODS)); it.locked = true; const g = GODS[it.god];
+        godMsg = { c: g.c, t: `神化成功！附加【${g.n}】` };
+        logCombat(`💠 【神化成功】【${it.name}】得天地造化，附加神化屬性【${g.n}】：${g.d}。`, "supreme");
+        celebrate(g.ico, `神化・${g.n}`, `【${esc(it.name)}】<br>${g.q}<br>${g.d}`, "gold");
+    } else if (last) {
+        player.weapon = null; godMsg = { c: "#ff8a7a", t: `神光潰散，【${esc(it.name)}】完全毀損。` };
+        logCombat(`💥 【神化失敗】神光潰散，【${it.name}】承受不住，完全毀損！`, "bad");
+        player.hp = Math.min(player.hp, getMaxHP());
+    } else {
+        it.godFail = (it.godFail || 0) + 1; godMsg = { c: "#ff8a7a", t: `神化失敗，剩餘機會 ${godLeft(it)} 次。` };
+        logCombat(`💠 神化【${it.name}】失敗，剩餘機會 ${godLeft(it)}／${GOD_TRIES}。`, "bad");
+    }
+    updateUI(); renderEquip(); saveGame(); renderGodModal();
+}
+
 // ---------- 強化 ----------
 function enhCost(it) { const n = it.enh + 1; return Math.floor(150 * n * n * (1 + it.lv / 10) * (1 + it.rarity * 0.25)); }
 const ENH_SY = { 6: 50, 7: 75, 8: 100, 9: 150 };   // +6→+7 起，每次強化另耗神元
@@ -4175,7 +4275,7 @@ let dismAllArmed = false, dismAllTimer = null;
 function dismantleAllBag() {
     if (battle) { logCombat("戰鬥中無法進行此操作。", "bad"); return; }
     const btn = document.getElementById("dism-all-btn");
-    const list = player.bag.filter(it => it.rarity === 3 || it.rarity === 4);
+    const list = player.bag.filter(it => (it.rarity === 3 || it.rarity === 4) && !it.god);   // 神化過的武器不會被一鍵拆解
     if (!list.length) { equipMsg("背包裡沒有可拆解的傳說或套裝裝備。", "bad"); return; }
     if (player.sy >= SY_MAX) { equipMsg("神元值已達上限，無法再拆解。", "bad"); return; }
     const total = list.reduce((a, it) => a + dismantleValue(it), 0);
@@ -4263,6 +4363,7 @@ function gearBody(it, withDelta) {
     return `<div class="gear-name">${itemTitle(it)}</div>
         <div class="gear-meta">${statText(it)}　Lv.${it.lv}${withDelta ? "　" + deltaHtml(it) : ""}</div>
         ${aff ? `<div class="gear-aff">${aff}</div>` : ""}
+        ${godOf(it) ? `<div class="gear-aff" style="color:${godOf(it).c};">💠 神化・${godOf(it).n}：${godOf(it).d}</div>` : ""}
         ${it.set && SETS[it.set] ? `<div class="gear-aff" style="color:#4fc47a;">${SETS[it.set].name}套裝（${Object.values(SETS[it.set].pieces).join("、")}）${withDelta ? "" : `｜已穿 ${setCounts()[it.set] || 0}/3`}</div>` : ""}`;
 }
 
@@ -4281,7 +4382,7 @@ function renderEquip() {
             let btn;
             if (it.enh >= ENH_MAX) btn = `<button class="btn gear-sq" disabled>已強化<br>至極限</button>`;
             else btn = `<button class="btn gear-sq" onclick="enhanceItem('${slot}')" ${(player.money < enhCost(it) || player.sy < enhSy(it)) ? "disabled" : ""}>強化<br>+${it.enh + 1}<br>${(enhRate(it) * 100).toFixed(0)}%<br>${fmt(enhCost(it))}兩${enhSy(it) ? `<br><span style="color:var(--accent-purple)">${enhSy(it)}神元</span>` : ""}</button>`;
-            div.innerHTML = `<div class="gear-row"><div class="gear-main"><div class="gear-meta">${SLOT_INFO[slot].icon} ${SLOT_INFO[slot].label}</div>${gearBody(it, false)}</div>${btn}</div>`;
+            div.innerHTML = `<div class="gear-row"><div class="gear-main"><div class="gear-meta">${SLOT_INFO[slot].icon} ${SLOT_INFO[slot].label}</div>${gearBody(it, false)}</div>${btn}</div>${slot === "weapon" ? `<button class="btn god-open" onclick="openGodModal()">💠 ${godOf(it) ? "查看神化屬性" : `武器神化（神晶石 ${fmt(player.sj || 0)}${it.godFail ? `，剩 ${godLeft(it)} 次機會` : ""}）`}</button>` : ""}`;
         }
         panel.appendChild(div);
     }
@@ -4797,6 +4898,7 @@ function upgradeSetItem(it) {   // 舊版套裝自動換成 Beta9.00 新數值�
     }
     if (!it || !it.set || !SETS[it.set]) return it;
     const n = makeSetPiece(it.set, it.slot, it.lv || 50, it.tier || 0);
+    if (it.god) n.god = it.god; if (it.godFail) n.godFail = it.godFail;
     n.id = it.id; n.enh = it.enh || 0; n.pity = it.pity || 0; if (it.locked !== undefined) n.locked = it.locked;
     return n;
 }
@@ -5427,23 +5529,22 @@ function endlessHit(b, d, special) {   // special：借力等特殊傷害，不�
     if (d > 0 && hasRelic('yanwang') && b.enemyHp - d > 0 && b.enemyHp - d < b.enemy.maxHp * (b.enemy.isBoss ? 0.04 : 0.08)) { d = b.enemyHp; logCombat(`📜 【閻王帖】閻王要你三更死，誰敢留人到五更！【${b.enemy.name}】當場斃命。`, "supreme"); }
     return d;
 }
-function endlessReward(w, boss) {
-    const L = player.level, m = 1 + w * 0.08;
-    return { exp: Math.floor((40 * Math.pow(1.12, L) + L * 25) * m * (boss ? 4 : 1)), money: Math.floor((25 * Math.pow(1.1, L) + L * 12) * m * (boss ? 4 : 1)),
-             sy: boss ? 10 + 5 * Math.floor((w / 10 - 1) / 5) : 0 };
+function endlessReward(w, boss) {   // Beta9.6：改以野外遇敵為基準（第 1 波就不比野外少），越深越多
+    const L = player.level, m = (1 + w * 0.03) * (boss ? 4 : 1);
+    return { exp: Math.floor(fieldExp(L) * m), money: Math.floor(fieldMoney(L) * m), sy: boss ? 20 + 10 * Math.floor((w / 10 - 1) / 5) : 0 };
 }
 function endlessSettle(msg) {
     const R = endlessRec(), run = R.run; if (!run) return;
     const T = run.ab ? abRec() : R, N = run.ab ? "潛龍淵" : "無限江湖", U = run.ab ? "層" : "波";
     const best = run.cleared > T.best; if (best) T.best = run.cleared;
     logCombat(msg, "bad");
-    logCombat(`🏁 【${N}】結算：共突破 ${run.cleared} ${U}，修為 +${fmt(run.exp)}、金錢 +${fmt(run.money)} 兩、神元 +${run.sy}${best ? "　✨ 新紀錄！" : `（最佳 ${T.best} ${U}）`}`, "supreme");
+    logCombat(`🏁 【${N}】結算：共突破 ${run.cleared} ${U}，修為 +${fmt(run.exp)}、金錢 +${fmt(run.money)} 兩、神元 +${run.sy}${run.sj ? `、神晶石 +${run.sj}` : ""}${best ? "　✨ 新紀錄！" : `（最佳 ${T.best} ${U}）`}`, "supreme");
     const bl = Object.entries(run.buffs || {}); if (bl.length) logCombat(`🎴 本局增益：${bl.map(([id, n]) => `${RB[id].n}${n > 1 ? `×${n}` : ""}`).join("、")}`, "event");
     if (FATES[run.fate]) logCombat(`🔮 本局命格：【${FATES[run.fate].n}】`, "event");
     if ((run.relics || []).length) logCombat(`🏺 本局秘寶：${run.relics.map(id => RELICS[id].n).join("、")}`, "event");
     const evo = Object.keys(run.buffs || {}).filter(id => RB_EVO[id] && run.buffs[id] >= rbMax(id)); if (evo.length) logCombat(`⭐ 已進化：${evo.map(id => RB_EVO[id].n).join("、")}`, "event");
     const bd = activeBonds(run); if (bd.length) logCombat(`🔗 觸發羈絆：${bd.map(x => x.label).join("、")}`, "event");
-    if (best && run.cleared >= 10) celebrate(run.ab ? "🐉" : "🏔️", `${N}新紀錄！`, `你一路殺到第 ${run.cleared} ${U}！<br>修為 +${fmt(run.exp)}、神元 +${run.sy}`, "gold");
+    if (best && run.cleared >= 10) celebrate(run.ab ? "🐉" : "🏔️", `${N}新紀錄！`, `你一路殺到第 ${run.cleared} ${U}！<br>修為 +${fmt(run.exp)}、神元 +${run.sy}${run.sj ? `、神晶石 +${run.sj}` : ""}`, "gold");
     showToast(`${N}：突破 ${run.cleared} ${U}${best ? "（新紀錄）" : ""}`);
     R.run = null;
 }
@@ -5455,8 +5556,10 @@ function endlessResult(b, enemy, draw) {
         run.kills = (run.kills || 0) + 1;
         player.exp += rw.exp; player.money += rw.money; run.exp += rw.exp; run.money += rw.money;
         if (rw.sy) { player.sy = Math.min(SY_MAX, (player.sy || 0) + rw.sy); run.sy += rw.sy; }
+        const sj = run.ab ? 0 : crystalDrop(enemy);
+        if (sj) { player.sj = Math.min(SJ_MAX, (player.sj || 0) + sj); run.sj = (run.sj || 0) + sj; }
         run.cleared = enemy.wave;
-        logCombat(`🏆 第 ${enemy.wave} ${U}突破！修為 +${fmt(rw.exp)}、金錢 +${fmt(rw.money)} 兩${rw.sy ? `、神元 +${rw.sy}` : ""}。`, "supreme");
+        logCombat(`🏆 第 ${enemy.wave} ${U}突破！修為 +${fmt(rw.exp)}、金錢 +${fmt(rw.money)} 兩${rw.sy ? `、神元 +${rw.sy}` : ""}${sj ? `、💠 神晶石 +${sj}` : ""}。`, "supreme");
         if (enemy.isBoss) {
             logCombat(`🗣️ 【${enemy.name}】：「${enemy.bdef.defeat}」`, "event");
             if (run.ab) abFirst(enemy.wave);
@@ -6215,8 +6318,8 @@ function renderEndlessCard() {
     const bossList = ENDLESS_BOSSES.map((x, i) => `第 ${(i + 1) * 10} 波【${x.name}】${x.mechTip}`).join("<br>") + "<br>" + Object.keys(ENDLESS_NEW).map(w => `第 ${w} 波【${ENDLESS_NEW[w].name}】${ENDLESS_NEW[w].mechTip}`).join("<br>");
     return `<div class="gear-card" style="border-color:#7fb8dd;">
         <div class="gear-name">🏔️ 無限江湖　<span class="gear-meta">戰死方休・越後越難</span></div>
-        <div class="gear-meta">一路連戰直到倒下：每波一名野外敵人，每 10 波一位無限首領，越往後越強；第 60–80 波是異界首領，第 110–200 波是上古神魔；第 90–100 波為終局關卡，第 101 波起進入【苦難】。每突破一波回復 20% 氣血，氣血會一路帶下去；每場戰鬥只有 1 顆金創藥、1 顆調息丸。每突破 5 波可選一張【機緣】增益，同類增益集滿觸發【羈絆】；途中可能遇到【奇遇】與【精英】。每次踏入先抽【命格】三選一；擊敗首領可得【秘寶】；增益疊滿 5 層會【進化】。</div>
-        <div class="gear-meta" style="margin-top:4px;">最佳紀錄：第 ${R.best} 波｜挑戰 ${R.runs} 次${run ? `｜<span style="color:#e07a6a;">進行中：第 ${run.wave} 波</span>` : ""}</div>
+        <div class="gear-meta">一路連戰直到倒下：每波一名野外敵人，每 10 波一位無限首領，越往後越強；第 60–80 波是異界首領，第 110–200 波是上古神魔；第 90–100 波為終局關卡，第 101 波起進入【苦難】。每突破一波回復 20% 氣血，氣血會一路帶下去；每場戰鬥只有 1 顆金創藥、1 顆調息丸。每突破 5 波可選一張【機緣】增益，同類增益集滿觸發【羈絆】；首領必定掉落【神晶石】，可用來神化武器；途中可能遇到【奇遇】與【精英】。每次踏入先抽【命格】三選一；擊敗首領可得【秘寶】；增益疊滿 5 層會【進化】。</div>
+        <div class="gear-meta" style="margin-top:4px;">最佳紀錄：第 ${R.best} 波｜挑戰 ${R.runs} 次｜💠 神晶石 ${fmt(player.sj || 0)}${run ? `｜<span style="color:#e07a6a;">進行中：第 ${run.wave} 波</span>` : ""}</div>
         ${!run && R.lastDeath ? `<div class="gear-meta" style="margin-top:3px; color:#e07a6a; overflow-wrap:anywhere;">☠️ 上次倒在第 ${R.lastDeath.wave} 波：${R.lastDeath.txt}</div>` : ""}
         ${abNow ? `<button class="btn" style="margin-top:6px;" disabled>先結束進行中的潛龍淵（鏡月湖）</button>` : !run && endlessLocked() ? `<button class="btn" style="margin-top:6px;" disabled>🔒 人物 Lv.${ENDLESS_MIN_LV} 開放（目前 Lv.${player.level}）</button>` : !run && endlessSkipStart(R.best) > 1 ? `<button class="btn btn-primary" style="margin-top:6px;" onclick="startEndless(false, true)" ${battle ? "disabled" : ""}>⏩ 從第 ${endlessSkipStart(R.best)} 波開始</button>
         <div class="gear-meta" style="margin-top:3px; color:#e8b04a;">⚠️ 略過第 1–${endlessSkipStart(R.best) - 1} 波：沿途的增益、奇遇、秘寶照樣讓你選，但這些波數<b>不給修為、金錢與神元</b>。</div>
@@ -6467,6 +6570,8 @@ function renderChips() {
     const chip = (t, c, d) => `<span class="chip" data-d="${esc2(d || "")}" style="color:${c}; border-color:${c};">${t}</span>`;
     const ec = [], pc = [], nx = [];
     const r = b.round;
+    const gd0 = godOf(player.weapon);
+    if (gd0) { const ex = { wushuang: ` ${b.gWu || 0}/10`, jiuyin: ` ${b.gYin || 0}/8`, jixian: b.gJi ? "（已救命）" : "" }[player.weapon.god] || ""; pc.push(chip(`${gd0.ico}神化・${gd0.n}${ex}`, gd0.c, `神化【${gd0.n}】：${gd0.d}。`)); }
     if (b.shiUntil >= r && setOn("xixing")) ec.push(chip("🌑蝕星", "#8e7cc3", `蝕星：敵方被星辰之力侵蝕，你的攻擊力 ×1.2、爆擊率 +20%、爆擊傷害 +100%（至第 ${b.shiUntil} 回合）。`));
     if (b.enemy.elite) eliteCombos(b.enemy).forEach(c => ec.push(chip(`⚡${c.n}`, "#ff9f43", `組合技【${c.n}】：${c.d}`)));
     if (b.enemy.elite) { const K = ELITE_RANK[b.enemy.xt.length + 1]; ec.push(chip(`⭐${K.n}`, K.c, `${K.n}：同時帶有 ${[b.enemy.type, ...b.enemy.xt].map(t => ENEMY_TYPES[t].label).join("、")} 的特性；氣血 ×${K.hp}、攻擊 ×${K.atk}。擊敗後保證一次機緣（至少一張稀有）。`)); }
@@ -7366,6 +7471,7 @@ function drunkConfuse(b) {
 // 血煞進階內功【燃血】：每次造成傷害 50% 機率追加火焰（攻擊力 4%×級），並使敵人灼傷兩回合（每回合為火焰傷害的 5%）
 const BURN_P = 0.50, BURN_PER = 0.04, BURN_DOT = 0.05;
 function xueBurn(b, enemy) {
+    godFire(b, enemy);
     if (player.sectKey !== 'xuesha' || brkLv() <= 0 || b.enemyHp <= 0 || Math.random() >= BURN_P) return;
     const fire = Math.max(1, Math.floor(getAtk() * BURN_PER * brkLv() * (1 + eb('fire') / 100)));
     b.enemyHp -= fire;
@@ -7592,6 +7698,7 @@ function playerTurn(b) {
         b.ghostOn = on;
     }
     if (bombArmed(b) && b.eg >= 50 && !b.fuseWarn) { b.fuseWarn = true; logCombat(`🧨 【${enemy.name}】身上的引信嘶嘶作響，快燒到底了！（下次出手將自爆，可防禦減半）`, "bad"); }
+    godRound(b);
     // 無限增益：吐納回內力、毒蒺藜
     if (eb('mpr') > 0 && b.mp < getMaxMP()) b.mp = Math.min(getMaxMP(), b.mp + Math.floor(getMaxMP() * eb('mpr') / 100));
     if (hasRelic('hunyuan') && b.round > 1 && b.round % 3 === 1) { addRage(b, 20); if (!quietLog) logCombat(`🔮 【混元珠】珠光流轉，怒氣 +20。`, "good"); }
@@ -7877,6 +7984,11 @@ function endBattle() {
     if (player.hp <= 0 && b.enemyHp > 0 && xueSaveOn() && !b.xueSaved) {
         b.xueSaved = true; player.hp = Math.floor(getMaxHP() * 0.3);
         logCombat(`🩸 【不滅血身】血海修羅浴血不倒！你從死亡邊緣站起，回復 ${fmt(player.hp)} 點氣血（每場一次）。`, "supreme");
+        updateHpBar(); return;
+    }
+    if (player.hp <= 0 && b.enemyHp > 0 && godOn('jixian') && !b.gJi) {
+        b.gJi = true; player.hp = Math.floor(getMaxHP() * 0.2);
+        logCombat(`🔥 【神化・極限】物極則反！你在絕境中重燃戰意，回復 ${fmt(player.hp)} 點氣血（每場一次）。`, "supreme");
         updateHpBar(); return;
     }
     if (player.hp <= 0 && b.enemyHp > 0 && rb('tiegu') && !b.ironSaved) {
@@ -8195,6 +8307,7 @@ function executePlayerTurn(enemy, opts) {
         battle.shiUntil = battle.round + 2;
     }
     if (isCrit) damage *= (getCritMul() + (nixin ? 1.0 : 0) + (px ? getEffectiveAttr('fortune') * XX_FORT_CDMG : 0)) * (tang ? 1.1 + talentStat('tangDmg') / 100 : 1);
+    damage *= godDmg(battle, enemy, isCrit);
     if (anshiBonus() > 0) damage *= 1 + anshiBonus();   // 唐門【暗室無光】
     if (battle && isCrit && tQishaOn()) {   // 唐門【七殺】
         const L = battle.qisha || 0; damage *= 1 + QISHA_STEP * L; battle.qisha = L + 1;
@@ -8360,6 +8473,7 @@ function deathReport(b) {
 }
 const XW_GUARD = 0.02, XW_MAX = 10, XW_BITE = 8, XW_TH = 0.25;
 function absorbShield(b, d) {
+    if (b && d > 0 && b.gYin > 0) d = Math.max(1, Math.floor(d * (1 - 0.04 * b.gYin)));   // 神化【九陰】
     if (b && d > 0 && setOn2("xuanwu")) {   // 玄武【龜息】：超過最大氣血 25% 的部分 -50%
         const th = Math.floor(getMaxHP() * XW_TH);
         if (d > th) { const cut = Math.floor((d - th) * 0.5); d -= cut; logCombat(`🐢 【龜息】龜甲卸去重擊，少受 ${fmt(cut)} 點傷害。`, "crit"); }

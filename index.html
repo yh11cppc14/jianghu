@@ -605,6 +605,11 @@
         #tut-card .tp { flex: 1; font-size: 0.75rem; color: var(--text-dim); }
         #tut-card .ts { background: none; border: 0; color: var(--text-dim); font-size: 0.78rem; text-decoration: underline; padding: 8px 4px; cursor: pointer; }
         @media (prefers-reduced-motion: reduce) { #tut-spot { transition: none; } }
+        .god-mark { display: inline-block; margin-right: 5px; font-family: 'Noto Serif TC', serif; font-weight: 900; font-size: 1.3em; line-height: 1; color: var(--gc, #ffd76a); text-shadow: 0 0 4px var(--gc, #ffd76a), 0 0 12px var(--gc, #ffd76a); animation: godPulse 2.2s ease-in-out infinite; }
+        @supports ((-webkit-background-clip: text) or (background-clip: text)) { .god-mark { background: linear-gradient(110deg, var(--gc) 0 35%, #fff 50%, var(--gc) 65% 100%) 0 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-shadow: none; filter: drop-shadow(0 0 4px var(--gc)); } }
+        @keyframes godPulse { 0% { background-position: 100% 0; transform: scale(1); } 50% { transform: scale(1.12); filter: drop-shadow(0 0 8px var(--gc)); } 100% { background-position: 0 0; transform: scale(1); } }
+        @media (prefers-reduced-motion: reduce) { .god-mark { animation: none; } }
+        .god-need { margin: 8px 0; padding: 8px 10px; border: 1px dashed var(--border-color, #555); border-radius: 4px; font-size: 0.84rem; line-height: 1.7; }
         .god-open { margin-top: 6px; border-color: #7fb8dd; }
         .god-h { font-size: 1.1rem; font-weight: bold; color: var(--accent-gold); }
         .god-msg { font-weight: bold; margin: 6px 0; }
@@ -1555,7 +1560,7 @@ const TUT = {
         { el: "#lvup-btn", h: "升級人物", t: isBeta() ? "按這裡提升人物等級，每升一級都有<b>屬性點</b>可以分配。（Beta版升級免費）" : "修為夠了就按這裡升級，每升一級都有<b>屬性點</b>可以分配。" },
         { el: "#nei-box", tab: "tab-skill", h: "武學技能", t: "<b>內功</b>增加氣血，<b>外功</b>增加傷害，都用修為修練。這一頁也能看門派特性、點天賦，以及學習鎮派絕學的條件。" },
         { el: "#attr-panel", tab: "tab-attr", h: "人物配點", t: "升級拿到的屬性點在這裡分配，每項屬性下面都寫了效果。標著<b>★本命</b>的，是你門派最划算的一項。" },
-        { el: "#equip-panel", tab: "tab-equip", h: "人物裝備", t: "武器、身軀、飾品各穿一件，可以<b>強化</b>；武器還能用無限江湖掉落的神晶石<b>神化</b>。打到的裝備會放進下方背包，記得回來換上更好的。" },
+        { el: "#equip-panel", tab: "tab-equip", h: "人物裝備", t: "武器、身軀、飾品各穿一件，可以<b>強化</b>；+10 的傳說武器還能用無限江湖掉落的神晶石<b>神化</b>。打到的裝備會放進下方背包，記得回來換上更好的。" },
         { el: "#fab-dock", tab: "tab-battle", h: "底部工具列", t: "<b>快速</b>：略過過程直接看結果。<b>戰鬥紀錄</b>：回頭查看細節。<b>打坐調息</b>：回復 25% 氣血，每 30 秒一次。" },
         { el: "header", h: "存檔與設定", t: "進度會<b>自動存檔</b>。音樂、音效、主題顏色在「設定」裡，想重看這份介紹也在那裡。" },
         { h: "你的第一步", t: `<ol><li>前往<b>隱秘梯田</b>，按「野外遇敵」賺修為和銀兩</li><li>用修為修練內功、外功，再升級人物、分配屬性點</li><li>回<b>落葉鎮</b>買裝備，氣血低了就打坐調息</li><li>人物 <b>${AB_MIN_LV} 級</b>到<b>鏡月湖</b>下潛潛龍淵拿裝備，<b>${BOSS_MIN_LV} 級</b>可以開始挑戰首領</li><li>滿 <b>${JUE_REQ.lv} 級</b>並打完普通難度首領，回門派學絕學</li></ol>`, next: "開始闖蕩" }
@@ -2793,7 +2798,7 @@ function updateUI() {
     document.getElementById("hp-bar").style.width = `${hpPercent}%`;
     paintHp();
 
-    document.getElementById("disp-weapon").innerText = player.weapon ? `${player.weapon.name}${player.weapon.enh > 0 ? ' +' + player.weapon.enh : ''} (攻擊 +${fmt(weaponAtkVal(player.weapon))}${isSpecWeapon(player.weapon) ? "・專精 ×" + WEAPON_SPEC_MUL : ""})` : "無 (攻擊 +0)";
+    document.getElementById("disp-weapon").innerHTML = player.weapon ? `${godMark(player.weapon)}${esc(player.weapon.name)}${player.weapon.enh > 0 ? ' +' + player.weapon.enh : ''} (攻擊 +${fmt(weaponAtkVal(player.weapon))}${isSpecWeapon(player.weapon) ? "・專精 ×" + WEAPON_SPEC_MUL : ""})` : "無 (攻擊 +0)";
 
     let sect = sectDB[player.sectKey];
     document.getElementById("neigong-name").innerText = sect.neigong;
@@ -2977,9 +2982,10 @@ function addAttr(k) {
     }
 }
 
-const GAME_VERSION = "Beta9.61", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-25";
+const GAME_VERSION = "Beta9.62", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-25";
 // 版本規則：小改動 → 小數點第二位（4.01、4.02…）；大改動 → 小數點第一位（4.1、4.2…）
 const CHANGELOG = [
+    { v: "Beta9.62", d: "2026-12-25", items: ["武器神化改為只限強化到 +10 的傳說（橘色）武器；先前已經神化的武器保留屬性","神化成功的武器，名稱前方會多一個發光的「神」字，顏色依神化屬性而定"] },
     { v: "Beta9.61", d: "2026-12-25", items: ["武器神化每次另外花費銀兩，依武器等級計算（Lv.50 武器每次 500 萬兩，等級越低越便宜）；成功率、神晶石與機會次數不變"] },
     { v: "Beta9.6", d: "2026-12-25", items: [
         "新增【武器神化】：在「人物裝備」的武器下方，消耗 3 顆神晶石嘗試神化，成功率 10%；失敗用掉一次機會，10 次用盡後再失敗，武器完全毀損",
@@ -3921,9 +3927,10 @@ function affixText(it) {
     if (!it.affixes || !it.affixes.length) return "";
     return it.affixes.map(a => `${AFFIX_DEFS[a.k].label} +${affixVal(it, a)}${AFFIX_DEFS[a.k].unit}`).join("｜");
 }
+function godMark(it) { const g = godOf(it); return g ? `<span class="god-mark" style="--gc:${g.c}" title="神化・${g.n}">神</span>` : ""; }   // 神化武器名稱前的特效字
 function itemTitle(it) {
-    if (it.tier) return `<span class="gfx gfx-t${it.tier}"><span class="gt">${esc(it.name)}${it.enh > 0 ? " +" + it.enh : ""}</span></span> <span class="rar-${it.rarity}" style="font-size:0.72rem;">[${RARITY[it.rarity].name}·${SET_TIER_NAME[it.tier]}]</span>`;
-    return `<span class="rar-${it.rarity}">${esc(it.name)}${it.enh > 0 ? " +" + it.enh : ""}</span> <span class="rar-${it.rarity}" style="font-size:0.72rem;">[${RARITY[it.rarity].name}${it.tier ? "·" + SET_TIER_NAME[it.tier] : ""}]</span>`;
+    if (it.tier) return `${godMark(it)}<span class="gfx gfx-t${it.tier}"><span class="gt">${esc(it.name)}${it.enh > 0 ? " +" + it.enh : ""}</span></span> <span class="rar-${it.rarity}" style="font-size:0.72rem;">[${RARITY[it.rarity].name}·${SET_TIER_NAME[it.tier]}]</span>`;
+    return `${godMark(it)}<span class="rar-${it.rarity}">${esc(it.name)}${it.enh > 0 ? " +" + it.enh : ""}</span> <span class="rar-${it.rarity}" style="font-size:0.72rem;">[${RARITY[it.rarity].name}${it.tier ? "·" + SET_TIER_NAME[it.tier] : ""}]</span>`;
 }
 
 // 掉落與商店共用的稀有度判定：定性越高越容易出好東西
@@ -4140,6 +4147,7 @@ const GODS = {
 function godOf(it) { return (it && it.god && GODS[it.god]) || null; }
 function godOn(k) { return !!(player.weapon && player.weapon.god === k); }
 function godStat(k) { const g = godOf(player.weapon); return (g && g.st[k]) || 0; }
+function godAble(it) { return !!it && it.slot === "weapon" && it.rarity === 3 && (it.enh || 0) >= 10; }   // Beta9.62：只有 +10 的傳說（橘色）武器能神化
 function godLeft(it) { return Math.max(0, GOD_TRIES - (it.godFail || 0)); }
 function crystalDrop(e) {   // 神晶石：首領波必掉，一般敵人 4%，精英 12%
     if (e.isBoss) return e.wave > 100 ? 5 : e.wave > 50 ? 3 : 2;
@@ -4177,6 +4185,7 @@ function renderGodModal() {
         ${it ? `<div style="margin:6px 0 2px;">${itemTitle(it)}</div>` : `<div style="margin:8px 0; color:var(--accent-red);">你手上沒有武器。到商店購買，或從背包裝備一把。</div>`}
         ${godMsg ? `<div class="god-msg" style="color:${godMsg.c}">${godMsg.t}</div>` : ""}
         ${!it ? "" : g ? `<div style="font-size:0.82rem;">這把武器已經神化，屬性為【<b style="color:${g.c}">${g.n}</b>】。</div>`
+        : !godAble(it) ? `<div class="god-need">只有<b class="rar-3">傳說（橘色）</b>武器強化到 <b>+10</b> 才能神化。<br>${it.rarity === 3 ? "✅" : "❌"} 品質：${RARITY[it.rarity].name}　${(it.enh || 0) >= 10 ? "✅" : "❌"} 強化：+${it.enh || 0}</div>`
         : `<div class="god-st"><span>神晶石 <b style="color:${sj < GOD_COST ? "var(--accent-red)" : "inherit"}">${fmt(sj)}</b>／每次 ${GOD_COST}</span><span>每次銀兩 <b style="color:${poor ? "var(--accent-red)" : "inherit"}">${fmt(cost)}</b></span><span>成功率 <b>${Math.round(GOD_RATE * 100)}%</b></span><span>剩餘機會 <b style="color:${left <= 2 ? "var(--accent-red)" : "inherit"}">${left}／${GOD_TRIES}</b></span></div>
         <div style="font-size:0.76rem; color:${last ? "#ff8a7a" : "var(--text-dim)"};">${last ? "機會已經用盡：這次再失敗，武器會<b>完全毀損</b>，無法復原。" : `失敗會用掉一次機會；${GOD_TRIES} 次用盡後再失敗，武器會完全毀損。隨時可以停手，武器照常使用。`}</div>
         <button class="btn btn-primary" id="god-go" style="margin-top:8px;" onclick="deifyWeapon()" ${sj < GOD_COST || poor ? "disabled" : ""}>${sj < GOD_COST ? `神晶石不足（${sj}／${GOD_COST}）` : poor ? `銀兩不足（需要 ${fmt(cost)} 兩）` : last ? (godArm ? "⚠️ 再按一次：失敗就毀損" : "⚠️ 背水一戰") : "💠 神化"}</button>`}
@@ -4187,7 +4196,7 @@ function renderGodModal() {
 }
 function deifyWeapon() {
     if (battle) return;
-    const it = player.weapon; if (!it || it.god || (player.sj || 0) < GOD_COST || player.money < godMoney(it)) return;
+    const it = player.weapon; if (!it || it.god || !godAble(it) || (player.sj || 0) < GOD_COST || player.money < godMoney(it)) return;
     const last = godLeft(it) <= 0;
     if (last && !godArm) { godArm = true; renderGodModal(); return; }
     godArm = false; player.sj -= GOD_COST; player.money -= godMoney(it);
@@ -4195,7 +4204,7 @@ function deifyWeapon() {
         it.god = pick(Object.keys(GODS)); it.locked = true; const g = GODS[it.god];
         godMsg = { c: g.c, t: `神化成功！附加【${g.n}】` };
         logCombat(`💠 【神化成功】【${it.name}】得天地造化，附加神化屬性【${g.n}】：${g.d}。`, "supreme");
-        celebrate(g.ico, `神化・${g.n}`, `【${esc(it.name)}】<br>${g.q}<br>${g.d}`, "gold");
+        celebrate(g.ico, `神化・${g.n}`, `${godMark(it)}${esc(it.name)}<br>${g.q}<br>${g.d}`, "gold");
     } else if (last) {
         player.weapon = null; godMsg = { c: "#ff8a7a", t: `神光潰散，【${esc(it.name)}】完全毀損。` };
         logCombat(`💥 【神化失敗】神光潰散，【${it.name}】承受不住，完全毀損！`, "bad");
@@ -4384,7 +4393,7 @@ function renderEquip() {
             let btn;
             if (it.enh >= ENH_MAX) btn = `<button class="btn gear-sq" disabled>已強化<br>至極限</button>`;
             else btn = `<button class="btn gear-sq" onclick="enhanceItem('${slot}')" ${(player.money < enhCost(it) || player.sy < enhSy(it)) ? "disabled" : ""}>強化<br>+${it.enh + 1}<br>${(enhRate(it) * 100).toFixed(0)}%<br>${fmt(enhCost(it))}兩${enhSy(it) ? `<br><span style="color:var(--accent-purple)">${enhSy(it)}神元</span>` : ""}</button>`;
-            div.innerHTML = `<div class="gear-row"><div class="gear-main"><div class="gear-meta">${SLOT_INFO[slot].icon} ${SLOT_INFO[slot].label}</div>${gearBody(it, false)}</div>${btn}</div>${slot === "weapon" ? `<button class="btn god-open" onclick="openGodModal()">💠 ${godOf(it) ? "查看神化屬性" : `武器神化（神晶石 ${fmt(player.sj || 0)}${it.godFail ? `，剩 ${godLeft(it)} 次機會` : ""}）`}</button>` : ""}`;
+            div.innerHTML = `<div class="gear-row"><div class="gear-main"><div class="gear-meta">${SLOT_INFO[slot].icon} ${SLOT_INFO[slot].label}</div>${gearBody(it, false)}</div>${btn}</div>${slot === "weapon" ? `<button class="btn god-open" onclick="openGodModal()">💠 ${godOf(it) ? "查看神化屬性" : !godAble(it) ? "武器神化（需 +10 傳說武器）" : `武器神化（神晶石 ${fmt(player.sj || 0)}${it.godFail ? `，剩 ${godLeft(it)} 次機會` : ""}）`}</button>` : ""}`;
         }
         panel.appendChild(div);
     }

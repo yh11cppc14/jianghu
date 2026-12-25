@@ -1130,7 +1130,7 @@ const sectDB = {
     shaolin: { name: "梵羅", style: "防禦為主，反擊為輔", traitName: "金身・梵音", traitDesc: "常駐減傷 10%。受到攻擊時 50% 機率觸發【金身】（減傷 +30%、反擊機率 +80%，兩回合）；防禦即【入定】，必定進入金身、防禦減傷 65%。受擊與反擊累積【梵音】，滿 10 層現出【金剛法相】：3 回合受擊必定反擊、反擊傷害 ×2。", neigong: "梵羅心法", wugong: "梵羅掌法", juexue: "萬佛朝宗", moves: ["第一式：我佛慈悲", "第二式：無相菩提", "第三式：苦海無涯", "第四式：金剛怒目", "第五式：五蘊皆空"] },
     gaibang: { name: "碧林", style: "閃躲為主，吸血為輔", traitName: "席地・險勢", traitDesc: "常駐閃躲率 +12%；閃躲成功時回復最大氣血 9% 並累積【險勢】，每層出招傷害 +6%，滿 5 層下一招化為【反撲】（傷害大增）；閃避蓄力招成功率上限 80%（其他門派 75%）。", neigong: "混天功", wugong: "夜叉棍法", juexue: "打狗棒法", moves: ["第一式：惡狗攔路", "第二式：棒打雙犬", "第三式：狗急跳牆", "第四式：斜打狗背", "第五式：天下無狗"] },
     tangmen: { name: "唐門", style: "爆擊為主，護盾為輔", traitName: "冥念・含沙射影", traitDesc: "每次攻擊有 50% 機率，將當前氣血的 1.5 倍轉化為護盾（不疊加，取較高者）。護盾優先承受所有的傷害。有護盾在身上時，爆擊率 +10%。出招時暗器隨發【含沙射影】，護盾越厚暗器越多（不會引發敵人反擊）；防禦時開【千機匣】，必定凝聚護盾。", neigong: "唐門心法", wugong: "攝魂陣", juexue: "七步滅殺", moves: ["第一式：步步為營", "第二式：疾步斷魂", "第三式：幻步絕影", "第四式：跺步幽迴", "第五式：七步七殺"] },
-    xuesha:  { name: "血煞", style: "攻擊為主，氣血為輔", traitName: "血祭・血河", traitDesc: "行動條滿時，有 40% 機率燃燒當前氣血 3%，該回合的傷害 ×1.8。燃燒的氣血匯成【血河】：滿河時化為【血河倒懸】重擊，致命時以【血遁】保命；燃燒的氣血同時凝成【血甲】護盾。", neigong: "血煉心法", wugong: "煞血鞭法", juexue: "血煞魔鞭", moves: ["第一式：陰魂纏骨", "第二式：赤鞭嗜魂", "第三式：鬼哭勾魂", "第四式：血海無涯", "第五式：血煞歸元"] },
+    xuesha:  { name: "血煞", style: "攻擊為主，氣血為輔", traitName: "血祭・血河", traitDesc: "行動條滿時，有 40% 機率燃燒當前氣血 3%，該回合的傷害 ×1.8。燃燒的氣血匯成【血河】：滿河時化為【血河倒懸】重擊，致命時以【血遁】保命；燃燒的氣血同時凝成【血甲】護盾。學會絕學前另有【血氣方剛】：受到的傷害有 35% 匯入血河，血祭期間吸血 8%。", neigong: "血煉心法", wugong: "煞血鞭法", juexue: "血煞魔鞭", moves: ["第一式：陰魂纏骨", "第二式：赤鞭嗜魂", "第三式：鬼哭勾魂", "第四式：血海無涯", "第五式：血煞歸元"] },
     xixue:   { name: "皙雪", style: "隱匿為主，爆擊為輔", traitName: "藏鋒", traitDesc: "開戰時與選擇防禦／閃避時進入【隱匿】：敵人的直接攻擊 15% 落空、每回合回復 1.5% 最大氣血、雪勢每回合 +1（最多 3 層）。從隱匿中出手為【破雪一擊】：每層雪勢傷害 +25%，滿層必定爆擊；定性每點使破雪一擊的爆擊率 +0.4%、爆擊傷害 +3%。出手後隱匿解除。", neigong: "藏雪心法", wugong: "藏雪劍法", juexue: "白雪十三劍", moves: ["第一劍：雪落無聲", "第二劍：寒梅映雪", "第三劍：踏雪尋梅", "第四劍：風回雪舞", "第五劍：雪壓青松", "第六劍：素影孤鴻", "第七劍：千山暮雪", "第八劍：冰河倒懸", "第九劍：梅開雪霽", "第十劍：霜天曉角", "第十一劍：疏影橫斜", "第十二劍：雪滿弓刀", "第十三劍：白雪無垠"] },
     taixuan: { name: "太玄", style: "內力為主，陰陽為輔", traitName: "兩儀", traitDesc: "出招入【陽儀】：內力越滿傷害越高。防禦／閃避入【陰儀】：減傷、回內力，可【借力】反震。陰陽每轉一次積一層【太極】，滿層觸發【太極圓轉】。常駐【內力護體】：內力越滿越耐打。", neigong: "太玄心經", wugong: "流雲拂塵", juexue: "陰陽太虛訣", moves: ["第一式：無極生太極", "第二式：太極生兩儀", "第三式：兩儀生四象", "第四式：四象生八卦", "第五式：陰陽相濟", "第六式：剛柔並濟", "第七式：雲行雨施", "第八式：周天運轉", "第九式：返璞歸真"] }
 };
@@ -1367,8 +1367,9 @@ try { Object.assign(JH_SET, JSON.parse(localStorage.getItem('jh_settings') || "{
 // Beta版：一鍵滿級、測試套組、測試重生、人物免費升級、商店免費手動刷新、明目丹／輪迴丹 0 元、挑戰首領不耗戰意、難度與首領全開
 // 正式版：以上全部取消，恢復正常按鈕與價格
 function isBeta() { return JH_SET.beta !== false; }
-function lvCost(L) { return Math.max(100, Math.round(fieldExp(L) * 3 / 10) * 10); }   // 正式版人物升級所需修為：約該等級 3 場野外戰鬥的修為
-function refreshCost() { return Math.max(100, Math.round(fieldMoney(player.level || 1) * 2 / 10) * 10); }   // 正式版手動刷新貨架的銀兩
+function lvCost(L) { return Math.max(100, Math.round(fieldExp(L) * (3 + LV_RAMP * Math.max(0, Math.min(1, (L - 20) / 15))) / 10) * 10); }   // 正式版人物升級所需修為：20 級前約 3 場野外，之後逐步提高到約 7 場（Beta9.5，原本後段一場就能連升好幾級）
+const LV_RAMP = 4;
+function refreshCost() { return Math.max(100, Math.round(baseMoney(player.level || 1) * 2 / 10) * 10); }   // 正式版手動刷新貨架的銀兩
 function applyMode() {
     const B = isBeta();
     BOSS_WILL_COST = B ? 0 : 5; TEST_OPEN_ALL = B; MING_TEST_FREE = B;
@@ -1547,7 +1548,7 @@ const TUT = {
         { el: "#equip-panel", tab: "tab-equip", h: "人物裝備", t: "武器、身軀、飾品各穿一件，可以<b>強化</b>。打到的裝備會放進下方背包，記得回來換上更好的。" },
         { el: "#fab-dock", tab: "tab-battle", h: "底部工具列", t: "<b>快速</b>：略過過程直接看結果。<b>戰鬥紀錄</b>：回頭查看細節。<b>打坐調息</b>：回復 25% 氣血，每 30 秒一次。" },
         { el: "header", h: "存檔與設定", t: "進度會<b>自動存檔</b>。音樂、音效、主題顏色在「設定」裡，想重看這份介紹也在那裡。" },
-        { h: "你的第一步", t: `<ol><li>前往<b>隱秘梯田</b>，按「野外遇敵」賺修為和銀兩</li><li>用修為修練內功、外功，再升級人物、分配屬性點</li><li>回<b>落葉鎮</b>買裝備，氣血低了就打坐調息</li><li>人物 <b>${BOSS_MIN_LV} 級</b>可以開始挑戰首領</li><li>滿 <b>${JUE_REQ.lv} 級</b>並打完普通難度首領，回門派學絕學</li></ol>`, next: "開始闖蕩" }
+        { h: "你的第一步", t: `<ol><li>前往<b>隱秘梯田</b>，按「野外遇敵」賺修為和銀兩</li><li>用修為修練內功、外功，再升級人物、分配屬性點</li><li>回<b>落葉鎮</b>買裝備，氣血低了就打坐調息</li><li>人物 <b>${AB_MIN_LV} 級</b>到<b>鏡月湖</b>下潛潛龍淵拿裝備，<b>${BOSS_MIN_LV} 級</b>可以開始挑戰首領</li><li>滿 <b>${JUE_REQ.lv} 級</b>並打完普通難度首領，回門派學絕學</li></ol>`, next: "開始闖蕩" }
     ],
     battle: () => [
         { el: ".bh-enemy", h: "第一場戰鬥：敵人", t: "上面是敵人的氣血和行動條。血條下的<b>小標籤</b>是他的特性或狀態，點一下就有說明。" },
@@ -2966,9 +2967,18 @@ function addAttr(k) {
     }
 }
 
-const GAME_VERSION = "Beta9.48", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-24";
+const GAME_VERSION = "Beta9.5", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-25";
 // 版本規則：小改動 → 小數點第二位（4.01、4.02…）；大改動 → 小數點第一位（4.1、4.2…）
 const CHANGELOG = [
+    { v: "Beta9.5", d: "2026-12-25", items: [
+        "新增新手期的無限副本【潛龍淵】：人物 Lv.5 開放，入口在鏡月湖。每 5 層選機緣，每 10 層由龍生九子輪流鎮守，第 100 層為應龍，沒有盡頭；隨時可以「見好就收」離開",
+        "潛龍淵第 10、20…100 層首次突破，送紫色或橘色裝備一件與神元；紀錄與無限江湖分開，兩邊同時只能進行一趟",
+        "血煞新增【血氣方剛】：學會絕學之前，受到的傷害有 35% 匯入血河，血祭期間吸血 8%；學會絕學後由血煞魔鞭取代",
+        "普通難度首領改為逐位變強：混元幫長老、星辰派高手、東廠公公的強化幅度下修，御林錦衣衛與天元守門人不變",
+        "野外遇敵的修為與銀兩提高（約為門派切磋修為的 4 成、擂台銀兩的 3 成），只打野外也跟得上進度",
+        "正式版 20 級之後升級所需修為提高，首領的修為與銀兩獎勵下修，不再打贏一場就連升十幾級",
+        "血煞殿主赤羅剎（長老挑戰）配合血煞補強重新校準"
+    ] },
     { v: "Beta9.48", d: "2026-12-24", items: [
         "新增【新手引導】：第一次創立角色後，逐步亮起畫面各區塊並說明用途，最後指引第一個目的地；可以隨時略過",
         "第一場戰鬥與第一次手動出招時，會暫停並介紹戰鬥畫面、行動選擇與蓄力招",
@@ -3538,7 +3548,7 @@ function paintRestBtn() {
     const sm = b.querySelector("small"); if (sm) sm.textContent = left > 0 ? `調息 ${left}s` : "打坐調息";
 }
 setInterval(() => { try { paintRestBtn(); } catch (e) {} }, 500);
-function innCost() { const miss = Math.max(0, 1 - player.hp / getMaxHP()); return Math.ceil(miss * locUnit().money * 3); }
+function innCost() { const miss = Math.max(0, 1 - player.hp / getMaxHP()); return Math.ceil(miss * baseMoney(player.level || 1) * 3); }
 function innRest() {
     if (battle || player.loc !== "野宿村") return;
     const maxHp = getMaxHP(); if (player.hp >= maxHp) { logCombat("氣血已滿，不需要住店。", "event"); return; }
@@ -3685,7 +3695,7 @@ for (const k in ELDER_DEFS) ELDER_BY_KEY[ELDER_DEFS[k].key] = ELDER_DEFS[k];
 function getBossDef(key) { return BOSS_DEFS[key] || ELDER_BY_KEY[key] || (key === 'dummy' ? DUMMY_DEF : undefined); }
 
 // 長老強度係數（相對首領公式）。Beta9.47：逐派用模擬校準，達到學絕學條件（Lv25、內外功 25、傳說裝備 +5、還沒有絕學）時勝率約 75%
-const ELDER_MUL = { shaolin: [12.9, 5.9], gaibang: [9.3, 4.7], tangmen: [12.9, 5.9], xuesha: [7.8, 4.1], xixue: [8.2, 4.3], taixuan: [11.6, 5.4] };
+const ELDER_MUL = { shaolin: [12.9, 5.9], gaibang: [9.3, 4.7], tangmen: [12.9, 5.9], xuesha: [10.4, 5.2], xixue: [8.2, 4.3], taixuan: [11.6, 5.4] };
 // Beta9.46：學絕學的條件（人物、內功、外功等級＋普通難度首領全通關）；達成後在地圖點自己的門派即可挑戰
 const JUE_REQ = { lv: 25, nei: 25, wu: 25 };
 function elderReqs() {
@@ -4462,8 +4472,13 @@ function renderPillBag() {
         : `<div class="gear-meta">道具欄是空的。藥鋪買的丹藥和競技場死鬥的獎品會放在這裡。</div>`);
 }
 const PILL_BATTLES = 5, PILL_RATIO = 0.6;   // 價格 = 5 場野外戰鬥預期收益 × 0.6 × 價格倍率，隨等級成長
-function fieldExp(L) { return 40 * Math.pow(1.12, L) + L * 25; }
-function fieldMoney(L) { return 25 * Math.pow(1.1, L) + L * 12; }
+// Beta9.5：野外一場約等於門派切磋修為的 4 成、擂台銀兩的 3 成（兩樣都拿）；原本 20 級後差到十幾倍，只打野外會換不起裝備
+function sectExp(L) { return 120 * Math.pow(1.15, L) + L * 50; }
+function arenaMoney(L) { return 150 * Math.pow(1.18, L) + L * 65; }
+function fieldExp(L) { return sectExp(L) * 0.4; }
+function fieldMoney(L) { return arenaMoney(L) * 0.3; }
+function baseExp(L) { return 40 * Math.pow(1.12, L) + L * 25; }      // 計價用（丹藥、刷新貨架、客棧），維持原本的物價
+function baseMoney(L) { return 25 * Math.pow(1.1, L) + L * 12; }
 function pillOf() { return player.pill ? PILLS[player.pill.k] : null; }
 function pillBurst(text, icon) {
     if (player.fx === false) return;
@@ -4478,7 +4493,7 @@ let MING_TEST_FREE = true;   // Beta版：明目丹、輪迴丹 0 元；正式�
 function pillPrice(k) {
     if (PILLS[k].fixedPrice) return MING_TEST_FREE ? 0 : PILLS[k].fixedPrice;
     const L = player.level;
-    const v = PILLS[k].kind === "xiu" ? fieldExp(L) : fieldMoney(L);
+    const v = PILLS[k].kind === "xiu" ? baseExp(L) : baseMoney(L);
     return Math.max(100, Math.round(PILL_BATTLES * v * PILL_RATIO * PILLS[k].priceMul / 100) * 100);
 }
 function pillText() { return player.pill ? `${PILLS[player.pill.k].name}（剩餘 ${player.pill.left} 場戰鬥）` : "無"; }
@@ -4707,8 +4722,10 @@ function bossTierK(bd, tier, k) {
     const base = tier[k], top = tier[k === "hp" ? "bossHp" : "bossAtk"];
     if (bd.elder || !top) return base;
     const ramp = Math.max(0, Math.min(1, ((player.level || 1) - 10) / 15));
-    return base + (top - base) * ramp;
+    return base + (top - base) * ramp * (BOSS_STEP[bd.key] || 1);
 }
+// Beta9.5：普通難度五位首領的強化幅度依挑戰順序遞增（原本五位相同，第一位在 Lv25 等級上限下成了最大的一道牆）
+const BOSS_STEP = { chengkun: 0.15, renwoxing: 0.5, dongfang: 0.85 };
 function tierIdx(tier) { return tier && tier.idx !== undefined ? tier.idx : Math.max(0, TIERS.indexOf(tier || TIERS[player.diff] || TIERS[0])); }
 function bossLv(bd, tier) {
     if (bd.elder) return Math.min(99, player.level + bd.off + ((tier || TIERS[player.diff] || TIERS[0]).lvAdd));   // 門派長老維持原本的等級算法
@@ -4830,8 +4847,8 @@ function startBoss(key, instant) {
     const tier = TIERS[player.diff] || TIERS[0];
     const enemy = makeBoss(bd, tier);
     const bl = Math.min(player.level + bd.off, 99);
-    const expGain = Math.floor((120 * Math.pow(1.15, bl) + bl * 50) * 3 * tier.reward);
-    const moneyGain = Math.floor((150 * Math.pow(1.18, bl) + bl * 65) * 1.2 * tier.reward);
+    const expGain = Math.floor(sectExp(bl) * 2 * tier.reward);
+    const moneyGain = Math.floor(arenaMoney(bl) * 1 * tier.reward);
     const lines = [
         [`=== 首領挑戰：【${bd.name}】${bd.title}（${tier.name}）===`, "supreme"],
         [`你來到${bd.name}的面前，四周一片寂靜，只剩風聲。`, "event"],
@@ -4968,7 +4985,7 @@ function golemEffects(b, keys, d) {   // 外道魔像：招式效果（d：實�
     }
 }
 // ===== Beta9.3：上古神魔（第 110～200 波）=====
-function anM(b) { return (b && b.enemy && b.enemy.isEndless && ENDLESS_NEW[b.enemy.wave] && (b.enemy.mechs || [])[0]) || ""; }
+function anM(b) { return (b && b.enemy && b.enemy.isEndless && enNew(b.enemy) && (b.enemy.mechs || [])[0]) || ""; }
 const CY_WEAPONS = [["ge", "戈", "攻擊 +50%"], ["mao", "矛", "無視你的防禦架勢與減傷"], ["ji", "戟", "一次劈刺兩下，傷害 ×1.8"], ["qiu", "酋矛", "吸血 40%"], ["yi", "夷矛", "你這回合造成的傷害 -40%"]];
 const HD_CHAOS = [["mu", "目", "你的爆擊率 +30%"], ["er", "耳", "你這回合無法施展絕學"], ["bi", "鼻", "雙方各回復 5% 氣血"], ["kou", "口", "他的攻擊 +40%"], ["xin", "心", "你的內力與怒氣 +20"], ["fu", "腹", "他受到的傷害 -40%"], ["luan", "亂", "你這回合速度 -30%"]];
 function zlDay(b) { return Math.floor(((b.round || 1) - 1) / 2) % 2 === 0; }
@@ -5151,6 +5168,147 @@ function newBossAfter(b, c, d) {   // 異界首領：招式結算後的效果
 function acidOn() { const b = battle; return !!(b && b.acid >= b.round); }
 function slowOn() { const b = battle; return !!(b && b.pSlow >= b.round); }
 const CYCLE_SUFFIX = ["", "・貳", "・參", "・肆", "・伍", "・陸", "・柒", "・捌", "・玖", "・拾"];
+function enNew(e) { return e && !e.abyss ? ENDLESS_NEW[e.wave] : undefined; }
+// ==================== 潛龍淵（Beta9.5，新手期的無限副本）====================
+// 名出《易經・乾卦》「潛龍勿用」「或躍在淵」；守關者為龍生九子（明・李東陽《懷麓堂集》）與應龍（《山海經》）
+// 與無限江湖共用增益、奇遇、秘寶的流程（run.ab 為 true）；紀錄存在 player.endless.ab，兩邊同時只能有一趟
+const AB_MIN_LV = 5, AB_LV_CAP = 30, AB_GROW = 1.13, AB_START = 0.75;
+const AB_YAO = ["潛龍勿用", "見龍在田", "終日乾乾", "或躍在淵", "飛龍在天", "亢龍有悔"];
+function abYao(w) { return w > 100 ? "群龍無首" : AB_YAO[Math.min(5, Math.floor((w - 1) / 10))]; }
+function abRec() { const R = endlessRec(); if (!R.ab) R.ab = { best: 0, runs: 0, first: {} }; return R.ab; }
+function abRun() { const r = player.endless && player.endless.run; return !!(r && r.ab); }
+function enTitle(ab, w) { return ab ? `潛龍淵・${abYao(w)}` : `無限江湖${kuNan(w) ? "・苦難" : ""}`; }
+const AB_BOSSES = [
+    { key: "ab1", name: "囚牛", title: "龍長子・好音", camp: "隱", mech: "qiuniu", type: "swift", hpMul: 2.2, atkMul: 0.95, speedMul: 1.0, dodgeAdd: 0.03, defPerLv: 2,
+      skill: "空谷龍吟", skillMul: 1.9, chargeRounds: evRounds(5), mechTip: "【弦音攝心】每 3 回合奪走你 30% 怒氣。",
+      intro: "琴弦未斷，何人敢擾我清聽？", phases: ["這一聲，你可聽得分明？", "曲終之前，誰也走不得！"], defeat: "好……好一曲絕響……" },
+    { key: "ab2", name: "睚眥", title: "龍次子・好殺", camp: "隱", mech: "yazi", type: "counter", hpMul: 2.3, atkMul: 0.95, speedMul: 1.05, dodgeAdd: 0.02, defPerLv: 2, counter: 0.10,
+      skill: "睚眥必報", skillMul: 2.1, chargeRounds: evRounds(5), mechTip: "【記仇】每被你打中一次，攻擊 +8%（最多 5 層）；每 6 回合怨氣散盡，重新累積。",
+      intro: "你瞪我一眼，我便還你一刀。", phases: ["這一筆，我記下了。", "新仇舊恨，一併清算！"], defeat: "此仇……來世再報……" },
+    { key: "ab3", name: "嘲風", title: "龍三子・好險", camp: "隱", mech: "chaofeng", type: "swift", hpMul: 2.1, atkMul: 1.0, speedMul: 1.3, dodgeAdd: 0.04, defPerLv: 2,
+      skill: "危崖一躍", skillMul: 2.0, chargeRounds: evRounds(4), mechTip: "【臨險】雙數回合閃躲 +20%；單數回合是出手的好時機。",
+      intro: "越是險處，風景越好。敢上來麼？", phases: ["站得不穩了？", "再往前一步，便是萬丈深淵！"], defeat: "原來……我也會失足……" },
+    { key: "ab4", name: "蒲牢", title: "龍四子・好鳴", camp: "隱", mech: "pulao", type: "armored", hpMul: 2.4, atkMul: 0.95, speedMul: 0.8, dodgeAdd: 0, defPerLv: 3,
+      skill: "鯨擊鐘鳴", skillMul: 2.4, chargeRounds: evRounds(6), mechTip: "【洪鐘】每 5 回合長鳴一聲，震去你最大氣血的 8%（護盾可擋，不會致命）。",
+      intro: "鯨魚一動，我便長鳴；鐘聲一響，便有人倒下。", phases: ["當——！", "這一聲，送你上路！"], defeat: "鐘聲……啞了……" },
+    { key: "ab5", name: "狻猊", title: "龍五子・好煙火", camp: "隱", mech: "suanni", type: "poison", hpMul: 2.5, atkMul: 0.9, speedMul: 1.0, dodgeAdd: 0.02, defPerLv: 2,
+      skill: "香火焚天", skillMul: 2.2, chargeRounds: evRounds(5), mechTip: "【煙火】每回合燻灼你最大氣血的 2%（護盾可擋，不會致命）。拖得越久越吃虧。",
+      intro: "入我煙中，便是我的香客。", phases: ["香已過半。", "爐火正旺，你還能站多久？"], defeat: "煙……散了……" },
+    { key: "ab6", name: "贔屭", title: "龍六子・好負重", camp: "隱", mech: "bixi", type: "armored", hpMul: 2.5, atkMul: 1.0, speedMul: 0.65, dodgeAdd: 0, defPerLv: 4,
+      skill: "負碑鎮岳", skillMul: 2.6, chargeRounds: evRounds(6), mechTip: "【負碑】單次受到的傷害最多為最大氣血的 15%。連續出手比一擊爆發更有效。",
+      intro: "三山五嶽我都馱過，你這幾拳又算什麼？", phases: ["碑上添了一道裂痕。", "便讓你也嘗嘗，這碑有多重！"], defeat: "終於……可以放下了……" },
+    { key: "ab7", name: "狴犴", title: "龍七子・好訟", camp: "隱", mech: "bian", type: "counter", hpMul: 2.5, atkMul: 1.0, speedMul: 1.05, dodgeAdd: 0.02, defPerLv: 3, counter: 0.10,
+      skill: "虎頭鍘", skillMul: 2.5, chargeRounds: evRounds(5), mechTip: "【明斷】你的氣血高於七成時，他的攻擊 +25%；低於三成時，攻擊 -25%。",
+      intro: "堂下何人？所犯何罪？", phases: ["證據確鑿，還敢狡辯？", "本座宣判——斬！"], defeat: "這一案……是我判錯了……" },
+    { key: "ab8", name: "負屭", title: "龍八子・好文", camp: "隱", mech: "fuxi", type: "mist", hpMul: 2.6, atkMul: 1.0, speedMul: 1.1, dodgeAdd: 0.04, defPerLv: 2,
+      skill: "筆走龍蛇", skillMul: 2.4, chargeRounds: evRounds(5), mechTip: "【墨封】每 4 回合以墨字封住你的招式，該回合你造成的傷害 -40%。",
+      intro: "待我為你寫一篇墓誌，如何？", phases: ["此處當添一筆。", "落款——你的名字！"], defeat: "這最後一字……寫不完了……" },
+    { key: "ab9", name: "螭吻", title: "龍九子・好吞", camp: "隱", mech: "chiwen", type: "armored", hpMul: 2.6, atkMul: 1.05, speedMul: 0.9, dodgeAdd: 0, defPerLv: 3,
+      skill: "吞脊噴浪", skillMul: 2.6, chargeRounds: evRounds(5), mechTip: "【吞火】每 4 回合回復 5% 最大氣血。",
+      intro: "天火我吞得，雷霆我也吞得。你，也不例外。", phases: ["還不夠塞牙縫。", "連你的影子，一併吞下！"], defeat: "吞……不下了……" },
+    { key: "ab10", name: "應龍", title: "淵底真龍", camp: "隱", mech: "yinglong", type: "swift", hpMul: 3.2, atkMul: 1.1, speedMul: 1.15, dodgeAdd: 0.05, defPerLv: 3,
+      skill: "或躍在淵", skillMul: 2.8, chargeRounds: evRounds(4), mechTip: "【九子歸宗】每 3 回合換上一位龍子的本領。",
+      intro: "潛於深淵千年，終於有人走到我面前。來，讓我看看你是不是那條龍。", phases: ["不錯。再用力些。", "風雲已起——與我一同，飛上去！"], defeat: "去吧。從今往後，淵中無龍，龍在江湖。" }
+];
+const AB_MECH = { qiuniu: "弦音攝心", yazi: "記仇", chaofeng: "臨險", pulao: "洪鐘", suanni: "煙火", bixi: "負碑", bian: "明斷", fuxi: "墨封", chiwen: "吞火" };
+function abScale(w) { return AB_START * Math.pow(AB_GROW, w - 1); }
+function makeAbyssEnemy(w) {
+    const lv = Math.min(99, player.level + Math.floor(w / 10)), sc = abScale(w);
+    if (w % 10 !== 0) {
+        const e = makeEnemy(lv, w <= 20 ? "field" : pick(["field", "sect"]), TIERS[0]);
+        e.maxHp = Math.max(1, Math.floor(e.maxHp * sc)); e.atk = Math.max(1, Math.floor(e.atk * Math.pow(sc, 0.75)));
+        e.isEndless = true; e.abyss = true; e.wave = w;
+        if (w >= 15 && Math.random() < Math.min(0.25, 0.05 + w * 0.003)) makeElite(e, w);
+        return e;
+    }
+    const n = w / 10 - 1, k = n % 10, cyc = Math.floor(n / 10), base = AB_BOSSES[k];
+    const mechs = [base.mech]; if (cyc > 0 && k < 9) mechs.push(AB_BOSSES[(k + cyc) % 9].mech);
+    const bd = Object.assign({}, base, { name: base.name + (CYCLE_SUFFIX[cyc] !== undefined ? CYCLE_SUFFIX[cyc] : `・${cyc + 1}`), tip: mechs.map(m => AB_BOSSES.find(x => x.mech === m).mechTip).join("　") });
+    return {
+        lv, type: bd.type, label: "淵中龍子", tip: bd.tip, name: bd.name, isBoss: true, isEndless: true, abyss: true, wave: w, boss: bd.key, bdef: bd, mechs, affixes: [], phase: 0,
+        maxHp: Math.max(1, Math.floor(baseEnemyHp(lv) * bd.hpMul * sc)), atk: Math.max(1, Math.floor(baseEnemyAtk(lv) * bd.atkMul * Math.pow(sc, 0.75))),
+        speed: Math.floor((lv * 4 + 10) * bd.speedMul), dodge: Math.min(0.30, getEnemyDodgeRate(lv) + bd.dodgeAdd),
+        def: lv * bd.defPerLv, vamp: 0, counterChance: bd.counter || 0, doubleAct: false, ignoreGuard: false,
+        sneak: 0, braveParalyze: 0, dodgeDown: 0, guardBuff: 0, insight: 0, insightMax: 0
+    };
+}
+function abHas(b, m) { return !!(b.enemy.abyss && (b.enemy.mechs || []).includes(m)) || (b.enemy.abyss && b.abNow === m); }
+function abRoundStart(b) {
+    const e = b.enemy, r = b.round, mx = getMaxHP();
+    if (b.abAtk === undefined) { b.abAtk = e.atk; b.abDodge = e.dodge; b.abGrudge = 0; }
+    if (e.mechs.includes("yinglong") && r % 3 === 1) {
+        b.abNow = pick(Object.keys(AB_MECH).filter(m => m !== b.abNow));
+        logCombat(`🐉 【九子歸宗】【${e.name}】化出${AB_BOSSES.find(x => x.mech === b.abNow).name}之相，得其【${AB_MECH[b.abNow]}】！`, "bad");
+    }
+    let k = 1;
+    if (abHas(b, "qiuniu") && r % 3 === 0 && b.rage > 0) { const t = Math.floor(b.rage * 0.3); b.rage -= t; logCombat(`🎵 【弦音攝心】琴音入耳，你的怒氣被奪走 ${t} 點。`, "bad"); }
+    if (abHas(b, "yazi")) { if (r % 6 === 0) { b.abGrudge = 0; logCombat(`😤 【記仇】【${e.name}】怨氣散盡，重新累積。`, "event"); } k *= 1 + 0.08 * b.abGrudge; }
+    if (abHas(b, "bian")) { const p = player.hp / mx; k *= p > 0.7 ? 1.25 : p < 0.3 ? 0.75 : 1; }
+    e.atk = Math.max(1, Math.floor(b.abAtk * k));
+    e.dodge = b.abDodge + (abHas(b, "chaofeng") && r % 2 === 0 ? 0.20 : 0);
+    const hurt = (pct, src, txt) => { const d = Math.max(1, Math.floor(mx * pct)), real = Math.min(absorbShield(b, d), player.hp - 1); if (real > 0) { noteHit(b, `${eName(e)}的【${src}】`, real, "特殊傷害", false); player.hp -= real; } logCombat(txt(fmt(d)), "bad"); updateHpBar(); };
+    if (abHas(b, "pulao") && r % 5 === 0) hurt(0.08, "洪鐘", d => `🔔 【洪鐘】【${e.name}】一聲長鳴，震得你氣血翻湧，損失 ${d} 點氣血！`);
+    if (abHas(b, "suanni")) hurt(0.02, "煙火", d => `🔥 【煙火】煙燻火燎，你損失 ${d} 點氣血。`);
+    b.abSeal = abHas(b, "fuxi") && r % 4 === 0;
+    if (b.abSeal) logCombat(`🖌️ 【墨封】墨字纏身，這回合你造成的傷害 -40%。`, "bad");
+    if (abHas(b, "chiwen") && r % 4 === 0 && b.enemyHp < e.maxHp) { const h = Math.floor(e.maxHp * 0.05); b.enemyHp = Math.min(e.maxHp, b.enemyHp + h); logCombat(`🌊 【吞火】【${e.name}】張口一吞，回復 ${fmt(h)} 點氣血。`, "bad"); }
+    return player.hp <= 0;
+}
+function abHit(b, d, special) {
+    if (!(d > 0) || !b.enemy.isBoss) return d;
+    if (b.abSeal) d = Math.max(1, Math.floor(d * 0.6));
+    if (abHas(b, "bixi")) { const cap = Math.floor(b.enemy.maxHp * 0.15); if (d > cap) { logCombat(`🪨 【負碑】石碑擋下餘勁，這一擊只造成 ${fmt(cap)} 點傷害。`, "bad"); d = cap; } }
+    if (abHas(b, "yazi") && !special) b.abGrudge = Math.min(5, (b.abGrudge || 0) + 1);
+    return d;
+}
+function abReward(w, boss) {
+    const L = Math.min(AB_LV_CAP, player.level), m = AB_PAY * (1 + w * 0.02) * (boss ? 3 : 1);
+    return { exp: Math.floor(fieldExp(L) * m), money: Math.floor(fieldMoney(L) * m), sy: boss ? 3 : 0 };
+}
+const AB_PAY = 0.5;
+function abFirstText(w) { return `${RARITY[w <= 20 ? 2 : 3].name}裝備一件、神元 ${Math.min(100, w)}`; }
+function abFirst(w) {   // 每 10 層首次突破：送一件目前最弱部位的裝備
+    const A = abRec(); if (w % 10 || w > 100 || A.first[w]) return;
+    A.first[w] = 1; const rar = w <= 20 ? 2 : 3, sy = Math.min(100, w);
+    const slot = ["weapon", "armor", "acc"].map(k => [k, player[SLOT_FIELD[k]]]).sort((a, b) => (a[1] ? a[1].rarity * 100 + a[1].lv : -1) - (b[1] ? b[1].rarity * 100 + b[1].lv : -1))[0][0];
+    const it = makeGear(slot, player.level, slot === "weapon" ? sectWeaponTypes[player.sectKey] : undefined, 0, 0, rar);
+    player.sy = Math.min(SY_MAX, (player.sy || 0) + sy);
+    logCombat(`🐉 【首次突破】第 ${w} 層：神元 +${sy}，並尋得${SLOT_INFO[slot].icon}【${RARITY[it.rarity].name}】${it.name}（${statText(it)}）${it.affixes.length ? "　" + affixText(it) : ""}`, "supreme");
+    addToBag(it);
+}
+function abLocked() { return !isBeta() && player.level < AB_MIN_LV; }
+function startAbyss(instant) {
+    if (battle) { logCombat("戰鬥進行中！", "bad"); return; }
+    const R = endlessRec(), A = abRec();
+    if (R.run && !R.run.ab) { logCombat("你還有一趟【無限江湖】正在進行，先把那一趟打完。", "bad"); return; }
+    if (!R.run && abLocked()) { logCombat(`🔒 潛龍淵要人物達到 Lv.${AB_MIN_LV} 才開放（目前 Lv.${player.level}）。`, "bad"); return; }
+    if (!R.run) {
+        player.hp = getMaxHP(); A.runs++;
+        R.run = { ab: true, wave: 1, cleared: 0, exp: 0, money: 0, sy: 0, hp: getMaxHP(), instant: !!(instant || player.quick), buffs: {}, rerolls: 2 };
+        logCombat("🐉 你縱身躍入【潛龍淵】——潛龍勿用，且看你能走到第幾層。", "supreme");
+    }
+    startEndless(instant);
+}
+function leaveAbyss() {
+    if (battle || !abRun()) return;
+    closeBuffPick(); endlessSettle("🌊 你見好就收，浮出水面。"); player.hp = Math.min(getMaxHP(), player.hp); saveGame(); updateUI();
+}
+function renderAbyssCard() {
+    const R = endlessRec(), A = abRec(), run = R.run, on = abRun(), nx = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100].find(w => !A.first[w]);
+    const btn = run && !on ? `<button class="btn" style="margin-top:6px;" disabled>先打完進行中的無限江湖</button>`
+        : !run && abLocked() ? `<button class="btn" style="margin-top:6px;" disabled>🔒 人物 Lv.${AB_MIN_LV} 開放（目前 Lv.${player.level}）</button>`
+        : `<button class="btn btn-primary" style="margin-top:6px;" onclick="startAbyss()" ${battle ? "disabled" : ""}>${on ? `繼續下潛（第 ${run.wave} 層）` : "🐉 躍入潛龍淵"}</button>${on ? `<button class="btn" style="margin-top:6px;" onclick="leaveAbyss()" ${battle ? "disabled" : ""}>見好就收（結算離開）</button>` : ""}`;
+    return `<div class="gear-card" style="border-color:#6fae9a;">
+        <div class="gear-name">🐉 潛龍淵　<span class="gear-meta">新手歷練・無盡深淵</span></div>
+        <div class="gear-meta">《易經》：「潛龍勿用」「或躍在淵」。湖底深淵一層接一層，沒有盡頭，敵人依你的等級而定。每突破一層回復 20% 氣血；每 5 層選一張【機緣】，每 10 層有一位龍子鎮守，擊敗後可得【秘寶】。倒下或離開時，已得的獎勵都會保留。不耗戰意，入淵時氣血自動回滿。</div>
+        <div class="gear-meta" style="margin-top:4px;">最深紀錄：第 ${A.best} 層｜下潛 ${A.runs} 次${on ? `｜<span style="color:#e07a6a;">進行中：第 ${run.wave} 層</span>` : ""}</div>
+        ${nx ? `<div class="gear-meta" style="margin-top:3px; color:var(--accent-gold);">🎁 首次突破第 ${nx} 層：${abFirstText(nx)}</div>` : ""}
+        ${player.level > AB_LV_CAP ? `<div class="gear-meta" style="margin-top:3px;">修為與銀兩以 Lv.${AB_LV_CAP} 計算。</div>` : ""}
+        ${!run && A.death ? `<div class="gear-meta" style="margin-top:3px; color:#e07a6a; overflow-wrap:anywhere;">☠️ 上次倒在第 ${A.death.wave} 層：${A.death.txt}</div>` : ""}
+        ${btn}
+        <details style="margin-top:6px;"><summary class="gear-meta" style="cursor:pointer;">淵中龍子一覽</summary><div class="gear-meta" style="margin-top:4px; line-height:1.6;">${AB_BOSSES.map((x, i) => `第 ${(i + 1) * 10} 層【${x.name}】${x.mechTip}`).join("<br>")}<br>第 110 層起龍子再次輪替，同時擁有兩種本領。</div></details>
+    </div>`;
+}
 function endlessRec() { if (!player.endless) player.endless = { best: 0, runs: 0, run: null }; return player.endless; }
 function endlessLv(w) { return Math.min(99, player.level + Math.floor(w / 5)); }
 // 難度曲線（Beta8.11）：1–60 波每波 +5%；61–89 波每波 +1%；90–100 波每波 +11%（終局關卡）；101 波起【苦難】每波 +12%
@@ -5166,6 +5324,7 @@ function endlessScale(w) {
 function kuNan(w) { return w > 100; }   // 無限江湖・苦難
 function kuAtk(w) { return w > 100 ? Math.pow(END_KU_ATK / Math.pow(END_KU, 0.75), w - 100) : 1; }   // 苦難：攻擊額外補到每波 +10%
 function makeEndlessEnemy(w) {
+    if (abRun()) return makeAbyssEnemy(w);
     const lv = endlessLv(w), sc = endlessScale(w);
     if (w % 10 !== 0) {
         const dg = pick(["field", "sect", "arena"]);
@@ -5195,6 +5354,7 @@ function makeEndlessEnemy(w) {
 }
 function endlessRoundStart(b) {   // 回傳 true 表示戰鬥結束
     const e = b.enemy, M = e.mechs || [];
+    if (e.abyss) return abRoundStart(b);
     if (M.includes('hook') && b.round % 3 === 0) {
         const take = Math.floor(b.rage * 0.5); b.rage -= take; b.eHook = true;
         logCombat(`🎣 【鉤魂】【${e.name}】甩出釣線，鉤走你 ${take} 點怒氣，下一擊傷害 +50%！`, "bad");
@@ -5256,6 +5416,7 @@ function endlessHit(b, d, special) {   // special：借力等特殊傷害，不�
         logCombat(`☠️ 【毒甲】甲片上的毒刺扎進你的手，你中毒了（每回合 ${fmt(b.poison.dmg)}，3 回合）。`, "bad");
     }
     if (d > 0 && window._pCrit && rbEvo('crit') && Math.random() < 0.12) { d *= 3; logCombat(`⭐ 【一擊必殺】這一擊直取要害，傷害 ×3！`, "supreme"); }
+    if (b.enemy && b.enemy.abyss) d = abHit(b, d, special);
     const M = (b.enemy && b.enemy.mechs) || [];
     if (d > 0 && (M.includes('iron') || gIronOn(b))) { const cap = Math.floor(b.enemy.maxHp * IRON_CAP); if (d > cap) { logCombat(`🛕 【丈六金身】金身卸力，這一擊只造成 ${fmt(cap)} 點傷害。`, "bad"); d = cap; } }
     if (d > 0 && !special && ((M.includes('mirror') && b.round % 2 === 1) || gMirrorOn(b))) {
@@ -5271,20 +5432,36 @@ function endlessReward(w, boss) {
     return { exp: Math.floor((40 * Math.pow(1.12, L) + L * 25) * m * (boss ? 4 : 1)), money: Math.floor((25 * Math.pow(1.1, L) + L * 12) * m * (boss ? 4 : 1)),
              sy: boss ? 10 + 5 * Math.floor((w / 10 - 1) / 5) : 0 };
 }
+function endlessSettle(msg) {
+    const R = endlessRec(), run = R.run; if (!run) return;
+    const T = run.ab ? abRec() : R, N = run.ab ? "潛龍淵" : "無限江湖", U = run.ab ? "層" : "波";
+    const best = run.cleared > T.best; if (best) T.best = run.cleared;
+    logCombat(msg, "bad");
+    logCombat(`🏁 【${N}】結算：共突破 ${run.cleared} ${U}，修為 +${fmt(run.exp)}、金錢 +${fmt(run.money)} 兩、神元 +${run.sy}${best ? "　✨ 新紀錄！" : `（最佳 ${T.best} ${U}）`}`, "supreme");
+    const bl = Object.entries(run.buffs || {}); if (bl.length) logCombat(`🎴 本局增益：${bl.map(([id, n]) => `${RB[id].n}${n > 1 ? `×${n}` : ""}`).join("、")}`, "event");
+    if (FATES[run.fate]) logCombat(`🔮 本局命格：【${FATES[run.fate].n}】`, "event");
+    if ((run.relics || []).length) logCombat(`🏺 本局秘寶：${run.relics.map(id => RELICS[id].n).join("、")}`, "event");
+    const evo = Object.keys(run.buffs || {}).filter(id => RB_EVO[id] && run.buffs[id] >= rbMax(id)); if (evo.length) logCombat(`⭐ 已進化：${evo.map(id => RB_EVO[id].n).join("、")}`, "event");
+    const bd = activeBonds(run); if (bd.length) logCombat(`🔗 觸發羈絆：${bd.map(x => x.label).join("、")}`, "event");
+    if (best && run.cleared >= 10) celebrate(run.ab ? "🐉" : "🏔️", `${N}新紀錄！`, `你一路殺到第 ${run.cleared} ${U}！<br>修為 +${fmt(run.exp)}、神元 +${run.sy}`, "gold");
+    showToast(`${N}：突破 ${run.cleared} ${U}${best ? "（新紀錄）" : ""}`);
+    R.run = null;
+}
 function endlessResult(b, enemy, draw) {
     const R = endlessRec(), run = R.run; if (!run) return;
     if (b.enemyHp <= 0 && !draw) {
-        const rw = endlessReward(enemy.wave, enemy.isBoss);
+        const rw = run.ab ? abReward(enemy.wave, enemy.isBoss) : endlessReward(enemy.wave, enemy.isBoss), U = run.ab ? "層" : "波";
         if (hasRelic('jubao')) rw.money *= 2;
         run.kills = (run.kills || 0) + 1;
         player.exp += rw.exp; player.money += rw.money; run.exp += rw.exp; run.money += rw.money;
         if (rw.sy) { player.sy = Math.min(SY_MAX, (player.sy || 0) + rw.sy); run.sy += rw.sy; }
         run.cleared = enemy.wave;
-        logCombat(`🏆 第 ${enemy.wave} 波突破！修為 +${fmt(rw.exp)}、金錢 +${fmt(rw.money)} 兩${rw.sy ? `、神元 +${rw.sy}` : ""}。`, "supreme");
+        logCombat(`🏆 第 ${enemy.wave} ${U}突破！修為 +${fmt(rw.exp)}、金錢 +${fmt(rw.money)} 兩${rw.sy ? `、神元 +${rw.sy}` : ""}。`, "supreme");
         if (enemy.isBoss) {
             logCombat(`🗣️ 【${enemy.name}】：「${enemy.bdef.defeat}」`, "event");
+            if (run.ab) abFirst(enemy.wave);
         }
-        else rollDrop(enemy, "field", TIERS[Math.min(2, Math.floor(enemy.wave / 20))]);   // 無限江湖：掉落品質依波數，不吃難度設定
+        else rollDrop(enemy, "field", TIERS[run.ab ? 0 : Math.min(2, Math.floor(enemy.wave / 20))]);   // 無限江湖：掉落品質依波數，不吃難度設定
         const hp = rb('shisha') ? 0 : ENDLESS_HEAL + eb('waveHeal') / 100 + (rb('yinxue') ? 0.15 : 0);
         const h = Math.floor(getMaxHP() * hp); player.hp = Math.min(getMaxHP(), player.hp + h);
         if (rb('xuezhai') && b.xBurn > 0 && player.sectKey === 'xuesha') { const h3 = Math.floor(b.xBurn * 0.5); player.hp = Math.min(getMaxHP(), player.hp + h3); logCombat(`🩸 【血債血償】收回本場燃燒的血氣，回復 ${fmt(h3)} 點氣血。`, "good"); }
@@ -5295,17 +5472,7 @@ function endlessResult(b, enemy, draw) {
         if (enemy.elite && hasRelic('xuantie')) { const h2 = Math.floor(getMaxHP() * 0.25); player.hp = Math.min(getMaxHP(), player.hp + h2); logCombat(`🎖️ 【玄鐵令】斬殺精英，回復 ${fmt(h2)} 點氣血。`, "good"); }
         run.hp = player.hp;
     } else {
-        const best = run.cleared > R.best; if (best) R.best = run.cleared;
-        logCombat(draw ? `⏱️ 時限已到，你力竭倒下。` : `💀 你倒在第 ${enemy.wave} 波。`, "bad");
-        logCombat(`🏁 【無限江湖】結算：共突破 ${run.cleared} 波，修為 +${fmt(run.exp)}、金錢 +${fmt(run.money)} 兩、神元 +${run.sy}${best ? "　✨ 新紀錄！" : `（最佳 ${R.best} 波）`}`, "supreme");
-        const bl = Object.entries(run.buffs || {}); if (bl.length) logCombat(`🎴 本局增益：${bl.map(([id, n]) => `${RB[id].n}${n > 1 ? `×${n}` : ""}`).join("、")}`, "event");
-        if (FATES[run.fate]) logCombat(`🔮 本局命格：【${FATES[run.fate].n}】`, "event");
-        if ((run.relics || []).length) logCombat(`🏺 本局秘寶：${run.relics.map(id => RELICS[id].n).join("、")}`, "event");
-        const evo = Object.keys(run.buffs || {}).filter(id => RB_EVO[id] && run.buffs[id] >= rbMax(id)); if (evo.length) logCombat(`⭐ 已進化：${evo.map(id => RB_EVO[id].n).join("、")}`, "event");
-        const bd = activeBonds(run); if (bd.length) logCombat(`🔗 觸發羈絆：${bd.map(x => x.label).join("、")}`, "event");
-        if (best && run.cleared >= 10) celebrate("🏔️", "無限江湖新紀錄！", `你一路殺到第 ${run.cleared} 波！<br>修為 +${fmt(run.exp)}、神元 +${run.sy}`, "gold");
-        showToast(`無限江湖：突破 ${run.cleared} 波${best ? "（新紀錄）" : ""}`);
-        R.run = null;
+        endlessSettle(draw ? `⏱️ 時限已到，你力竭倒下。` : `💀 你倒在第 ${enemy.wave} ${run.ab ? "層" : "波"}。`);
     }
 }
 function endlessAfter(win) {
@@ -5339,11 +5506,11 @@ function endlessNextWave() {
     if (!instant) openBattleOverlay();
     if (typeof run.hp === "number") player.hp = Math.max(1, Math.min(getMaxHP(), run.hp));
     const boss = w % 10 === 0;
-    const lines = boss ? [[`=== 無限江湖${kuNan(w) ? "・苦難" : ""}・第 ${w} 波：【${e.name}】${e.bdef.title} ===`, "supreme"], [`🗣️ 【${e.name}】：「${e.bdef.intro}」`, "event"]] : null;
-    if (w === 101) logCombat(`☠️☠️ 你踏入了【無限江湖・苦難】——從這裡開始，每一波敵人的氣血與攻擊都會大幅暴漲。`, "supreme");
-    if (w === 90) logCombat(`⚠️ 終局之路：第 90–100 波，敵人每波成長大幅加劇。`, "bad");
-    if (!boss) logCombat(`--- 無限江湖${kuNan(w) ? "・苦難" : ""}・第 ${w} 波：${e.name}（LV.${e.lv}）---`, "event");
-    beginBattle({ type: "field", enemy: e, expGain: 0, moneyGain: 0, maxRounds: MAX_ROUNDS, ritual: lines, tierName: `無限江湖${kuNan(w) ? "・苦難" : ""}・第 ${w} 波`,
+    const lines = boss ? [[`=== ${enTitle(run.ab, w)}・第 ${w} ${run.ab ? "層" : "波"}：【${e.name}】${e.bdef.title} ===`, "supreme"], [`🗣️ 【${e.name}】：「${e.bdef.intro}」`, "event"]] : null;
+    if (w === 101 && !run.ab) logCombat(`☠️☠️ 你踏入了【無限江湖・苦難】——從這裡開始，每一波敵人的氣血與攻擊都會大幅暴漲。`, "supreme");
+    if (w === 90 && !run.ab) logCombat(`⚠️ 終局之路：第 90–100 波，敵人每波成長大幅加劇。`, "bad");
+    if (!boss) logCombat(`--- ${enTitle(run.ab, w)}・第 ${w} ${run.ab ? "層" : "波"}：${e.name}（LV.${e.lv}）---`, "event");
+    beginBattle({ type: "field", enemy: e, expGain: 0, moneyGain: 0, maxRounds: MAX_ROUNDS, ritual: lines, tierName: `${enTitle(run.ab, w)}・第 ${w} ${run.ab ? "層" : "波"}`,
         onStart: () => { if (!battle) return;
             battle.potions = (rb('guzhu') || player.endless.run.fate === 'tiansha') ? 0 : 1 + eb('pot'); battle.mpPills = 1;
             if (eb('rage0') > 0) battle.rage = Math.min(100, battle.rage + eb('rage0'));
@@ -5453,7 +5620,7 @@ const SECT_CORE = { shaolin: 'fonu', gaibang: 'zuiwo', tangmen: 'qianji', xuesha
 function rbMax(id) { return RB[id].max || RB_RARITY[RB[id].r].max; }
 function rollBuffChoices(run, bossReward) {
     const own = (run.buffs || {});
-    const pool = Object.keys(RB).filter(id => (!RB[id].sect || RB[id].sect === player.sectKey) && (own[id] || 0) < rbMax(id));
+    const pool = Object.keys(RB).filter(id => (!RB[id].sect || RB[id].sect === player.sectKey) && (own[id] || 0) < rbMax(id) && !(id === 'jue' && jLv() <= 0));   // 還沒學絕學時不出現【絕學精研】
     const out = [];
     const take = (cands) => { if (!cands.length) return null; const W = (id) => RB_RARITY[RB[id].r].wt * (RB[id].sect ? 1.5 : 1) * (run.fate === 'tianxuan' ? { w: 1, b: 1.8, g: 3 }[RB[id].r] : 1); const tot = cands.reduce((a, id) => a + W(id), 0); let r = Math.random() * tot; for (const id of cands) { r -= W(id); if (r <= 0) return id; } return cands[cands.length - 1]; };
     const core = SECT_CORE[player.sectKey];   // 首領獎勵：本門核心絕品還沒拿到時必定出現
@@ -5585,7 +5752,7 @@ function bondSummaryHtml(run) {
 }
 function rollGChoices(run) {
     const own = run.buffs || {};
-    const pool = Object.keys(RB).filter(id => RB[id].r === "g" && (!RB[id].sect || RB[id].sect === player.sectKey) && (own[id] || 0) < rbMax(id));
+    const pool = Object.keys(RB).filter(id => RB[id].r === "g" && (!RB[id].sect || RB[id].sect === player.sectKey) && (own[id] || 0) < rbMax(id) && !(id === 'jue' && jLv() <= 0));   // 還沒學絕學時不出現【絕學精研】
     const out = []; while (out.length < 3 && pool.length) out.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
     return out;
 }
@@ -6025,6 +6192,7 @@ function endlessLocked() { return !isBeta() && player.level < ENDLESS_MIN_LV; }
 function startEndless(instant, skip) {
     if (battle) { logCombat("戰鬥進行中！", "bad"); return; }
     const R = endlessRec();
+    if (R.run && R.run.ab && player.loc === "萬壽窟") { logCombat("你還有一趟【潛龍淵】正在進行，先到鏡月湖打完或結算離開。", "bad"); return; }
     if (!R.run && endlessLocked()) { logCombat(`🔒 無限江湖要人物達到 Lv.${ENDLESS_MIN_LV} 才開放（目前 Lv.${player.level}）。`, "bad"); return; }
     if (!R.run) {
         if (player.hp < getMaxHP()) { player.hp = getMaxHP(); }
@@ -6043,14 +6211,14 @@ function startEndless(instant, skip) {
     endlessNextWave();
 }
 function renderEndlessCard() {
-    const R = endlessRec(), run = R.run;
+    const R = endlessRec(), abNow = abRun(), run = abNow ? null : R.run;
     const bossList = ENDLESS_BOSSES.map((x, i) => `第 ${(i + 1) * 10} 波【${x.name}】${x.mechTip}`).join("<br>") + "<br>" + Object.keys(ENDLESS_NEW).map(w => `第 ${w} 波【${ENDLESS_NEW[w].name}】${ENDLESS_NEW[w].mechTip}`).join("<br>");
     return `<div class="gear-card" style="border-color:#7fb8dd;">
         <div class="gear-name">🏔️ 無限江湖　<span class="gear-meta">戰死方休・越後越難</span></div>
         <div class="gear-meta">一路連戰直到倒下：每波一名野外敵人，每 10 波一位無限首領，越往後越強；第 60–80 波是異界首領，第 110–200 波是上古神魔；第 90–100 波為終局關卡，第 101 波起進入【苦難】。每突破一波回復 20% 氣血，氣血會一路帶下去；每場戰鬥只有 1 顆金創藥、1 顆調息丸。每突破 5 波可選一張【機緣】增益，同類增益集滿觸發【羈絆】；途中可能遇到【奇遇】與【精英】。每次踏入先抽【命格】三選一；擊敗首領可得【秘寶】；增益疊滿 5 層會【進化】。</div>
         <div class="gear-meta" style="margin-top:4px;">最佳紀錄：第 ${R.best} 波｜挑戰 ${R.runs} 次${run ? `｜<span style="color:#e07a6a;">進行中：第 ${run.wave} 波</span>` : ""}</div>
         ${!run && R.lastDeath ? `<div class="gear-meta" style="margin-top:3px; color:#e07a6a; overflow-wrap:anywhere;">☠️ 上次倒在第 ${R.lastDeath.wave} 波：${R.lastDeath.txt}</div>` : ""}
-        ${!run && endlessLocked() ? `<button class="btn" style="margin-top:6px;" disabled>🔒 人物 Lv.${ENDLESS_MIN_LV} 開放（目前 Lv.${player.level}）</button>` : !run && endlessSkipStart(R.best) > 1 ? `<button class="btn btn-primary" style="margin-top:6px;" onclick="startEndless(false, true)" ${battle ? "disabled" : ""}>⏩ 從第 ${endlessSkipStart(R.best)} 波開始</button>
+        ${abNow ? `<button class="btn" style="margin-top:6px;" disabled>先結束進行中的潛龍淵（鏡月湖）</button>` : !run && endlessLocked() ? `<button class="btn" style="margin-top:6px;" disabled>🔒 人物 Lv.${ENDLESS_MIN_LV} 開放（目前 Lv.${player.level}）</button>` : !run && endlessSkipStart(R.best) > 1 ? `<button class="btn btn-primary" style="margin-top:6px;" onclick="startEndless(false, true)" ${battle ? "disabled" : ""}>⏩ 從第 ${endlessSkipStart(R.best)} 波開始</button>
         <div class="gear-meta" style="margin-top:3px; color:#e8b04a;">⚠️ 略過第 1–${endlessSkipStart(R.best) - 1} 波：沿途的增益、奇遇、秘寶照樣讓你選，但這些波數<b>不給修為、金錢與神元</b>。</div>
         <button class="btn" style="margin-top:6px;" onclick="startEndless()" ${battle ? "disabled" : ""}>⚔️ 從第 1 波開始</button>` :
         `<button class="btn btn-primary" style="margin-top:6px;" onclick="startEndless()" ${battle ? "disabled" : ""}>${run ? `繼續挑戰（第 ${run.wave} 波${run.skipTo && run.wave < run.skipTo ? "，跳關中" : ""}）` : "⚔️ 踏入無限江湖"}</button>`}
@@ -6154,7 +6322,7 @@ function renderBosses() {
     const box = document.getElementById("boss-list");
     if (!box) return;
     document.getElementById("will-text").innerText = `${player.will}`;
-    box.innerHTML = `<div data-k="endless">${renderEndlessCard()}</div>`;
+    box.innerHTML = `<div data-k="endless">${renderEndlessCard()}</div><div data-k="abyss">${renderAbyssCard()}</div>`;
     for (const bd of BOSS_LIST) {
         const lock = bossUnlockInfo(bd);
         const hidden = bd.hidden && lock;
@@ -6308,6 +6476,11 @@ function renderChips() {
     if (bombArmed(b)) ec.push(chip(b.eg >= 50 ? "🧨引信將盡" : "🧨引信", b.eg >= 50 ? "#ff5a5a" : "#e67e22", `霹靂自爆：第一次出手時自爆，造成攻擊力 ${BOMB_MUL * 100}% 的傷害（可閃躲、格檔，防禦減半）。`));
     if (hasT(b.enemy, 'exile')) ec.push(chip("🥀同門", "#b48ead", `同門路數：他熟知你的門派招式，你的攻擊力 -${EXILE_ATK * 100}%、命中率 -${EXILE_MISS * 100}%（已計入狀態欄數值）。`));
     if (hasT(b.enemy, 'mist') && b.poison.turns > 0 && b.mistL) pc.push(chip(`🌫️毒霧 ${b.mistL}層`, "#8e44ad", "七仙毒霧：每回合損失氣血（無視減傷），可疊 3 層。"));
+    if (b.enemy.abyss && b.enemy.mechs) {
+        for (const m of [...new Set([...b.enemy.mechs, b.abNow])]) { const x = AB_BOSSES.find(y => y.mech === m); if (!x) continue;
+            const hot = (m === 'chaofeng' && r % 2 === 0) || (m === 'fuxi' && b.abSeal) || (m === 'yazi' && (b.abGrudge || 0) >= 3);
+            ec.push(chip(`🐉${AB_MECH[m] || "九子歸宗"}${m === 'yazi' ? ` ${b.abGrudge || 0}/5` : ""}`, hot ? "#ff5a5a" : "#7fd6b8", x.mechTip)); }
+    }
     if (b.enemy.isEndless && b.enemy.mechs) {
         const M = b.enemy.mechs;
         if (b.phantom > 0) ec.push(chip(`🦊幻影 ${b.phantom}`, "#e0a0ff", `幻影：你的攻擊有 ${Math.round(b.phantom / (b.phantom + 1) * 100)}% 機率打到幻影（沒有傷害，打散一個）。每 4 回合再生成 2 個（最多 4 個）。`));
@@ -6671,18 +6844,18 @@ function startCombat(type, instant) {
 
     if (type === 'field') {
         eLv = player.level;
-        expGain = Math.floor(40 * Math.pow(1.12, player.level) + player.level * 25);
-        moneyGain = Math.floor(25 * Math.pow(1.1, player.level) + player.level * 12);
+        expGain = Math.floor(fieldExp(player.level));
+        moneyGain = Math.floor(fieldMoney(player.level));
         logCombat("--- 踏入野外遇敵 ---");
     } else if (type === 'sect') {
         eLv = Math.min(MAX_PLAYER_LEVEL, player.level + 1);
-        expGain = Math.floor(120 * Math.pow(1.15, player.level) + player.level * 50);
+        expGain = Math.floor(sectExp(player.level));
         moneyGain = 0;
         logCombat("--- 門派切磋演武 ---");
     } else if (type === 'arena') {
         eLv = Math.max(1, Math.min(MAX_PLAYER_LEVEL, player.level + Math.floor(Math.random() * 4 - 2)));
         expGain = 0;
-        moneyGain = Math.floor(150 * Math.pow(1.18, player.level) + player.level * 65);
+        moneyGain = Math.floor(arenaMoney(player.level));
         logCombat("--- 進入競技場死鬥 ---");
     }
 
@@ -6972,7 +7145,7 @@ function battleBossSkill(b) {
             if (gWindOn()) { b._windAtk = Math.floor(enemy.atk * mul); windCounter(b); }
             if (gDrunkOn()) drunkConfuse(b);
             if (enemy.dodgeDown) { b.dodgeDown = { round: b.round + 1, pct: enemy.dodgeDown }; logCombat(`🌀 【${enemy.name}】氣機鎖定你的身形，下回合你的閃避率 -${Math.round(enemy.dodgeDown * 100)}%。`, "bad"); }
-            if (enemy.isEndless && ENDLESS_NEW[enemy.wave]) newBossAfter(b, c, 0);
+            if (enemy.isEndless && enNew(enemy)) newBossAfter(b, c, 0);
             return;
         }
         mul *= 1.3;
@@ -6990,7 +7163,7 @@ function battleBossSkill(b) {
     b._windAtk = 0; b._skillMiss = c.noEvade ? -1 : (c.miss || 0);
     const d = executeEnemyTurn(Math.floor(enemy.atk * mul), "skill", enemy);
     b._skillMiss = 0;
-    if (enemy.isEndless && ENDLESS_NEW[enemy.wave]) newBossAfter(b, c, d);
+    if (enemy.isEndless && enNew(enemy)) newBossAfter(b, c, d);
     { const real = absorbShield(b, d); noteHit(b, `${eName(enemy)}的蓄力招【${c.name}】`, real, '直接傷害'); player.hp = Math.max(0, player.hp - real); }
     if (d > 0) addRage(b, 10);
     enemyVamp(b, d);
@@ -7148,6 +7321,14 @@ function fenghuaReflect(b, d) {
 const XH_CAP = 0.7, XH_BURST = 3.0, XH_BURST_COST = 0.35, XD_COST = 0.4, XD_HEAL = 0.3;
 function xhOn() { return player.sectKey === 'xuesha'; }
 const XJ_SHIELD = 1.5, XJ_CAP = 0.8, FH_GUARD = 30;   // 血煞【血甲】：燃燒的氣血 ×1.5 化為護盾（上限最大氣血 80%）；風華血月減傷 30%
+// Beta9.5【血氣方剛】（《論語・季氏》）：尚未學會絕學時，受到的傷害也匯入血河，血祭帶吸血；學會絕學後由【血煞魔鞭】取代
+const XQ_RIVER = 0.35, XQ_DRAIN = 8;
+function xqOn() { return xhOn() && jLv() <= 0; }
+function xqHurt(b, amt) {
+    if (!xqOn() || !b || !(amt > 0)) return;
+    const cap = xhCap(), before = b.xh || 0; b.xh = Math.min(cap, before + amt * XQ_RIVER);
+    if (before < cap && b.xh >= cap) logCombat("🌊 【血氣方剛】傷處湧出的鮮血匯滿血河，下一招化為【血河倒懸】！", "supreme");
+}
 function xhGain(b, amt) {
     if (!b || !xhOn() || amt <= 0) return;
     {   // 【血甲】以血換盾
@@ -7389,7 +7570,7 @@ function playerTurn(b) {
                 cn = mv[i]; if (i === mv.length - 1) { cm *= 1.3; cn += "（終式）"; }
             }
             let cmiss = 0, ckey = null;
-            if (enemy.isEndless && ENDLESS_NEW[enemy.wave]) [cn, cm, cmiss, ckey] = newBossCharge(b, bd);
+            if (enemy.isEndless && enNew(enemy)) [cn, cm, cmiss, ckey] = newBossCharge(b, bd);
             b.charge = { name: cn, mul: cm, miss: cmiss, key: ckey, choice: null, done: false };
             logCombat(`⚠️ 【${enemy.name}】氣勢驟變，正在蓄力【${cn}】！${cmiss ? `（命中較低：你的閃避 +${Math.round(cmiss * 100)}%）` : ""}`, "bad");
             if (ckey && ckey.includes && (ckey === 'qianshou' || (Array.isArray(ckey) && ckey.includes('tomb')))) logCombat(`👁️ 這一招鎖死了你的身形——無法閃避，只能防禦或硬接！`, "bad");
@@ -7521,7 +7702,7 @@ function autoChoose(b) {
     if (b.enemy.isEndless) { autoItems(b); if (b.enemyHp <= 0) return 'guard'; }
     const maxHp = getMaxHP(), pct = player.hp / maxHp;
     // 異界首領的應對：天羽飛天時不出手；燐霜只在傷害過重時防守；暴食只在蓄力時出手
-    const NM = b.enemy.isEndless && ENDLESS_NEW[b.enemy.wave] && b.enemy.mechs[0];
+    const NM = b.enemy.isEndless && enNew(b.enemy) && b.enemy.mechs[0];
     if (NM) {
         const cw = b.charge && !b.charge.done, est = cw ? b.enemy.atk * b.charge.mul * (1 - playerGuard()) : 0;
         const dodgeP = Math.min(evadeCap(), 0.5 + getPlayerDodgeRate());
@@ -7723,7 +7904,7 @@ function endBattle() {
     if (player.hp > 0 && b.enemyHp <= 0 && enemy.isBoss && !b.instant) sfxVictory();
     if (player.hp <= 0 && b.enemyHp > 0) {
         const dr = deathReport(b); dr.forEach((t, i) => logCombat(t, i ? "event" : "supreme"));
-        if (enemy.isEndless && !enemy.isDummy && player.endless) player.endless.lastDeath = { wave: enemy.wave, txt: dr.join(" ").replace(/^☠️ 【死因】/, "") };
+        if (enemy.isEndless && !enemy.isDummy && player.endless) (enemy.abyss ? abRec() : player.endless)[enemy.abyss ? "death" : "lastDeath"] = { wave: enemy.wave, txt: dr.join(" ").replace(/^☠️ 【死因】/, "") };
     }
     let expGain = b.expGain, moneyGain = b.moneyGain;
     const _pl = pillOf();
@@ -8112,7 +8293,7 @@ function executePlayerTurn(enemy, opts) {
 
     // 裝備「吸血」詞條：命中時回復造成傷害的 n%
     const xDrain = (player.sectKey === 'xuesha' && jLv() > 0 && battle && battle.xueDrain >= battle.round) ? [3, 4, 5, 6, 8][jLv() - 1] + talentStat('whipDrain') : 0;   // 血煞魔鞭：血祭附帶吸血
-    const xLeech = (player.sectKey === 'xuesha' && battle && (battle.xueBuff >= battle.round || window._xueshaBoost)) ? talentStat('xueLeech') : 0;
+    const xLeech = (player.sectKey === 'xuesha' && battle && (battle.xueBuff >= battle.round || window._xueshaBoost)) ? talentStat('xueLeech') + (xqOn() ? XQ_DRAIN : 0) : 0;
     let drainPct = Math.min(100, (gearStat('drain') + xDrain + xLeech + lifeBonusPct() + (xueFrenzyOn() ? FRENZY_DRAIN : 0) + (buffActive('gaibang') && gbPowerOn() ? 25 : 0)) );
     if (drainPct > 0) {
         let drainHeal = Math.max(1, Math.floor(damage * drainPct / 100));
@@ -8158,6 +8339,7 @@ function anqiVolley(b) {
 // ===== 死因紀錄（Beta8.31）：每次扣血都記下來源，倒下時列出致命一擊與最後三回合的傷害來源 =====
 function noteHit(b, src, amt, kind, crit) {
     if (!b || !(amt > 0)) return;
+    xqHurt(b, amt);
     b.lastHit = { src, amt, kind, hp0: player.hp, max: getMaxHP(), round: b.round, crit: crit === undefined ? !!(kind === '直接傷害' && window._eCrit) : !!crit };
     (b.hitLog = b.hitLog || []).push({ r: b.round, src, amt });
     if (b.hitLog.length > 40) b.hitLog.shift();
@@ -8412,7 +8594,7 @@ const LOC_DEF = {
     "古茶園":   { acts: ["travel"], boss: ["qiaofeng"], h: "山腳茶園。御林錦衣衛微服在此巡查。" },
     "野宿村":   { acts: ["inn"], dummy: true, h: "湖中小洲的村落。村裡的客棧付錢就能立刻回滿氣血（傷得越重越貴）；村口立著練功用的木人樁。" },
     "隱秘梯田": { acts: ["field", "travel"], h: "山間梯田，常有山賊騷擾；也有退隱的前輩在此務農。" },
-    "鏡月湖":   { acts: ["travel"], h: "波光如鏡的大湖，月夜尤其動人，適合遊歷尋奇。" },
+    "鏡月湖":   { acts: ["travel"], abyss: true, h: "波光如鏡的大湖，月夜尤其動人，適合遊歷尋奇。傳說湖底有潛龍淵，Lv.5 即可下潛歷練。" },
     "梵羅門":   { acts: ["sect", "travel"], sect: "shaolin", h: "雪山之巔的梵羅門總壇，可與門人切磋。" },
     "血煞盟":   { acts: ["sect", "travel"], sect: "xuesha", h: "荒原上的血煞盟寨，可與門人切磋。" },
     "碧林幫":   { acts: ["sect", "travel"], sect: "gaibang", h: "竹林深處的碧林幫，可與門人切磋。" },
@@ -8427,7 +8609,7 @@ const LOC_ACT = {
     arena: ["🏟️ 擂台死鬥（大量金錢）", "startCombat('arena')"], inn: ["🏮 客棧住宿（回滿氣血）", "innRest()"]
 };
 // 抵達事件：進入新地點時 35% 機率發生
-function locUnit() { const L = player.level || 1; return { exp: Math.floor(40 * Math.pow(1.12, L) + L * 25), money: Math.floor(25 * Math.pow(1.1, L) + L * 12) }; }
+function locUnit() { const L = player.level || 1; return { exp: Math.floor(fieldExp(L)), money: Math.floor(fieldMoney(L)) }; }
 const LOC_ARRIVE = {
     "荒漠邊塞": [() => { const m = locUnit().money * 3; player.money += m; return [`🐫 【商隊謝禮】你順手替商隊趕走了尾隨的野狼，商隊塞給你 ${fmt(m)} 兩。`, "good"]; },
                () => { const d = Math.floor(getMaxHP() * 0.10); player.hp = Math.max(1, player.hp - d); return [`🏹 【馬賊冷箭】沙丘後射來一支冷箭，你損失 ${fmt(d)} 點氣血。`, "bad"]; }],
@@ -8485,7 +8667,7 @@ function placeOf(n) { return WM_PLACES.find(p => p.n === n) || { n, h: "" }; }
 function locDesc(n) { const d = LOC_DEF[n] || {}; return d.h || placeOf(n).h; }
 function locActsText(n) {
     const d = LOC_DEF[n] || {}, out = (d.acts || []).map(a => LOC_ACT[a][0].replace(/^\S+\s/, ""));
-    (d.boss || []).forEach(k => out.push("首領：" + BOSS_DEFS[k].name)); if (d.endless) out.push("無限江湖"); if (d.dummy) out.push("木人樁");
+    (d.boss || []).forEach(k => out.push("首領：" + BOSS_DEFS[k].name)); if (d.endless) out.push("無限江湖"); if (d.abyss) out.push("潛龍淵"); if (d.dummy) out.push("木人樁");
     return out.join("、");
 }
 function selectPlace(n) {
@@ -8518,7 +8700,7 @@ function renderLocPanel() {
     apInit(); initWorldMap();
     const n = player.loc, d = LOC_DEF[n] || {};
     const acts = (d.acts || []).map(a => `<button class="btn btn-primary" onclick="${LOC_ACT[a][1]}" ${a === "inn" && (player.hp >= getMaxHP() || player.money < innCost()) ? "disabled" : ""}>${LOC_ACT[a][0]}${a === "inn" ? `<br><small>${player.hp >= getMaxHP() ? "氣血已滿" : `${fmt(innCost())} 兩`}</small>` : ""}</button>`).join("");
-    const hasBoss = (d.boss || []).length || d.endless || d.dummy;
+    const hasBoss = (d.boss || []).length || d.endless || d.abyss || d.dummy;
     lp.innerHTML = `<div class="loc-card"><div class="loc-h">📍 ${n}${d.free ? "　<span style='font-size:0.72rem; color:var(--text-dim); font-weight:normal;'>城鎮：進出不耗行動點</span>" : ""}</div>
         <div style="font-size:0.78rem; color:var(--text-dim);">${locDesc(n)}</div>
         ${acts ? `<div class="loc-acts">${acts}</div>` : ""}
@@ -8530,7 +8712,7 @@ function renderLocPanel() {
 }
 function locMoveBosses() {
     const dst = document.getElementById("loc-boss"), src = document.getElementById("boss-list"); if (!dst || !src || !player) return;
-    const d = LOC_DEF[player.loc] || {}, want = [...(d.endless ? ["endless"] : []), ...(d.boss || []), ...(d.dummy ? ["dummy"] : [])];
+    const d = LOC_DEF[player.loc] || {}, want = [...(d.endless ? ["endless"] : []), ...(d.abyss ? ["abyss"] : []), ...(d.boss || []), ...(d.dummy ? ["dummy"] : [])];
     dst.innerHTML = "";
     want.forEach(k => { const c = src.querySelector(`[data-k="${k}"]`); if (c) dst.appendChild(c); });
 }

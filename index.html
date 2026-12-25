@@ -2977,9 +2977,10 @@ function addAttr(k) {
     }
 }
 
-const GAME_VERSION = "Beta9.6", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-25";
+const GAME_VERSION = "Beta9.61", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-25";
 // 版本規則：小改動 → 小數點第二位（4.01、4.02…）；大改動 → 小數點第一位（4.1、4.2…）
 const CHANGELOG = [
+    { v: "Beta9.61", d: "2026-12-25", items: ["武器神化每次另外花費銀兩，依武器等級計算（Lv.50 武器每次 500 萬兩，等級越低越便宜）；成功率、神晶石與機會次數不變"] },
     { v: "Beta9.6", d: "2026-12-25", items: [
         "新增【武器神化】：在「人物裝備」的武器下方，消耗 3 顆神晶石嘗試神化，成功率 10%；失敗用掉一次機會，10 次用盡後再失敗，武器完全毀損",
         "神化成功隨機附加一項屬性，共八種：無雙、神速、鐵甲、極限、九陽、九陰、倚天、屠龍；每把武器一項，套裝武器也可以神化",
@@ -4124,7 +4125,8 @@ function rollDrop(enemy, dungeon, tierOverride) {
 
 // ==================== 武器神化（Beta9.6）====================
 // 每次消耗神晶石；失敗扣一次機會，10 次機會用盡後再失敗，武器即毀損。成功後隨機附加一項神化屬性，每把武器一項
-const SJ_MAX = 999, GOD_COST = 3, GOD_RATE = 0.10, GOD_TRIES = 10;
+const SJ_MAX = 999, GOD_COST = 3, GOD_RATE = 0.10, GOD_TRIES = 10, GOD_MONEY = 2000;
+function godMoney(it) { const L = Math.max(1, (it && it.lv) || 1); return GOD_MONEY * L * L; }   // 銀兩花費隨武器等級：Lv50 每次 500 萬兩（Beta9.61）
 const GODS = {
     wushuang: { n: "無雙", ico: "⚔️", c: "#f5b041", q: "國士無雙——《史記・淮陰侯列傳》", st: { crit: 15, critDmg: 80 }, d: "爆擊率 +15%、爆擊傷害 +80%、出手傷害 +25%；每次爆擊疊 1 層【無雙】，每層傷害 +4%（最多 10 層）" },
     shensu:   { n: "神速", ico: "💨", c: "#7fd6e8", q: "兵貴神速——《三國志・郭嘉傳》", st: { speedPct: 30, extraAct: 35, dodge: 10 }, d: "速度 +30%、閃躲 +10%、出手傷害 +15%；每次行動後 35% 機率再出手一次" },
@@ -4169,26 +4171,26 @@ function openGodModal() { if (battle || !player.weapon) return; godArm = false; 
 function closeGodModal() { document.getElementById("god-modal").style.display = "none"; }
 function renderGodModal() {
     const it = player.weapon, box = document.getElementById("god-body"); if (!box) return;
-    const g = godOf(it), left = it ? godLeft(it) : 0, sj = player.sj || 0, last = it && !g && left <= 0;
+    const g = godOf(it), left = it ? godLeft(it) : 0, sj = player.sj || 0, cost = godMoney(it), poor = player.money < cost, last = it && !g && left <= 0;
     const list = Object.keys(GODS).map(k => { const x = GODS[k], on = it && it.god === k; return `<div class="god-it${on ? " on" : ""}"><b style="color:${x.c}">${x.ico} ${x.n}</b><span class="gq">${x.q}</span><div>${x.d}</div></div>`; }).join("");
     box.innerHTML = `<div class="god-h">💠 武器神化</div>
         ${it ? `<div style="margin:6px 0 2px;">${itemTitle(it)}</div>` : `<div style="margin:8px 0; color:var(--accent-red);">你手上沒有武器。到商店購買，或從背包裝備一把。</div>`}
         ${godMsg ? `<div class="god-msg" style="color:${godMsg.c}">${godMsg.t}</div>` : ""}
         ${!it ? "" : g ? `<div style="font-size:0.82rem;">這把武器已經神化，屬性為【<b style="color:${g.c}">${g.n}</b>】。</div>`
-        : `<div class="god-st"><span>神晶石 <b>${fmt(sj)}</b></span><span>每次消耗 <b>${GOD_COST}</b></span><span>成功率 <b>${Math.round(GOD_RATE * 100)}%</b></span><span>剩餘機會 <b style="color:${left <= 2 ? "var(--accent-red)" : "inherit"}">${left}／${GOD_TRIES}</b></span></div>
+        : `<div class="god-st"><span>神晶石 <b style="color:${sj < GOD_COST ? "var(--accent-red)" : "inherit"}">${fmt(sj)}</b>／每次 ${GOD_COST}</span><span>每次銀兩 <b style="color:${poor ? "var(--accent-red)" : "inherit"}">${fmt(cost)}</b></span><span>成功率 <b>${Math.round(GOD_RATE * 100)}%</b></span><span>剩餘機會 <b style="color:${left <= 2 ? "var(--accent-red)" : "inherit"}">${left}／${GOD_TRIES}</b></span></div>
         <div style="font-size:0.76rem; color:${last ? "#ff8a7a" : "var(--text-dim)"};">${last ? "機會已經用盡：這次再失敗，武器會<b>完全毀損</b>，無法復原。" : `失敗會用掉一次機會；${GOD_TRIES} 次用盡後再失敗，武器會完全毀損。隨時可以停手，武器照常使用。`}</div>
-        <button class="btn btn-primary" id="god-go" style="margin-top:8px;" onclick="deifyWeapon()" ${sj < GOD_COST ? "disabled" : ""}>${sj < GOD_COST ? `神晶石不足（${sj}／${GOD_COST}）` : last ? (godArm ? "⚠️ 再按一次：失敗就毀損" : "⚠️ 背水一戰") : "💠 神化"}</button>`}
-        ${isBeta() ? `<button class="btn" style="margin-top:6px;" onclick="player.sj=Math.min(SJ_MAX,(player.sj||0)+30);saveGame();renderGodModal();renderEquip()">神晶石 +30（測試）</button>` : ""}
+        <button class="btn btn-primary" id="god-go" style="margin-top:8px;" onclick="deifyWeapon()" ${sj < GOD_COST || poor ? "disabled" : ""}>${sj < GOD_COST ? `神晶石不足（${sj}／${GOD_COST}）` : poor ? `銀兩不足（需要 ${fmt(cost)} 兩）` : last ? (godArm ? "⚠️ 再按一次：失敗就毀損" : "⚠️ 背水一戰") : "💠 神化"}</button>`}
+        ${isBeta() ? `<button class="btn" style="margin-top:6px;" onclick="player.sj=Math.min(SJ_MAX,(player.sj||0)+30);player.money+=50000000;saveGame();updateUI();renderGodModal()">神晶石 +30、銀兩 +5,000 萬（測試）</button>` : ""}
         <div class="god-list">${list}</div>
         <div style="font-size:0.74rem; color:var(--text-dim); margin-top:6px;">神晶石由無限江湖掉落：首領必掉 2～5 顆，精英與一般敵人有機率掉落。</div>
         <button class="btn" style="margin-top:8px;" onclick="closeGodModal()">返回</button>`;
 }
 function deifyWeapon() {
     if (battle) return;
-    const it = player.weapon; if (!it || it.god || (player.sj || 0) < GOD_COST) return;
+    const it = player.weapon; if (!it || it.god || (player.sj || 0) < GOD_COST || player.money < godMoney(it)) return;
     const last = godLeft(it) <= 0;
     if (last && !godArm) { godArm = true; renderGodModal(); return; }
-    godArm = false; player.sj -= GOD_COST;
+    godArm = false; player.sj -= GOD_COST; player.money -= godMoney(it);
     if (Math.random() < GOD_RATE) {
         it.god = pick(Object.keys(GODS)); it.locked = true; const g = GODS[it.god];
         godMsg = { c: g.c, t: `神化成功！附加【${g.n}】` };

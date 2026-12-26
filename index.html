@@ -605,9 +605,9 @@
         #tut-card .tp { flex: 1; font-size: 0.75rem; color: var(--text-dim); }
         #tut-card .ts { background: none; border: 0; color: var(--text-dim); font-size: 0.78rem; text-decoration: underline; padding: 8px 4px; cursor: pointer; }
         @media (prefers-reduced-motion: reduce) { #tut-spot { transition: none; } }
-        .god-mark { display: inline-block; margin-right: 5px; font-family: 'Noto Serif TC', serif; font-weight: 900; font-size: 1.3em; line-height: 1; color: var(--gc, #ffd76a); text-shadow: 0 0 4px var(--gc, #ffd76a), 0 0 12px var(--gc, #ffd76a); animation: godPulse 2.2s ease-in-out infinite; }
+        .god-mark { display: inline-block; margin-right: 1px; font-family: 'Noto Serif TC', serif; font-weight: 900; font-size: 1.12em; line-height: 1.1; white-space: nowrap; color: var(--gc, #ffd76a); text-shadow: 0 0 4px var(--gc, #ffd76a), 0 0 12px var(--gc, #ffd76a); animation: godPulse 2.2s ease-in-out infinite; }
         @supports ((-webkit-background-clip: text) or (background-clip: text)) { .god-mark { background: linear-gradient(110deg, var(--gc) 0 35%, #fff 50%, var(--gc) 65% 100%) 0 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-shadow: none; filter: drop-shadow(0 0 4px var(--gc)); } }
-        @keyframes godPulse { 0% { background-position: 100% 0; transform: scale(1); } 50% { transform: scale(1.12); filter: drop-shadow(0 0 8px var(--gc)); } 100% { background-position: 0 0; transform: scale(1); } }
+        @keyframes godPulse { 0% { background-position: 100% 0; transform: scale(1); } 50% { transform: scale(1.04); filter: drop-shadow(0 0 8px var(--gc)); } 100% { background-position: 0 0; transform: scale(1); } }
         @media (prefers-reduced-motion: reduce) { .god-mark { animation: none; } }
         .god-need { margin: 8px 0; padding: 8px 10px; border: 1px dashed var(--border-color, #555); border-radius: 4px; font-size: 0.84rem; line-height: 1.7; }
         .god-open { margin-top: 6px; border-color: #7fb8dd; }
@@ -2798,7 +2798,7 @@ function updateUI() {
     document.getElementById("hp-bar").style.width = `${hpPercent}%`;
     paintHp();
 
-    document.getElementById("disp-weapon").innerHTML = player.weapon ? `${godMark(player.weapon)}${esc(player.weapon.name)}${player.weapon.enh > 0 ? ' +' + player.weapon.enh : ''} (攻擊 +${fmt(weaponAtkVal(player.weapon))}${isSpecWeapon(player.weapon) ? "・專精 ×" + WEAPON_SPEC_MUL : ""})` : "無 (攻擊 +0)";
+    document.getElementById("disp-weapon").innerHTML = player.weapon ? `${gearName(player.weapon)}${player.weapon.enh > 0 ? ' +' + player.weapon.enh : ''} (攻擊 +${fmt(weaponAtkVal(player.weapon))}${isSpecWeapon(player.weapon) ? "・專精 ×" + WEAPON_SPEC_MUL : ""})` : "無 (攻擊 +0)";
 
     let sect = sectDB[player.sectKey];
     document.getElementById("neigong-name").innerText = sect.neigong;
@@ -2982,9 +2982,10 @@ function addAttr(k) {
     }
 }
 
-const GAME_VERSION = "Beta9.62", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-25";
+const GAME_VERSION = "Beta9.63", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-26";
 // 版本規則：小改動 → 小數點第二位（4.01、4.02…）；大改動 → 小數點第一位（4.1、4.2…）
 const CHANGELOG = [
+    { v: "Beta9.63", d: "2026-12-26", items: ["神化武器的名稱改為「神·屬性之武器名」，例如「神·無雙之紫電拳套」；屬性文字保留發光特效"] },
     { v: "Beta9.62", d: "2026-12-25", items: ["武器神化改為只限強化到 +10 的傳說（橘色）武器；先前已經神化的武器保留屬性","神化成功的武器，名稱前方會多一個發光的「神」字，顏色依神化屬性而定"] },
     { v: "Beta9.61", d: "2026-12-25", items: ["武器神化每次另外花費銀兩，依武器等級計算（Lv.50 武器每次 500 萬兩，等級越低越便宜）；成功率、神晶石與機會次數不變"] },
     { v: "Beta9.6", d: "2026-12-25", items: [
@@ -3927,10 +3928,11 @@ function affixText(it) {
     if (!it.affixes || !it.affixes.length) return "";
     return it.affixes.map(a => `${AFFIX_DEFS[a.k].label} +${affixVal(it, a)}${AFFIX_DEFS[a.k].unit}`).join("｜");
 }
-function godMark(it) { const g = godOf(it); return g ? `<span class="god-mark" style="--gc:${g.c}" title="神化・${g.n}">神</span>` : ""; }   // 神化武器名稱前的特效字
+function godMark(it) { const g = godOf(it); return g ? `<span class="god-mark" style="--gc:${g.c}" title="神化・${g.n}">神·${g.n}之</span>` : ""; }   // 神化武器名稱前的特效字
+function gearName(it) { return `${godMark(it)}${esc(godOf(it) ? String(it.name).replace(/^🌟?傳說[·・]/u, "") : it.name)}`; }   // 神化武器顯示為「神·無雙之紫電拳套」
 function itemTitle(it) {
     if (it.tier) return `${godMark(it)}<span class="gfx gfx-t${it.tier}"><span class="gt">${esc(it.name)}${it.enh > 0 ? " +" + it.enh : ""}</span></span> <span class="rar-${it.rarity}" style="font-size:0.72rem;">[${RARITY[it.rarity].name}·${SET_TIER_NAME[it.tier]}]</span>`;
-    return `${godMark(it)}<span class="rar-${it.rarity}">${esc(it.name)}${it.enh > 0 ? " +" + it.enh : ""}</span> <span class="rar-${it.rarity}" style="font-size:0.72rem;">[${RARITY[it.rarity].name}${it.tier ? "·" + SET_TIER_NAME[it.tier] : ""}]</span>`;
+    return `<span class="rar-${it.rarity}">${gearName(it)}${it.enh > 0 ? " +" + it.enh : ""}</span> <span class="rar-${it.rarity}" style="font-size:0.72rem;">[${RARITY[it.rarity].name}${it.tier ? "·" + SET_TIER_NAME[it.tier] : ""}]</span>`;
 }
 
 // 掉落與商店共用的稀有度判定：定性越高越容易出好東西
@@ -4204,7 +4206,7 @@ function deifyWeapon() {
         it.god = pick(Object.keys(GODS)); it.locked = true; const g = GODS[it.god];
         godMsg = { c: g.c, t: `神化成功！附加【${g.n}】` };
         logCombat(`💠 【神化成功】【${it.name}】得天地造化，附加神化屬性【${g.n}】：${g.d}。`, "supreme");
-        celebrate(g.ico, `神化・${g.n}`, `${godMark(it)}${esc(it.name)}<br>${g.q}<br>${g.d}`, "gold");
+        celebrate(g.ico, `神化・${g.n}`, `${gearName(it)}<br>${g.q}<br>${g.d}`, "gold");
     } else if (last) {
         player.weapon = null; godMsg = { c: "#ff8a7a", t: `神光潰散，【${esc(it.name)}】完全毀損。` };
         logCombat(`💥 【神化失敗】神光潰散，【${it.name}】承受不住，完全毀損！`, "bad");

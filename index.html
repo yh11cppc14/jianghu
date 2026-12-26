@@ -2987,9 +2987,10 @@ function addAttr(k) {
     }
 }
 
-const GAME_VERSION = "Beta9.7", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-26";
+const GAME_VERSION = "Beta9.71", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-26";
 // 版本規則：小改動 → 小數點第二位（4.01、4.02…）；大改動 → 小數點第一位（4.1、4.2…）
 const CHANGELOG = [
+    { v: "Beta9.71", d: "2026-12-26", items: ["無限江湖第 60 波以後的神晶石掉落提高：首領第 60～100 波 10 顆（原 3）、110 波起 15 顆（原 5）；精英 25%、一般敵人 10% 機率掉 2 顆"] },
     { v: "Beta9.7", d: "2026-12-26", items: [
         "新增【神化轉移】：已神化的武器可隨機換成另一種屬性，每把最多 3 次，出現過的屬性不會再出現；每次 300 顆神晶石、1 億兩，必定成功",
         "彈出視窗右上角新增 ✕ 按鈕，可以直接關閉；戰鬥結束後的戰鬥視窗也有"
@@ -4189,9 +4190,10 @@ function moveGod() {
 }
 function godAble(it) { return !!it && it.slot === "weapon" && it.rarity === 3 && (it.enh || 0) >= 10; }   // Beta9.62：只有 +10 的傳說（橘色）武器能神化
 function godLeft(it) { return Math.max(0, GOD_TRIES - (it.godFail || 0)); }
-function crystalDrop(e) {   // 神晶石：首領波必掉，一般敵人 4%，精英 12%
-    if (e.isBoss) return e.wave > 100 ? 5 : e.wave > 50 ? 3 : 2;
-    return Math.random() < (e.elite ? 0.12 : 0.04) ? 1 : 0;
+function crystalDrop(e) {   // 神晶石（Beta9.71 提高第 60 波以後）：首領必掉 2／10／15 顆；一般敵人 4%→10%、精英 12%→25%，第 60 波起一次 2 顆
+    const deep = e.wave >= 60;
+    if (e.isBoss) return e.wave > 100 ? 15 : deep ? 10 : 2;
+    return Math.random() < (e.elite ? (deep ? 0.25 : 0.12) : (deep ? 0.10 : 0.04)) ? (deep ? 2 : 1) : 0;
 }
 function godDmg(b, enemy, isCrit) {   // 神化：出手傷害倍率
     if (!b || !player.weapon || !player.weapon.god) return 1;
@@ -4232,7 +4234,7 @@ function renderGodModal() {
         <button class="btn btn-primary" id="god-go" style="margin-top:8px;" onclick="deifyWeapon()" ${sj < GOD_COST || poor ? "disabled" : ""}>${sj < GOD_COST ? `神晶石不足（${sj}／${GOD_COST}）` : poor ? `銀兩不足（需要 ${fmt(cost)} 兩）` : last ? (godArm ? "⚠️ 再按一次：失敗就毀損" : "⚠️ 背水一戰") : "💠 神化"}</button>`}
         ${isBeta() ? `<button class="btn" style="margin-top:6px;" onclick="player.sj=Math.min(SJ_MAX,(player.sj||0)+300);player.money+=100000000;saveGame();updateUI();renderGodModal()">神晶石 +300、銀兩 +1 億（測試）</button>` : ""}
         <div class="god-list">${list}</div>
-        <div style="font-size:0.74rem; color:var(--text-dim); margin-top:6px;">神晶石由無限江湖掉落：首領必掉 2～5 顆，精英與一般敵人有機率掉落。</div>
+        <div style="font-size:0.74rem; color:var(--text-dim); margin-top:6px;">神晶石由無限江湖掉落：首領必掉（第 10～50 波 2 顆、60～100 波 10 顆、110 波起 15 顆），精英與一般敵人有機率掉落，第 60 波起機率與數量都提高。</div>
         <button class="btn" style="margin-top:8px;" onclick="closeGodModal()">返回</button>`;
 }
 function deifyWeapon() {

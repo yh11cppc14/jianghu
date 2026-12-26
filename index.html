@@ -610,6 +610,11 @@
         @keyframes godPulse { 0% { background-position: 100% 0; transform: scale(1); } 50% { transform: scale(1.04); filter: drop-shadow(0 0 8px var(--gc)); } 100% { background-position: 0 0; transform: scale(1); } }
         @media (prefers-reduced-motion: reduce) { .god-mark { animation: none; } }
         .god-need { margin: 8px 0; padding: 8px 10px; border: 1px dashed var(--border-color, #555); border-radius: 4px; font-size: 0.84rem; line-height: 1.7; }
+        .mx { position: sticky; top: 0; float: right; z-index: 5; width: 34px; height: 34px; margin: -5px -5px -14px 8px; padding: 0; font-size: 1rem; line-height: 1; font-family: inherit; color: var(--accent-gold); background: var(--t-141417); border: 1px solid var(--accent-gold); border-radius: 50%; cursor: pointer; }
+        .mx.abs { position: absolute; top: 8px; right: 8px; float: none; margin: 0; } .mx.in { position: static; float: none; margin: 0; flex: none; }
+        #bo-x { width: 28px; height: 28px; top: 4px; right: 6px; font-size: 0.85rem; } #bo-x[style*="block"] + label { display: none !important; }
+        .mx:hover { background: var(--accent-gold); color: #141417; }
+        #cl-card { position: relative; } #cl-card > div:nth-child(2) { padding-right: 40px; }
         .god-open { margin-top: 6px; border-color: #7fb8dd; }
         .god-h { font-size: 1.1rem; font-weight: bold; color: var(--accent-gold); }
         .god-msg { font-weight: bold; margin: 6px 0; }
@@ -773,15 +778,15 @@
 </head>
 <body>
 
-<div id="set-modal" onclick="if(event.target===this)closeSettings()"><div class="tm-card" style="max-height:88vh; overflow-y:auto;"><div id="set-body"></div><button class="btn" style="margin-top:8px;" onclick="closeSettings()">關閉</button></div></div>
-<div id="theme-modal" onclick="if(event.target===this)closeThemePick()"><div class="tm-card">
+<div id="set-modal" onclick="if(event.target===this)closeSettings()"><div class="tm-card" style="max-height:88vh; overflow-y:auto;"><button class="mx" onclick="closeSettings()" aria-label="關閉" title="關閉">✕</button><div id="set-body"></div><button class="btn" style="margin-top:8px;" onclick="closeSettings()">關閉</button></div></div>
+<div id="theme-modal" onclick="if(event.target===this)closeThemePick()"><div class="tm-card"><button class="mx" onclick="closeThemePick()" aria-label="關閉" title="關閉">✕</button>
     <div style="text-align:center;font-family:'Noto Serif TC',serif;color:var(--title);font-size:1.05rem;letter-spacing:3px;">介面主題</div>
     <div id="tm-list"></div>
     <button class="btn" style="margin-top:10px;" onclick="closeThemePick()">關閉</button></div></div>
 <svg id="sect-icons" xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><symbol id="ico-shaolin" viewBox="0 0 100 100" overflow="visible"><defs><radialGradient id="bg-shaolin" cx="50%" cy="48%" r="55%"><stop offset="0" stop-color="#2a1f08"/><stop offset="0.7" stop-color="#0d0605"/><stop offset="1" stop-color="#050303"/></radialGradient><radialGradient id="eye-shaolin"><stop offset="0" stop-color="#fff6c8"/><stop offset="0.35" stop-color="#ffb03a"/><stop offset="0.7" stop-color="#ff3a14"/><stop offset="1" stop-color="#ff3a14" stop-opacity="0"/></radialGradient><filter id="fl-shaolin" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.09 0.16" numOctaves="2" seed="49" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.6"/></filter><filter id="gl-shaolin" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><circle cx="50" cy="50" r="47" fill="url(#bg-shaolin)"/><g filter="url(#fl-shaolin)" opacity="0.95"><circle cx="50" cy="50" r="41" fill="none" stroke="#7a5a12" stroke-width="7" opacity="0.8"/><circle cx="50" cy="50" r="37" fill="none" stroke="#ffd36a" stroke-width="2" opacity="0.5"/><path d="M22 70 C14 56 18 40 26 30 M78 70 C86 56 82 40 74 30 M30 84 C40 90 60 90 70 84" stroke="#d2ad5f" stroke-width="3.5" fill="none" opacity="0.6"/></g><g filter="url(#gl-shaolin)"><circle cx="50" cy="50" r="42" fill="none" stroke="#d2ad5f" stroke-width="1.6"/><circle cx="50" cy="50" r="38.5" fill="none" stroke="#7a5a12" stroke-width="1"/></g><g fill="#1a1210" stroke="#d2ad5f" stroke-width="0.9"><path d="M50 1 L53.5 9 L50 13 L46.5 9Z"/><path d="M50 99 L53.5 91 L50 87 L46.5 91Z"/><path d="M1 50 L9 46.5 L13 50 L9 53.5Z"/><path d="M99 50 L91 46.5 L87 50 L91 53.5Z"/></g><g filter="url(#gl-shaolin)"><g fill="#d2ad5f" stroke="#2a1f08" stroke-width="1.1" stroke-linejoin="round"><path d="M50 22 C58 34 58 50 50 64 C42 50 42 34 50 22Z"/><path d="M50 64 C40 58 28 48 26 34 C38 38 46 48 50 64Z"/><path d="M50 64 C60 58 72 48 74 34 C62 38 54 48 50 64Z"/><path d="M50 66 C38 66 24 62 18 52 C32 50 44 56 50 66Z" fill="#b8913f"/><path d="M50 66 C62 66 76 62 82 52 C68 50 56 56 50 66Z" fill="#b8913f"/></g><path d="M50 28 L50 58 M50 64 L46 48 M50 64 L54 48" stroke="#fff2b0" stroke-width="0.8" opacity="0.6"/></g><path d="M30 74 Q50 70 70 74" fill="none" stroke="#d2ad5f" stroke-width="2.4" stroke-linecap="round"/><path d="M37 80 Q50 77 63 80" fill="none" stroke="#d2ad5f" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/></symbol><symbol id="ico-gaibang" viewBox="0 0 100 100" overflow="visible"><defs><radialGradient id="bg-gaibang" cx="50%" cy="48%" r="55%"><stop offset="0" stop-color="#08200f"/><stop offset="0.7" stop-color="#0d0605"/><stop offset="1" stop-color="#050303"/></radialGradient><radialGradient id="eye-gaibang"><stop offset="0" stop-color="#fff6c8"/><stop offset="0.35" stop-color="#ffb03a"/><stop offset="0.7" stop-color="#ff3a14"/><stop offset="1" stop-color="#ff3a14" stop-opacity="0"/></radialGradient><filter id="fl-gaibang" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.09 0.16" numOctaves="2" seed="49" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.6"/></filter><filter id="gl-gaibang" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><circle cx="50" cy="50" r="47" fill="url(#bg-gaibang)"/><g filter="url(#fl-gaibang)" opacity="0.95"><circle cx="50" cy="50" r="41" fill="none" stroke="#14552c" stroke-width="7" opacity="0.8"/><circle cx="50" cy="50" r="37" fill="none" stroke="#8affb0" stroke-width="2" opacity="0.5"/><path d="M22 70 C14 56 18 40 26 30 M78 70 C86 56 82 40 74 30 M30 84 C40 90 60 90 70 84" stroke="#5fbf7f" stroke-width="3.5" fill="none" opacity="0.6"/></g><g filter="url(#gl-gaibang)"><circle cx="50" cy="50" r="42" fill="none" stroke="#5fbf7f" stroke-width="1.6"/><circle cx="50" cy="50" r="38.5" fill="none" stroke="#14552c" stroke-width="1"/></g><g fill="#1a1210" stroke="#5fbf7f" stroke-width="0.9"><path d="M50 1 L53.5 9 L50 13 L46.5 9Z"/><path d="M50 99 L53.5 91 L50 87 L46.5 91Z"/><path d="M1 50 L9 46.5 L13 50 L9 53.5Z"/><path d="M99 50 L91 46.5 L87 50 L91 53.5Z"/></g><g filter="url(#gl-gaibang)" stroke-linecap="round"><line x1="27" y1="76" x2="73" y2="24" stroke="#5fbf7f" stroke-width="7"/><line x1="73" y1="76" x2="27" y2="24" stroke="#5fbf7f" stroke-width="7"/><g stroke="#08200f" stroke-width="2"><line x1="31" y1="67" x2="37" y2="73"/><line x1="59" y1="35" x2="65" y2="41"/><line x1="63" y1="73" x2="69" y2="67"/><line x1="35" y1="41" x2="41" y2="35"/></g><g stroke="#c9f0d4" stroke-width="1" opacity="0.6"><line x1="29" y1="72" x2="71" y2="25"/><line x1="71" y1="72" x2="29" y2="25"/></g></g><circle cx="50" cy="50" r="5" fill="#08200f" stroke="#5fbf7f" stroke-width="1.8"/><path d="M56 52 C64 48 72 50 78 56 C70 58 62 58 56 52Z" fill="#5fbf7f" stroke="#08200f" stroke-width="0.8"/><path d="M44 48 C36 52 28 50 22 44 C30 42 38 42 44 48Z" fill="#5fbf7f" stroke="#08200f" stroke-width="0.8"/></symbol><symbol id="ico-tangmen" viewBox="0 0 100 100" overflow="visible"><defs><radialGradient id="bg-tangmen" cx="50%" cy="48%" r="55%"><stop offset="0" stop-color="#150c26"/><stop offset="0.7" stop-color="#0d0605"/><stop offset="1" stop-color="#050303"/></radialGradient><radialGradient id="eye-tangmen"><stop offset="0" stop-color="#fff6c8"/><stop offset="0.35" stop-color="#ffb03a"/><stop offset="0.7" stop-color="#ff3a14"/><stop offset="1" stop-color="#ff3a14" stop-opacity="0"/></radialGradient><filter id="fl-tangmen" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.09 0.16" numOctaves="2" seed="49" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.6"/></filter><filter id="gl-tangmen" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><circle cx="50" cy="50" r="47" fill="url(#bg-tangmen)"/><g filter="url(#fl-tangmen)" opacity="0.95"><circle cx="50" cy="50" r="41" fill="none" stroke="#3f2a6e" stroke-width="7" opacity="0.8"/><circle cx="50" cy="50" r="37" fill="none" stroke="#c9a6ff" stroke-width="2" opacity="0.5"/><path d="M22 70 C14 56 18 40 26 30 M78 70 C86 56 82 40 74 30 M30 84 C40 90 60 90 70 84" stroke="#a48ad4" stroke-width="3.5" fill="none" opacity="0.6"/></g><g filter="url(#gl-tangmen)"><circle cx="50" cy="50" r="42" fill="none" stroke="#a48ad4" stroke-width="1.6"/><circle cx="50" cy="50" r="38.5" fill="none" stroke="#3f2a6e" stroke-width="1"/></g><g fill="#1a1210" stroke="#a48ad4" stroke-width="0.9"><path d="M50 1 L53.5 9 L50 13 L46.5 9Z"/><path d="M50 99 L53.5 91 L50 87 L46.5 91Z"/><path d="M1 50 L9 46.5 L13 50 L9 53.5Z"/><path d="M99 50 L91 46.5 L87 50 L91 53.5Z"/></g><g transform="translate(50 50)" filter="url(#gl-tangmen)"><g fill="#a48ad4" stroke="#150c26" stroke-width="1.1" stroke-linejoin="round"><path d="M0 -36 L8 -9 L0 -4 L-8 -9Z"/><path d="M36 0 L9 8 L4 0 L9 -8Z"/><path d="M0 36 L-8 9 L0 4 L8 9Z"/><path d="M-36 0 L-9 -8 L-4 0 L-9 8Z"/></g><g stroke="#e6d6ff" stroke-width="0.8" opacity="0.7"><line x1="0" y1="-32" x2="0" y2="-8"/><line x1="32" y1="0" x2="8" y2="0"/><line x1="0" y1="32" x2="0" y2="8"/><line x1="-32" y1="0" x2="-8" y2="0"/></g><circle r="7.5" fill="#150c26" stroke="#a48ad4" stroke-width="2"/><circle r="3" fill="#5fdf8f"/></g><g fill="#5fdf8f" opacity="0.85"><path d="M50 86 q-2 4 0 6 q2 -2 0 -6Z"/><path d="M76 66 q-2 4 0 6 q2 -2 0 -6Z"/></g></symbol><symbol id="ico-xuesha" viewBox="0 0 100 100" overflow="visible"><defs><radialGradient id="bg-xuesha" cx="50%" cy="48%" r="55%"><stop offset="0" stop-color="#2a0806"/><stop offset="0.7" stop-color="#0d0605"/><stop offset="1" stop-color="#050303"/></radialGradient><radialGradient id="eye-xuesha"><stop offset="0" stop-color="#fff6c8"/><stop offset="0.35" stop-color="#ffb03a"/><stop offset="0.7" stop-color="#ff3a14"/><stop offset="1" stop-color="#ff3a14" stop-opacity="0"/></radialGradient><filter id="fl-xuesha" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.09 0.16" numOctaves="2" seed="42" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.6"/></filter><filter id="gl-xuesha" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><circle cx="50" cy="50" r="47" fill="url(#bg-xuesha)"/><g filter="url(#fl-xuesha)" opacity="0.95"><circle cx="50" cy="50" r="41" fill="none" stroke="#7a140b" stroke-width="7" opacity="0.8"/><circle cx="50" cy="50" r="37" fill="none" stroke="#ff3a14" stroke-width="2" opacity="0.5"/><path d="M22 70 C14 56 18 40 26 30 M78 70 C86 56 82 40 74 30 M30 84 C40 90 60 90 70 84" stroke="#e8361c" stroke-width="3.5" fill="none" opacity="0.6"/></g><g filter="url(#gl-xuesha)"><circle cx="50" cy="50" r="42" fill="none" stroke="#e8361c" stroke-width="1.6"/><circle cx="50" cy="50" r="38.5" fill="none" stroke="#7a140b" stroke-width="1"/></g><g fill="#1a1210" stroke="#e8361c" stroke-width="0.9"><path d="M50 1 L53.5 9 L50 13 L46.5 9Z"/><path d="M50 99 L53.5 91 L50 87 L46.5 91Z"/><path d="M1 50 L9 46.5 L13 50 L9 53.5Z"/><path d="M99 50 L91 46.5 L87 50 L91 53.5Z"/></g><path d="M34 31 C25 21 22 9 28 0 C31 13 38 21 45 26Z" fill="#ece3d2" stroke="#070505" stroke-width="1.1"/><path d="M66 31 C75 21 78 9 72 0 C69 13 62 21 55 26Z" fill="#ece3d2" stroke="#070505" stroke-width="1.1"/><path d="M30 6 C30 14 34 20 39 24 M70 6 C70 14 66 20 61 24" stroke="#9a8f80" stroke-width="1" fill="none" opacity="0.7"/><path d="M50 22 L66 26 L77 40 L75 58 L67 72 L58 86 L50 82 L42 86 L33 72 L25 58 L23 40 L34 26Z" fill="#d22a1a" stroke="#070505" stroke-width="1.6"/><path d="M58 30 L55 37 L59 41 M35 62 L40 66 L38 72 M66 60 L62 64" stroke="#5e0f08" stroke-width="0.7" fill="none" opacity="0.8"/><path d="M26 40 C34 34 42 37 48 45 M74 40 C66 34 58 37 52 45" stroke="#070505" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M44 26 L48 39 M56 26 L52 39 M50 23 L50 37" stroke="#070505" stroke-width="2" stroke-linecap="round"/><path d="M27 54 C32 57 34 62 32 68 M73 54 C68 57 66 62 68 68" stroke="#070505" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M30 44 L46 48 L33 52Z M70 44 L54 48 L67 52Z" fill="#070505"/><g filter="url(#gl-xuesha)"><ellipse cx="39" cy="48" rx="6" ry="3.2" fill="url(#eye-xuesha)"/><ellipse cx="61" cy="48" rx="6" ry="3.2" fill="url(#eye-xuesha)"/></g><path d="M33 60 L67 60 L61 77 L50 81 L39 77Z" fill="#070505" stroke="#070505" stroke-width="1.2"/><path d="M34 60 L36.25 68 L38.5 60Z" fill="#ece3d2" stroke="#070505" stroke-width="0.5"/><path d="M61.5 60 L63.75 68 L66 60Z" fill="#ece3d2" stroke="#070505" stroke-width="0.5"/><path d="M39 60 L40.75 65 L42.5 60Z" fill="#ece3d2" stroke="#070505" stroke-width="0.5"/><path d="M42.5 60 L44.25 65 L46 60Z" fill="#ece3d2" stroke="#070505" stroke-width="0.5"/><path d="M46 60 L48 65 L50 60Z" fill="#ece3d2" stroke="#070505" stroke-width="0.5"/><path d="M50 60 L52 65 L54 60Z" fill="#ece3d2" stroke="#070505" stroke-width="0.5"/><path d="M54 60 L55.75 65 L57.5 60Z" fill="#ece3d2" stroke="#070505" stroke-width="0.5"/><path d="M57.5 60 L59.25 65 L61 60Z" fill="#ece3d2" stroke="#070505" stroke-width="0.5"/><path d="M39 77 L41 70 L43 77Z" fill="#ece3d2" stroke="#070505" stroke-width="0.5"/><path d="M57 77 L59 70 L61 77Z" fill="#ece3d2" stroke="#070505" stroke-width="0.5"/><path d="M44 79.5 L45.75 74 L47.5 79.5Z" fill="#ece3d2" stroke="#070505" stroke-width="0.5"/><path d="M47.5 79.5 L48.75 74 L50 79.5Z" fill="#ece3d2" stroke="#070505" stroke-width="0.5"/><path d="M50 79.5 L51.25 74 L52.5 79.5Z" fill="#ece3d2" stroke="#070505" stroke-width="0.5"/><path d="M52.5 79.5 L54.25 74 L56 79.5Z" fill="#ece3d2" stroke="#070505" stroke-width="0.5"/></symbol><symbol id="ico-xixue" viewBox="0 0 100 100" overflow="visible"><defs><radialGradient id="bg-xixue" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#16324a"/><stop offset="0.7" stop-color="#0b1520"/><stop offset="1" stop-color="#050a10"/></radialGradient><filter id="gl-xixue" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><circle cx="50" cy="50" r="47" fill="url(#bg-xixue)"/><g filter="url(#gl-xixue)"><circle cx="50" cy="50" r="42" fill="none" stroke="#bfe6ff" stroke-width="1.6"/><circle cx="50" cy="50" r="38.5" fill="none" stroke="#2c5a7a" stroke-width="1"/></g><g fill="#0b1520" stroke="#bfe6ff" stroke-width="0.9"><path d="M50 1 L53.5 9 L50 13 L46.5 9Z"/><path d="M50 99 L53.5 91 L50 87 L46.5 91Z"/><path d="M1 50 L9 46.5 L13 50 L9 53.5Z"/><path d="M99 50 L91 46.5 L87 50 L91 53.5Z"/></g><g stroke="#dff2ff" stroke-width="2.4" stroke-linecap="round" opacity="0.9"><g id="xx-arm"><line x1="50" y1="50" x2="50" y2="20"/><line x1="50" y1="30" x2="43" y2="24"/><line x1="50" y1="30" x2="57" y2="24"/><line x1="50" y1="39" x2="45" y2="35"/><line x1="50" y1="39" x2="55" y2="35"/></g><use href="#xx-arm" transform="rotate(60 50 50)"/><use href="#xx-arm" transform="rotate(120 50 50)"/><use href="#xx-arm" transform="rotate(180 50 50)"/><use href="#xx-arm" transform="rotate(240 50 50)"/><use href="#xx-arm" transform="rotate(300 50 50)"/></g><g filter="url(#gl-xixue)" stroke-linecap="round"><line x1="28" y1="78" x2="74" y2="22" stroke="#eaf6ff" stroke-width="3.2"/><line x1="29" y1="76.5" x2="73" y2="23.5" stroke="#7fb8dd" stroke-width="1"/><line x1="26" y1="72" x2="36" y2="82" stroke="#c9a46a" stroke-width="4"/><line x1="24" y1="83" x2="29" y2="77" stroke="#8a6a3e" stroke-width="4"/></g><circle cx="50" cy="50" r="4" fill="#0b1520" stroke="#bfe6ff" stroke-width="1.6"/></symbol><symbol id="ico-taixuan" viewBox="0 0 100 100" overflow="visible"><defs><radialGradient id="bg-taixuan" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#2a2f36"/><stop offset="0.7" stop-color="#14171c"/><stop offset="1" stop-color="#08090b"/></radialGradient><filter id="gl-taixuan" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><circle cx="50" cy="50" r="47" fill="url(#bg-taixuan)"/><g filter="url(#gl-taixuan)"><circle cx="50" cy="50" r="42" fill="none" stroke="#dfe5ec" stroke-width="1.6"/><circle cx="50" cy="50" r="38.5" fill="none" stroke="#4a525c" stroke-width="1"/></g><g stroke="#dfe5ec" stroke-width="2" stroke-linecap="round"><g id="tx-gua"><line x1="45" y1="7" x2="55" y2="7"/><line x1="45" y1="10.5" x2="49" y2="10.5"/><line x1="51" y1="10.5" x2="55" y2="10.5"/></g><use href="#tx-gua" transform="rotate(45 50 50)"/><use href="#tx-gua" transform="rotate(90 50 50)"/><use href="#tx-gua" transform="rotate(135 50 50)"/><use href="#tx-gua" transform="rotate(180 50 50)"/><use href="#tx-gua" transform="rotate(225 50 50)"/><use href="#tx-gua" transform="rotate(270 50 50)"/><use href="#tx-gua" transform="rotate(315 50 50)"/></g><g filter="url(#gl-taixuan)"><circle cx="50" cy="50" r="24" fill="#111418" stroke="#dfe5ec" stroke-width="1.4"/><path d="M50 26 A24 24 0 0 1 50 74 A12 12 0 0 1 50 50 A12 12 0 0 0 50 26Z" fill="#eef2f6"/><circle cx="50" cy="38" r="4" fill="#111418"/><circle cx="50" cy="62" r="4" fill="#eef2f6"/></g><g stroke-linecap="round"><line x1="70" y1="88" x2="84" y2="66" stroke="#b08a52" stroke-width="3.4"/><g stroke="#eef2f6" stroke-width="1.2" opacity="0.9"><line x1="84" y1="66" x2="91" y2="44"/><line x1="84" y1="66" x2="94" y2="47"/><line x1="84" y1="66" x2="88" y2="42"/><line x1="84" y1="66" x2="96" y2="51"/><line x1="84" y1="66" x2="85" y2="43"/></g></g></symbol></svg>
 <div id="game-container">
     <!-- 創角視窗 -->
-    <div id="test-modal"><div class="sm-card">
+    <div id="test-modal"><div class="sm-card"><button class="mx" onclick="closeTestKit()" aria-label="關閉" title="關閉">✕</button>
         <h3 style="margin:0 0 4px; color:var(--accent-gold);">🧪 測試套組</h3>
         <div class="tk-note">一鍵套用：人物、內外功、絕學、突破全部滿級，再依下面的選擇設定門派、屬性點、天賦與裝備。</div>
         <label>門派</label><select id="tk-sect" onchange="tkFill()"></select>
@@ -793,7 +798,7 @@
         <div class="tk-note">換下的裝備會放進背包（背包滿了就捨棄）；測試套組給的裝備被換下時直接捨棄，不佔背包。</div>
         <div class="sm-row" style="display:flex; gap:6px; margin-top:10px;"><button class="btn btn-primary" style="margin-top:0;" onclick="tkApply()">套用</button><button class="btn" style="margin-top:0;" onclick="closeTestKit()">關閉</button></div>
     </div></div>
-    <div id="save-modal"><div class="sm-card">
+    <div id="save-modal"><div class="sm-card"><button class="mx" onclick="closeSaveMgr()" aria-label="關閉" title="關閉">✕</button>
         <h3 style="margin:0 0 6px; color:var(--accent-gold);">💾 存檔管理</h3>
         <div id="sm-status" style="color:var(--text-dim); font-size:0.72rem; line-height:1.5;"></div>
         <div class="sm-row"><button class="btn" id="sm-dl" onclick="smDownload()">⬇ 下載存檔檔案</button><button class="btn" onclick="smCopy()">📋 複製存檔碼</button></div>
@@ -888,7 +893,7 @@
         </div>
     </div>
 
-    <div class="battle-hud" id="battle-hud"><div class="bo-card" id="bo-card">
+    <div class="battle-hud" id="battle-hud"><div class="bo-card" id="bo-card"><button class="mx abs" id="bo-x" style="display:none;" onclick="closeBattleOverlay()" aria-label="關閉" title="關閉">✕</button>
         <label style="position:absolute; top:8px; right:10px; display:flex; gap:3px; align-items:center; font-size:0.68rem; color:var(--text-dim); white-space:nowrap; z-index:2;"><input type="checkbox" id="fx-toggle" onchange="setOpt('fx', this.checked)">特效</label>
         <div style="padding-right:52px; font-weight:bold;" id="bh-name">-</div>
         <div class="bh-row" style="align-items:center;"><span id="bh-round" style="color:var(--text-dim)">-</span><button id="bh-help-btn" onclick="openBattleHelp()">❔ 說明</button></div>
@@ -942,7 +947,7 @@
         <div id="fx-layer"></div>
     </div>
     <div id="bh-help" onclick="if(event.target===this) closeBattleHelp()"><div class="hp-card">
-        <div style="display:flex; justify-content:space-between; align-items:center;"><b style="color:var(--accent-gold); font-size:0.9rem;">❔ 戰鬥說明</b><button class="btn" style="width:auto; margin:0; padding:3px 10px;" onclick="closeBattleHelp()">關閉</button></div>
+        <div style="display:flex; justify-content:space-between; align-items:center;"><b style="color:var(--accent-gold); font-size:0.9rem;">❔ 戰鬥說明</b><button class="mx in" onclick="closeBattleHelp()" aria-label="關閉" title="關閉">✕</button></div>
         <div class="bh-next" id="bh-next" style="display:none;"></div>
         <div class="hp-sec">怒氣招式</div><div id="bh-burst-tip" style="color:var(--text-main);">-</div>
         <div class="hp-sec">行動說明</div><div style="color:var(--text-main);"><div>・出招：外功攻擊，基礎攻擊、不耗內力（蓄力招來襲時等於硬拚：全額承受、下一擊 +60%、怒氣 +40）</div><div>・絕學：耗較多內力施放鎮派絕學，終式機率觸發（蓄力時同硬拚）</div><div>・防禦：直到你下次行動，敵方普通攻擊與蓄力招傷害減半，怒氣 +8、內力 +30</div><div>・閃避：普通攻擊閃躲率 +30%（蓄力招成功率＝50%＋閃躲率，上限 75%、碧林 80%；失敗傷害 +30%），怒氣 +8、內力 +30</div><div>・金創藥：回復 60% 最大氣血，每場限 3 次</div><div>・調息丸：回復 50 內力，每場限 2 次（兩種藥都不消耗行動，各自一回合限用一次）。</div></div>
@@ -951,13 +956,13 @@
     </div>
 
     <div id="pill-fx"></div>
-    <div id="hell-clear" onclick="if(event.target===this) closeHellClear()"><div class="confetti"></div><div class="hc-card">
+    <div id="hell-clear" onclick="if(event.target===this) closeHellClear()"><div class="confetti"></div><div class="hc-card"><button class="mx abs" onclick="closeHellClear()" aria-label="關閉" title="關閉">✕</button>
         <div style="font-size:2.2rem;" id="hc-icon">🔥👑🔥</div>
         <div class="hc-title" id="hc-title">地獄通關！</div>
         <div style="font-size:0.9rem; margin:8px 0;" id="hc-text">你已在地獄難度擊敗全部五位首領，<br>名震江湖，古今無雙！</div>
         <button class="btn btn-primary" onclick="closeHellClear()">繼續前行</button>
     </div></div>
-    <div id="cl-modal" onclick="if(event.target===this) closeChangelog()"><div id="cl-card">
+    <div id="cl-modal" onclick="if(event.target===this) closeChangelog()"><div id="cl-card"><button class="mx abs" onclick="closeChangelog()" aria-label="關閉" title="關閉">✕</button>
         <div style="color:var(--accent-gold); font-weight:bold;">📜 版本日誌　<span id="cl-cur" style="font-weight:normal; color:var(--text-dim); font-size:0.8rem;"></span></div>
         <div id="cl-list"></div>
         <button class="btn btn-primary" style="margin-top:10px;" onclick="closeChangelog()">關閉</button>
@@ -965,7 +970,7 @@
 
     <div id="god-modal" onclick="if(event.target===this) closeGodModal()"><div id="god-body"></div></div>
     <div id="elder-modal" onclick="if(event.target===this) closeElderModal()"><div id="elder-body"></div></div>
-    <div id="moves-modal" onclick="if(event.target===this) closeMoves()"><div id="moves-card">
+    <div id="moves-modal" onclick="if(event.target===this) closeMoves()"><div id="moves-card"><button class="mx" onclick="closeMoves()" aria-label="關閉" title="關閉">✕</button>
         <div id="moves-title" style="color:var(--accent-purple); font-weight:bold; margin-bottom:6px;">-</div>
         <div id="moves-list"></div>
         <div style="font-size:0.75rem; color:var(--text-dim); margin-top:8px;" id="moves-note"></div>
@@ -1132,7 +1137,7 @@
 <button class="fab" id="fab-log" onclick="openLogOv()" title="戰鬥紀錄">📜<small>戰鬥紀錄</small></button>
 <button class="fab" id="fab-rest" onclick="restHP()" title="打坐調息">🧘<small>打坐調息</small></button>
 <button class="fab" id="fab-title" onclick="backToTitle()" title="回到標題畫面：切換角色、設定">🏯<small>標題</small></button></div>
-<div id="log-ov"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><b style="color:var(--accent-gold);">戰鬥與歷練紀錄</b><button class="btn" style="width:auto; margin:0; padding:4px 12px;" onclick="closeLogOv()">關閉</button></div><div class="log-box" id="log-ov-box"></div></div>
+<div id="log-ov"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><b style="color:var(--accent-gold);">戰鬥與歷練紀錄</b><button class="mx in" onclick="closeLogOv()" aria-label="關閉" title="關閉">✕</button></div><div class="log-box" id="log-ov-box"></div></div>
 <div id="toast"></div>
 <script>
 const MAX_PLAYER_LEVEL = 50;
@@ -2528,7 +2533,7 @@ function showTitlePopup(tl) {
     m.style.cssText = "position:fixed; inset:0; background:rgba(0,0,0,0.72); z-index:3200; display:flex; align-items:center; justify-content:center; padding:14px;";
     m.onclick = e => { if (e.target === m) m.remove(); };
     const fx = titleFxHtml();
-    m.innerHTML = `<div class="tm-card" style="width:100%; max-width:380px; background:var(--panel-bg); border:1px solid var(--accent-gold); border-radius:8px; padding:16px; max-height:86vh; overflow-y:auto; text-align:center;">
+    m.innerHTML = `<div class="tm-card" style="width:100%; max-width:380px; background:var(--panel-bg); border:1px solid var(--accent-gold); border-radius:8px; padding:16px; max-height:86vh; overflow-y:auto; text-align:center;"><button class="mx" onclick="document.getElementById('title-pop').remove()" aria-label="關閉" title="關閉">✕</button>
         <div style="font-size:0.85rem; color:var(--text-dim);">兩大終極天賦相輔相成</div>
         <div style="font-size:1.35rem; color:var(--accent-gold); font-weight:bold; margin:6px 0 10px; letter-spacing:2px;">🏅 獲得「${esc(tl)}」稱號</div>
         <div style="text-align:left;">${fx || `<div style="font-size:0.78rem; color:var(--text-dim);">此稱號沒有額外效果。</div>`}</div>
@@ -2982,9 +2987,13 @@ function addAttr(k) {
     }
 }
 
-const GAME_VERSION = "Beta9.65", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-26";
+const GAME_VERSION = "Beta9.7", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-26";
 // 版本規則：小改動 → 小數點第二位（4.01、4.02…）；大改動 → 小數點第一位（4.1、4.2…）
 const CHANGELOG = [
+    { v: "Beta9.7", d: "2026-12-26", items: [
+        "新增【神化轉移】：已神化的武器可隨機換成另一種屬性，每把最多 3 次，出現過的屬性不會再出現；每次 300 顆神晶石、1 億兩，必定成功",
+        "彈出視窗右上角新增 ✕ 按鈕，可以直接關閉；戰鬥結束後的戰鬥視窗也有"
+    ] },
     { v: "Beta9.65", d: "2026-12-26", items: ["武器神化視窗固定標明神化條件：傳說（橘色）武器，且強化到 +10"] },
     { v: "Beta9.64", d: "2026-12-26", items: ["神化武器的名稱不再顯示「+10」與「傳說」標籤（兩者都是神化的必備條件）"] },
     { v: "Beta9.63", d: "2026-12-26", items: ["神化武器的名稱改為「神·屬性之武器名」，例如「神·無雙之紫電拳套」；屬性文字保留發光特效"] },
@@ -3745,7 +3754,7 @@ function openElderModal() {
     const sect = sectDB[player.sectKey], ed = ELDER_DEFS[player.sectKey], pl = ownSectPlace(), here = player.loc === pl;
     apTick();
     const noAp = !here && player.ap < 1, noHp = player.hp <= 0, ev = !here && !!player.evPending;
-    document.getElementById("elder-body").innerHTML = `<div style="color:var(--accent-purple); font-weight:bold; font-size:1.05rem;">🏯 ${pl}・門派挑戰</div>
+    document.getElementById("elder-body").innerHTML = `<button class="mx" onclick="closeElderModal()" aria-label="關閉" title="關閉">✕</button><div style="color:var(--accent-purple); font-weight:bold; font-size:1.05rem;">🏯 ${pl}・門派挑戰</div>
         <div style="margin-top:8px; color:var(--accent-gold); font-weight:bold;">【${esc(ed.name)}】${esc(ed.title)}</div>
         <div style="font-size:0.85rem; margin:6px 0;">「${esc(ed.intro)}」</div>
         <div style="font-size:0.8rem; color:var(--text-dim);">你的修為已得師門認可。擊敗${esc(ed.name)}，即可習得鎮派絕學【${esc(sect.juexue)}】；失敗沒有補償，可以再來。</div>
@@ -4152,6 +4161,32 @@ const GODS = {
 function godOf(it) { return (it && it.god && GODS[it.god]) || null; }
 function godOn(k) { return !!(player.weapon && player.weapon.god === k); }
 function godStat(k) { const g = godOf(player.weapon); return (g && g.st[k]) || 0; }
+// 神化轉移（Beta9.7）：隨機換成另一種屬性，每把武器最多 3 次；it.godSeen 記錄出現過的屬性，不會再次出現
+const GOD_MOVE_MAX = 3, GOD_MOVE_SJ = 300, GOD_MOVE_MONEY = 100000000;
+let godMoveArm = false;
+function godSeen(it) { return [...new Set([...(it.godSeen || []), it.god])].filter(k => GODS[k]); }
+function godMoveLeft(it) { return Math.max(0, GOD_MOVE_MAX - (it.godMove || 0)); }
+function godMoveHtml(it) {
+    const left = godMoveLeft(it), sj = player.sj || 0, no = !godAble(it) ? "需要傳說（橘色）+10 武器" : left <= 0 ? "轉移次數已用完" : sj < GOD_MOVE_SJ ? `神晶石不足（${sj}／${GOD_MOVE_SJ}）` : player.money < GOD_MOVE_MONEY ? "銀兩不足（需要 1 億兩）" : "";
+    return `<div class="god-need"><b style="color:var(--accent-gold);">🔄 神化轉移</b>　剩餘 <b>${left}／${GOD_MOVE_MAX}</b> 次
+        <div style="font-size:0.76rem; color:var(--text-dim);">必定成功，隨機換成另一種屬性，原本的屬性會消失。出現過的屬性不會再出現。</div>
+        <div>神晶石 <b style="color:${sj < GOD_MOVE_SJ ? "var(--accent-red)" : "inherit"}">${fmt(sj)}</b>／${GOD_MOVE_SJ}　銀兩 <b style="color:${player.money < GOD_MOVE_MONEY ? "var(--accent-red)" : "inherit"}">${fmt(player.money)}</b>／1 億</div>
+        <div style="font-size:0.76rem;">出現過：${godSeen(it).map(k => `<span style="color:${GODS[k].c}">${GODS[k].n}</span>`).join("、")}</div>
+        <button class="btn btn-primary" id="god-move" style="margin-top:6px;" onclick="moveGod()" ${no ? "disabled" : ""}>${no || (godMoveArm ? "⚠️ 再按一次：確定更換屬性" : "🔄 神化轉移")}</button></div>`;
+}
+function moveGod() {
+    if (battle) return;
+    const it = player.weapon; if (!godOf(it) || !godAble(it) || godMoveLeft(it) <= 0 || (player.sj || 0) < GOD_MOVE_SJ || player.money < GOD_MOVE_MONEY) return;
+    if (!godMoveArm) { godMoveArm = true; renderGodModal(); return; }
+    const seen = godSeen(it), pool = Object.keys(GODS).filter(k => !seen.includes(k)); if (!pool.length) return;
+    godMoveArm = false; player.sj -= GOD_MOVE_SJ; player.money -= GOD_MOVE_MONEY;
+    const old = godOf(it); it.god = pick(pool); it.godSeen = [...seen, it.god]; it.godMove = (it.godMove || 0) + 1;
+    const g = godOf(it); godMsg = { c: g.c, t: `神化轉移：【${old.n}】→【${g.n}】` };
+    logCombat(`🔄 【神化轉移】【${it.name}】的神化屬性由【${old.n}】轉為【${g.n}】：${g.d}。剩餘 ${godMoveLeft(it)} 次。`, "supreme");
+    celebrate(g.ico, `神化・${g.n}`, `${gearName(it)}<br>${g.q}<br>${g.d}`, "gold");
+    player.hp = Math.min(player.hp, getMaxHP());
+    updateUI(); renderEquip(); saveGame(); renderGodModal();
+}
 function godAble(it) { return !!it && it.slot === "weapon" && it.rarity === 3 && (it.enh || 0) >= 10; }   // Beta9.62：只有 +10 的傳說（橘色）武器能神化
 function godLeft(it) { return Math.max(0, GOD_TRIES - (it.godFail || 0)); }
 function crystalDrop(e) {   // 神晶石：首領波必掉，一般敵人 4%，精英 12%
@@ -4180,22 +4215,22 @@ function godRound(b) {   // 我方回合開始
     if (godOn('jiuyang') && player.hp > 0 && player.hp < getMaxHP()) { const h = Math.floor(getMaxHP() * 0.03); player.hp = Math.min(getMaxHP(), player.hp + h); if (!quietLog) logCombat(`☀️ 【神化・九陽】真氣流轉，回復 ${fmt(h)} 點氣血。`, "good"); }
 }
 let godArm = false, godMsg = null;
-function openGodModal() { if (battle || !player.weapon) return; godArm = false; godMsg = null; renderGodModal(); document.getElementById("god-modal").style.display = "flex"; }
+function openGodModal() { if (battle || !player.weapon) return; godArm = false; godMoveArm = false; godMsg = null; renderGodModal(); document.getElementById("god-modal").style.display = "flex"; }
 function closeGodModal() { document.getElementById("god-modal").style.display = "none"; }
 function renderGodModal() {
     const it = player.weapon, box = document.getElementById("god-body"); if (!box) return;
     const g = godOf(it), left = it ? godLeft(it) : 0, sj = player.sj || 0, cost = godMoney(it), poor = player.money < cost, last = it && !g && left <= 0;
     const list = Object.keys(GODS).map(k => { const x = GODS[k], on = it && it.god === k; return `<div class="god-it${on ? " on" : ""}"><b style="color:${x.c}">${x.ico} ${x.n}</b><span class="gq">${x.q}</span><div>${x.d}</div></div>`; }).join("");
-    box.innerHTML = `<div class="god-h">💠 武器神化</div>
+    box.innerHTML = `<button class="mx" onclick="closeGodModal()" aria-label="關閉" title="關閉">✕</button><div class="god-h">💠 武器神化</div>
         <div style="font-size:0.78rem; color:var(--text-dim); margin-top:3px;">神化條件：<b class="rar-3">傳說（橘色）</b>武器，且強化到 <b>+10</b></div>
         ${it ? `<div style="margin:6px 0 2px;">${itemTitle(it)}</div>` : `<div style="margin:8px 0; color:var(--accent-red);">你手上沒有武器。到商店購買，或從背包裝備一把。</div>`}
         ${godMsg ? `<div class="god-msg" style="color:${godMsg.c}">${godMsg.t}</div>` : ""}
-        ${!it ? "" : g ? `<div style="font-size:0.82rem;">這把武器已經神化，屬性為【<b style="color:${g.c}">${g.n}</b>】。</div>`
+        ${!it ? "" : g ? `<div style="font-size:0.82rem;">這把武器已經神化，屬性為【<b style="color:${g.c}">${g.n}</b>】。</div>${godMoveHtml(it)}`
         : !godAble(it) ? `<div class="god-need">這把武器還不符合神化條件：<br>${it.rarity === 3 ? "✅" : "❌"} 品質：${RARITY[it.rarity].name}　${(it.enh || 0) >= 10 ? "✅" : "❌"} 強化：+${it.enh || 0}</div>`
         : `<div class="god-st"><span>神晶石 <b style="color:${sj < GOD_COST ? "var(--accent-red)" : "inherit"}">${fmt(sj)}</b>／每次 ${GOD_COST}</span><span>每次銀兩 <b style="color:${poor ? "var(--accent-red)" : "inherit"}">${fmt(cost)}</b></span><span>成功率 <b>${Math.round(GOD_RATE * 100)}%</b></span><span>剩餘機會 <b style="color:${left <= 2 ? "var(--accent-red)" : "inherit"}">${left}／${GOD_TRIES}</b></span></div>
         <div style="font-size:0.76rem; color:${last ? "#ff8a7a" : "var(--text-dim)"};">${last ? "機會已經用盡：這次再失敗，武器會<b>完全毀損</b>，無法復原。" : `失敗會用掉一次機會；${GOD_TRIES} 次用盡後再失敗，武器會完全毀損。隨時可以停手，武器照常使用。`}</div>
         <button class="btn btn-primary" id="god-go" style="margin-top:8px;" onclick="deifyWeapon()" ${sj < GOD_COST || poor ? "disabled" : ""}>${sj < GOD_COST ? `神晶石不足（${sj}／${GOD_COST}）` : poor ? `銀兩不足（需要 ${fmt(cost)} 兩）` : last ? (godArm ? "⚠️ 再按一次：失敗就毀損" : "⚠️ 背水一戰") : "💠 神化"}</button>`}
-        ${isBeta() ? `<button class="btn" style="margin-top:6px;" onclick="player.sj=Math.min(SJ_MAX,(player.sj||0)+30);player.money+=50000000;saveGame();updateUI();renderGodModal()">神晶石 +30、銀兩 +5,000 萬（測試）</button>` : ""}
+        ${isBeta() ? `<button class="btn" style="margin-top:6px;" onclick="player.sj=Math.min(SJ_MAX,(player.sj||0)+300);player.money+=100000000;saveGame();updateUI();renderGodModal()">神晶石 +300、銀兩 +1 億（測試）</button>` : ""}
         <div class="god-list">${list}</div>
         <div style="font-size:0.74rem; color:var(--text-dim); margin-top:6px;">神晶石由無限江湖掉落：首領必掉 2～5 顆，精英與一般敵人有機率掉落。</div>
         <button class="btn" style="margin-top:8px;" onclick="closeGodModal()">返回</button>`;
@@ -4207,7 +4242,7 @@ function deifyWeapon() {
     if (last && !godArm) { godArm = true; renderGodModal(); return; }
     godArm = false; player.sj -= GOD_COST; player.money -= godMoney(it);
     if (Math.random() < GOD_RATE) {
-        it.god = pick(Object.keys(GODS)); it.locked = true; const g = GODS[it.god];
+        it.god = pick(Object.keys(GODS)); it.godSeen = [it.god]; it.locked = true; const g = GODS[it.god];
         godMsg = { c: g.c, t: `神化成功！附加【${g.n}】` };
         logCombat(`💠 【神化成功】【${it.name}】得天地造化，附加神化屬性【${g.n}】：${g.d}。`, "supreme");
         celebrate(g.ico, `神化・${g.n}`, `${gearName(it)}<br>${g.q}<br>${g.d}`, "gold");
@@ -4915,7 +4950,7 @@ function upgradeSetItem(it) {   // 舊版套裝自動換成 Beta9.00 新數值�
     }
     if (!it || !it.set || !SETS[it.set]) return it;
     const n = makeSetPiece(it.set, it.slot, it.lv || 50, it.tier || 0);
-    if (it.god) n.god = it.god; if (it.godFail) n.godFail = it.godFail;
+    if (it.god) n.god = it.god; if (it.godFail) n.godFail = it.godFail; if (it.godSeen) n.godSeen = it.godSeen; if (it.godMove) n.godMove = it.godMove;
     n.id = it.id; n.enh = it.enh || 0; n.pity = it.pity || 0; if (it.locked !== undefined) n.locked = it.locked;
     return n;
 }
@@ -5786,7 +5821,7 @@ function showFoeInfo() {
     m = document.createElement("div"); m.id = "foe-pop";
     m.style.cssText = "position:fixed;inset:0;z-index:10055;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;padding:14px;";
     m.onclick = e => { if (e.target === m) m.remove(); };
-    m.innerHTML = `<div style="width:100%;max-width:420px;max-height:80vh;overflow-y:auto;background:var(--t-100d0a);border:1px solid #c9a227;border-radius:8px;padding:12px;">
+    m.innerHTML = `<div style="width:100%;max-width:420px;max-height:80vh;overflow-y:auto;background:var(--t-100d0a);border:1px solid #c9a227;border-radius:8px;padding:12px;"><button class="mx" onclick="document.getElementById('foe-pop').remove()" aria-label="關閉" title="關閉">✕</button>
         <div style="font-family:'Noto Serif TC',serif;color:#f5d76e;font-size:1rem;">第 ${F.wave} 波｜${esc(F.name)} LV.${F.lv}</div>
         <div style="font-size:0.75rem;color:var(--text-dim);margin:3px 0 6px;">${F.res}，共 ${F.rounds} 回合｜敵方氣血 ${fmt(F.hp)}／${fmt(F.maxHp)}｜攻擊 ${fmt(F.atk)}</div>
         ${F.chips ? `<div style="font-size:0.72rem;color:var(--text-dim);">戰鬥結束時敵人身上的狀態（點一下看說明）：</div><div class="chips" id="foe-chips" style="margin:4px 0 6px;">${F.chips}</div><div class="chip-tip" id="foe-tip" style="display:none;"></div>` : ""}
@@ -8163,6 +8198,7 @@ function renderBattleHud() {
         document.getElementById("pre-skip").style.display = battle.preReady ? "none" : "block";
     }
     { const done = !locked && boOpen, rep = done && typeof boRepeat === "function";
+      document.getElementById("bo-x").style.display = done ? "block" : "none";
       document.getElementById("bo-after").style.display = done && rep ? "flex" : "none";
       document.getElementById("bo-close").style.display = done && !rep ? "block" : "none";
       const fd = document.getElementById("fab-dock"); if (fd) fd.style.visibility = boOpen ? "hidden" : "";   // 戰鬥畫面開著時收起底部工具列，避免擋住按鈕

@@ -2798,7 +2798,7 @@ function updateUI() {
     document.getElementById("hp-bar").style.width = `${hpPercent}%`;
     paintHp();
 
-    document.getElementById("disp-weapon").innerHTML = player.weapon ? `${gearName(player.weapon)}${player.weapon.enh > 0 ? ' +' + player.weapon.enh : ''} (攻擊 +${fmt(weaponAtkVal(player.weapon))}${isSpecWeapon(player.weapon) ? "・專精 ×" + WEAPON_SPEC_MUL : ""})` : "無 (攻擊 +0)";
+    document.getElementById("disp-weapon").innerHTML = player.weapon ? `${gearName(player.weapon)}${player.weapon.enh > 0 && !(godOf(player.weapon) && godAble(player.weapon)) ? ' +' + player.weapon.enh : ''} (攻擊 +${fmt(weaponAtkVal(player.weapon))}${isSpecWeapon(player.weapon) ? "・專精 ×" + WEAPON_SPEC_MUL : ""})` : "無 (攻擊 +0)";
 
     let sect = sectDB[player.sectKey];
     document.getElementById("neigong-name").innerText = sect.neigong;
@@ -2982,9 +2982,10 @@ function addAttr(k) {
     }
 }
 
-const GAME_VERSION = "Beta9.63", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-26";
+const GAME_VERSION = "Beta9.64", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-26";
 // 版本規則：小改動 → 小數點第二位（4.01、4.02…）；大改動 → 小數點第一位（4.1、4.2…）
 const CHANGELOG = [
+    { v: "Beta9.64", d: "2026-12-26", items: ["神化武器的名稱不再顯示「+10」與「傳說」標籤（兩者都是神化的必備條件）"] },
     { v: "Beta9.63", d: "2026-12-26", items: ["神化武器的名稱改為「神·屬性之武器名」，例如「神·無雙之紫電拳套」；屬性文字保留發光特效"] },
     { v: "Beta9.62", d: "2026-12-25", items: ["武器神化改為只限強化到 +10 的傳說（橘色）武器；先前已經神化的武器保留屬性","神化成功的武器，名稱前方會多一個發光的「神」字，顏色依神化屬性而定"] },
     { v: "Beta9.61", d: "2026-12-25", items: ["武器神化每次另外花費銀兩，依武器等級計算（Lv.50 武器每次 500 萬兩，等級越低越便宜）；成功率、神晶石與機會次數不變"] },
@@ -3932,6 +3933,7 @@ function godMark(it) { const g = godOf(it); return g ? `<span class="god-mark" s
 function gearName(it) { return `${godMark(it)}${esc(godOf(it) ? String(it.name).replace(/^🌟?傳說[·・]/u, "") : it.name)}`; }   // 神化武器顯示為「神·無雙之紫電拳套」
 function itemTitle(it) {
     if (it.tier) return `${godMark(it)}<span class="gfx gfx-t${it.tier}"><span class="gt">${esc(it.name)}${it.enh > 0 ? " +" + it.enh : ""}</span></span> <span class="rar-${it.rarity}" style="font-size:0.72rem;">[${RARITY[it.rarity].name}·${SET_TIER_NAME[it.tier]}]</span>`;
+    if (godOf(it) && godAble(it)) return `<span class="rar-${it.rarity}">${gearName(it)}</span>`;   // 傳說、+10 是神化的必備條件，不重複標示
     return `<span class="rar-${it.rarity}">${gearName(it)}${it.enh > 0 ? " +" + it.enh : ""}</span> <span class="rar-${it.rarity}" style="font-size:0.72rem;">[${RARITY[it.rarity].name}${it.tier ? "·" + SET_TIER_NAME[it.tier] : ""}]</span>`;
 }
 

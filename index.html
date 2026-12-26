@@ -2982,9 +2982,10 @@ function addAttr(k) {
     }
 }
 
-const GAME_VERSION = "Beta9.64", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-26";
+const GAME_VERSION = "Beta9.65", GAME_NAME = "無限江湖", GAME_DATE = "2026-12-26";
 // 版本規則：小改動 → 小數點第二位（4.01、4.02…）；大改動 → 小數點第一位（4.1、4.2…）
 const CHANGELOG = [
+    { v: "Beta9.65", d: "2026-12-26", items: ["武器神化視窗固定標明神化條件：傳說（橘色）武器，且強化到 +10"] },
     { v: "Beta9.64", d: "2026-12-26", items: ["神化武器的名稱不再顯示「+10」與「傳說」標籤（兩者都是神化的必備條件）"] },
     { v: "Beta9.63", d: "2026-12-26", items: ["神化武器的名稱改為「神·屬性之武器名」，例如「神·無雙之紫電拳套」；屬性文字保留發光特效"] },
     { v: "Beta9.62", d: "2026-12-25", items: ["武器神化改為只限強化到 +10 的傳說（橘色）武器；先前已經神化的武器保留屬性","神化成功的武器，名稱前方會多一個發光的「神」字，顏色依神化屬性而定"] },
@@ -4186,10 +4187,11 @@ function renderGodModal() {
     const g = godOf(it), left = it ? godLeft(it) : 0, sj = player.sj || 0, cost = godMoney(it), poor = player.money < cost, last = it && !g && left <= 0;
     const list = Object.keys(GODS).map(k => { const x = GODS[k], on = it && it.god === k; return `<div class="god-it${on ? " on" : ""}"><b style="color:${x.c}">${x.ico} ${x.n}</b><span class="gq">${x.q}</span><div>${x.d}</div></div>`; }).join("");
     box.innerHTML = `<div class="god-h">💠 武器神化</div>
+        <div style="font-size:0.78rem; color:var(--text-dim); margin-top:3px;">神化條件：<b class="rar-3">傳說（橘色）</b>武器，且強化到 <b>+10</b></div>
         ${it ? `<div style="margin:6px 0 2px;">${itemTitle(it)}</div>` : `<div style="margin:8px 0; color:var(--accent-red);">你手上沒有武器。到商店購買，或從背包裝備一把。</div>`}
         ${godMsg ? `<div class="god-msg" style="color:${godMsg.c}">${godMsg.t}</div>` : ""}
         ${!it ? "" : g ? `<div style="font-size:0.82rem;">這把武器已經神化，屬性為【<b style="color:${g.c}">${g.n}</b>】。</div>`
-        : !godAble(it) ? `<div class="god-need">只有<b class="rar-3">傳說（橘色）</b>武器強化到 <b>+10</b> 才能神化。<br>${it.rarity === 3 ? "✅" : "❌"} 品質：${RARITY[it.rarity].name}　${(it.enh || 0) >= 10 ? "✅" : "❌"} 強化：+${it.enh || 0}</div>`
+        : !godAble(it) ? `<div class="god-need">這把武器還不符合神化條件：<br>${it.rarity === 3 ? "✅" : "❌"} 品質：${RARITY[it.rarity].name}　${(it.enh || 0) >= 10 ? "✅" : "❌"} 強化：+${it.enh || 0}</div>`
         : `<div class="god-st"><span>神晶石 <b style="color:${sj < GOD_COST ? "var(--accent-red)" : "inherit"}">${fmt(sj)}</b>／每次 ${GOD_COST}</span><span>每次銀兩 <b style="color:${poor ? "var(--accent-red)" : "inherit"}">${fmt(cost)}</b></span><span>成功率 <b>${Math.round(GOD_RATE * 100)}%</b></span><span>剩餘機會 <b style="color:${left <= 2 ? "var(--accent-red)" : "inherit"}">${left}／${GOD_TRIES}</b></span></div>
         <div style="font-size:0.76rem; color:${last ? "#ff8a7a" : "var(--text-dim)"};">${last ? "機會已經用盡：這次再失敗，武器會<b>完全毀損</b>，無法復原。" : `失敗會用掉一次機會；${GOD_TRIES} 次用盡後再失敗，武器會完全毀損。隨時可以停手，武器照常使用。`}</div>
         <button class="btn btn-primary" id="god-go" style="margin-top:8px;" onclick="deifyWeapon()" ${sj < GOD_COST || poor ? "disabled" : ""}>${sj < GOD_COST ? `神晶石不足（${sj}／${GOD_COST}）` : poor ? `銀兩不足（需要 ${fmt(cost)} 兩）` : last ? (godArm ? "⚠️ 再按一次：失敗就毀損" : "⚠️ 背水一戰") : "💠 神化"}</button>`}
